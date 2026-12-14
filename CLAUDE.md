@@ -100,7 +100,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 
 1. **Formato exacto.** Cada documento nuevo copia el formato especificado en §4, no otro. No inventar estilos, colores, fuentes ni estructuras.
 2. **Carpeta por etapa con .docx, .pdf y .md de decisiones.** Cada documento genera una carpeta con el nombre de la etapa y, adentro, un `.docx` y un `.pdf` con el mismo contenido, más un `.md` con las decisiones más importantes de esa etapa (ver §5).
-3. **Usar siempre FaltaUno como referencia** (`Proyecto Final - faltauno.pdf`, proyecto aprobado de la misma cátedra) para saber qué secciones lleva cada etapa, con qué profundidad y en qué orden (ver §6). Se toma la **estructura y el enfoque**, nunca se copia su contenido (FaltaUno es una app de partidos de fútbol, otro dominio). **FaltaUno nunca se nombra ni se cita en los documentos entregables** (.docx, .pdf, Excel): ni en el texto, ni en Referencias, ni como "proyecto de referencia" (decisión del usuario, 2026-12-08). Es solo una guía interna; puede aparecer en CLAUDE.md, en los `Decisiones` y en comentarios del código.
+3. **Usar siempre FaltaUno como referencia** (`Proyectos Pasados/Proyecto Final - faltauno.pdf`, proyecto aprobado de la misma cátedra) para saber qué secciones lleva cada etapa, con qué profundidad y en qué orden (ver §6). Se toma la **estructura y el enfoque**, nunca se copia su contenido (FaltaUno es una app de partidos de fútbol, otro dominio). **FaltaUno nunca se nombra ni se cita en los documentos entregables** (.docx, .pdf, Excel): ni en el texto, ni en Referencias, ni como "proyecto de referencia" (decisión del usuario, 2026-12-08). Es solo una guía interna; puede aparecer en CLAUDE.md, en los `Decisiones` y en comentarios del código.
 4. **Ser lo más descriptivo posible.** Redacción completa, en español rioplatense formal (impersonal o primera persona del plural, como los documentos existentes), con introducción, desarrollo justificado y conclusión en cada etapa. Nada de punteos sueltos sin explicación.
 5. **Pensarlo y relacionarlo.** Antes de escribir: releer las etapas existentes (§1), el material de cátedra de esa etapa (§7) y el capítulo equivalente de FaltaUno. Cada etapa debe citar/relacionarse con las anteriores (p. ej. Inversión usa la localización elegida; Rentabilidad usa Inversión y Costos; Riesgos se cruza con Tecnología).
 6. **No asumir: preguntar.** Si falta un dato (cifras, precios, nombres del equipo, decisiones técnicas, fuentes), **consultar al usuario** en lugar de inventarlo. No completar con datos genéricos ni “de relleno”. Si se usa un dato externo, citarlo en **APA 7** (autor, fecha de publicación, título, fecha de acceso y URL), registrándolo en `_generador/referencias.py`.
@@ -115,11 +115,10 @@ Proyecto Final/
 ├── CLAUDE.md
 ├── README.md                              # Presentación del repositorio: qué tiene cada documento y cómo regenerarlos (actualizar si cambian cifras o carpetas)
 ├── .gitignore                             # Excluye material de terceros y temporales del repositorio
-├── Proyecto Final - faltauno.pdf          # Proyecto aprobado de referencia (221 págs.)
+├── Proyectos Pasados/                     # Fuera del repo (.gitignore): proyectos aprobados de otros grupos
+│   └── Proyecto Final - faltauno.pdf      # Proyecto aprobado de referencia (221 págs.)
 ├── Scandalo Propuesta Técnica- proyecto final (1).pdf  # Propuesta técnica del equipo (stack y diagramas)
-├── 1. Clase 27-03-2026.md                 # Notas de clase (vacía)
-├── 2. Clase 10-04-2026.md                 # Notas de clase
-├── 3. Clase 24-04-2026.md                 # Notas de clase (vacía)
+├── Clases/                                # Notas de clase: 1. Clase 27-03-2026 (vacía), 2. Clase 10-04-2026, 3. Clase 24-04-2026 (vacía)
 ├── Documentacion/                         # Documentos finales Scandalo (formato estándar)
 │   ├── Parte 1/                           # Formulación: una carpeta por capítulo, numerada en el orden del proyecto
 │   │   ├── 1.1 Conceptualizaciones básicas/   # .docx + .pdf + Decisiones; adentro Objetivos/ (aprobado, lo absorbe 1.1)
@@ -164,7 +163,7 @@ Proyecto Final/
 ├── Estudio de Mercado/                    # Material viejo
 │   ├── Estudio de Mercado - MG Gastronomico.docx / .pdf   # DESCARTADO (viejo)
 │   ├── Estudio_de_mercado.pdf             # Copia idéntica de la de Diapositivas/
-│   └── Proyecto Final - faltauno.pdf      # Copia idéntica del de la raíz
+│   └── Proyecto Final - faltauno.pdf      # Copia idéntica de la de Proyectos Pasados/
 ├── Analisis de Riesgos/Análisis de riesgos.pdf      # Versión 2025 de las diapositivas (usar la de Diapositivas/)
 └── Prototipo/prototipo/                   # Código del prototipo (FastAPI)
 ```
@@ -265,7 +264,7 @@ Tomada de **Objetivos - Scandalo** como documento de referencia y aplicada a tod
 
 ## 6. Proyecto de referencia: FaltaUno
 
-`Proyecto Final - faltauno.pdf` — UTN FRD, profesores Gobbe y Tua, alumnos Carello, Fernandez, Gaido, Saccone (2020). App móvil para organizar partidos de fútbol. Se usa **como guía de qué lleva cada etapa**. Índice (página de inicio en el PDF):
+`Proyectos Pasados/Proyecto Final - faltauno.pdf` — UTN FRD, profesores Gobbe y Tua, alumnos Carello, Fernandez, Gaido, Saccone (2020). App móvil para organizar partidos de fútbol. Se usa **como guía de qué lleva cada etapa**. Índice (página de inicio en el PDF):
 
 **PARTE 1 — Formulación del Proyecto**
 | Cap. | Etapa | Secciones | Estado en Scandalo |

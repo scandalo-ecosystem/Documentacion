@@ -26,7 +26,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 ├── README.md                     # Este archivo
 ├── CLAUDE.md                     # Reglas de trabajo, formato y estado del proyecto (contexto completo)
 ├── Scandalo Propuesta Técnica…   # Propuesta técnica original del equipo (stack y diagramas)
-├── 1/2/3. Clase ….md             # Notas de clase
+├── Clases/                       # Notas de clase
 ├── Prototipo/prototipo/          # Demo en FastAPI + SQLite + Docker (costeo de una pizzería)
 └── Documentacion/
     ├── Proyecto Final/           # Documento integrador (.docx + .pdf + Decisiones)
