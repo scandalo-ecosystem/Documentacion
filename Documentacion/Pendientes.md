@@ -14,7 +14,7 @@ Datos que bloquean o cambian cifras de otras etapas.
 |---|---|---|---|
 | 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias por etapa) | Primera revisión | — |
 
-Se mantienen como supuestos (confirmados el 2026-12-09), por si el equipo tiene el dato real: reuniones presenciales una vez por semana, notebooks de 150 W y responsables de módulo sin nombres (se asignan en las reuniones).
+Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 
 ## 2. Propuestas a confirmar
 
@@ -52,6 +52,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Supuestos cerrados** (usuario): una reunión presencial por semana en Campana, 150 W por notebook y responsables de módulo sin nombres. Los documentos no cambian.
 - 2026-12-14: **Propuestas confirmadas por el usuario**, todas sin cambios: Inversión (depreciación y amortización en Rentabilidad), Financiamiento (modelo de caja, cuota redondeada, marca en el mes 1, IA en 5 meses), Rentabilidad (rampa lineal de clientes), Conceptualizaciones (usuarios mayores de edad), Responsabilidad legal (resguardos de la Ley 24.240), Dominio (módulo SG, 5 usuarios, 10 MB y 10 archivos, umbrales de alertas, fórmulas, bloqueo de 15 minutos, valores de los no funcionales, `precio_carta`, cobro fuera de la app, Excel), Diseño, Arquitectura, Manual y el documento integrador. Único cambio: Rentabilidad ahora explica en 3.2 que el mantenimiento y el soporte no se imputan y cuánto bajaría el VAN si se pagaran (realista con la inversión total: USD -7.227,04). Integrador: 178 páginas.
 - 2026-12-14: **Ubicación de las Referencias** (usuario): en el integrador van todas juntas al final, en una sola lista alfabética (62 fuentes, 6 páginas), con las letras APA asignadas para todo el documento; en los documentos por etapa siguen al final de cada etapa. El integrador queda en 177 páginas. Solo falta comunicárselo al Ing. Gobbe.
 - 2026-12-14: **Dirección web scandalo.com.ar** (usuario). Figura en Costos (dominio de NIC Argentina, también en el Excel), Responsabilidad legal (objeto de los Términos y Condiciones), Arquitectura (entorno de producción) y Manual (2.1). La decisión de citas ya está aplicada y el usuario la confirmó; solo falta enviarle la respuesta al Ing. Gobbe.
