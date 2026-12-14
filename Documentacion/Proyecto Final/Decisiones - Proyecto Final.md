@@ -2,7 +2,7 @@
 
 ## 1. Resumen
 
-Documento único con las 15 etapas, generado el 2026-12-14 por `_generador/integrador.py` (`python generar.py integrado`). Tiene 174 páginas:
+Documento único con las 15 etapas, generado el 2026-12-14 por `_generador/integrador.py` (`python generar.py integrado`). Tiene 179 páginas:
 
 - portada;
 - índice con páginas (3 páginas);

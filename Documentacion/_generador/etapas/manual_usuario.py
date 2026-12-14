@@ -2,8 +2,7 @@
 
 Explica el uso de la aplicación paso a paso, con las pantallas de Figma ("Scandalo - Prototipo", exportadas a
 Documentacion/Pantallas de Figma/) y los requisitos de Dominio y requerimientos (mensajes de error textuales, planes y roles).
-Las pantallas que no tienen diseño en Figma (registro, alta del negocio, proveedores, configuración) se
-describen solo con texto, a partir de los requisitos.
+Desde el 2026-12-14 todas las funciones descriptas tienen su pantalla (15 en total).
 """
 
 import os
@@ -91,9 +90,7 @@ def construir(DocScandalo):
               "seguirlo.")
     d.parrafo("Las pantallas son las del diseño en Figma presentado en Dominio y requerimientos. Todas usan el "
               "mismo ejemplo: un restaurante, «Donato Resto», con un segundo local, «Donato Delivery». Los nombres, "
-              "precios y porcentajes son de ejemplo. Algunas funciones no tienen todavía una pantalla diseñada, "
-              "como el registro o la lista de proveedores; en esos casos se describen los pasos y los datos que "
-              "pide la aplicación.")
+              "precios y porcentajes son de ejemplo.")
     d.parrafo("El manual sigue el orden del menú lateral. Cada sección indica, cuando corresponde, qué rol puede "
               "usar la función y si es del plan avanzado. La sección 12 reúne los mensajes que puede mostrar la "
               "aplicación y qué hacer en cada caso.")
@@ -128,7 +125,9 @@ def construir(DocScandalo):
     # 3 -------------------------------------------------------------
     d.seccion("3. Cuenta y acceso")
     d.subseccion("3.1 Crear una cuenta")
-    d.parrafo("En la pantalla de ingreso (Figura 1), tocar «Creá una ahora». Hay dos formas de registrarse:")
+    d.parrafo("En la pantalla de ingreso (Figura 3), tocar «Creá una ahora». Se abre el registro (Figura 1), que "
+              "ofrece dos formas de crear la cuenta:")
+    fig("registro-screen", "Crear una cuenta.")
     d.vineta("completar el correo y una contraseña de al menos 8 caracteres, con letras y números. Scandalo envía "
              "un correo de verificación: hay que abrirlo y tocar el enlace para activar la cuenta.",
              rotulo="Con correo:")
@@ -137,7 +136,8 @@ def construir(DocScandalo):
     d.parrafo("En los dos casos hay que aceptar los Términos y Condiciones y la Política de Privacidad.")
 
     d.subseccion("3.2 Dar de alta el negocio")
-    d.parrafo("La primera vez que se ingresa, Scandalo pide los datos del negocio:")
+    d.parrafo("La primera vez que se ingresa, Scandalo pide los datos del negocio (Figura 2):")
+    fig("alta-negocio-screen", "Dar de alta el negocio.")
     pasos(["Escribir el nombre del negocio (obligatorio).",
            "Elegir el rubro: restaurante, bar, cafetería, rotisería, food truck, viandas u otro.",
            "Cargar el CUIT (opcional; la aplicación controla que sea válido).",
@@ -177,7 +177,7 @@ def construir(DocScandalo):
               "botón para cerrar sesión. La sección abierta se marca en naranja.")
     d.tabla(["Opción del menú", "Para qué sirve", "Plan"], [list(m) for m in MENU], [28, 52, 20])
     d.parrafo("En el celular, el menú pasa a una barra inferior con las cuatro secciones de uso diario: "
-              "**Inicio, Facturas, Menú y Alertas** (Figura 3). La campana de la parte superior indica si hay "
+              "**Inicio, Facturas, Menú y Alertas** (Figura 5). La campana de la parte superior indica si hay "
               "alertas sin leer.")
 
     # 5 -------------------------------------------------------------
@@ -330,6 +330,12 @@ def construir(DocScandalo):
               "proveedor. No hace falta cargarlos de antemano: al confirmar una factura de un proveedor nuevo, se "
               "crea con los datos leídos. Scandalo también registra qué insumos compra el negocio a cada uno. Un "
               "proveedor con comprobantes no se elimina, se desactiva.")
+    fig("proveedores-screen", "Proveedores.")
+    pasos(["Tocar «+ Nuevo proveedor» para cargar uno, o buscarlo por razón social o CUIT.",
+           "Elegir un proveedor de la lista: a la derecha aparecen sus datos de contacto, los insumos que se le "
+           "compran y sus últimos comprobantes.",
+           "Desde ahí se edita, se desactiva o, en el plan avanzado, se le arma un pedido con «Nuevo pedido»."])
+    d.parrafo("Debajo de la lista, el gráfico compara lo que se le compró a cada proveedor en el último mes.")
     d.subseccion("9.2 Armar y enviar un pedido (plan avanzado)")
     fig("pedido-screen", "Nuevo pedido.")
     pasos(["Desde Proveedores, o desde la alerta de stock bajo con «Armar pedido», abrir un pedido nuevo.",
@@ -379,12 +385,14 @@ def construir(DocScandalo):
     # 11 ------------------------------------------------------------
     d.seccion("11. Cuenta y negocio")
     d.subseccion("11.1 Perfil")
+    fig("perfil-screen", "Perfil.")
     d.parrafo("Tocando el nombre, al pie del menú lateral, se puede cambiar el nombre y la contraseña, "
               "desactivar el resumen diario por correo, descargar los datos personales y eliminar la cuenta. Si "
               "el usuario es el único Dueño de un negocio, antes de eliminar su cuenta tiene que asignar otro "
               "Dueño o eliminar el negocio.")
     d.subseccion("11.2 Usuarios del negocio (Dueño, plan avanzado)")
-    pasos(["En la configuración del negocio, abrir «Usuarios».",
+    fig("usuarios-screen", "Usuarios del negocio.")
+    pasos(["Abrir la configuración del negocio (desde el perfil, tocando el negocio) y elegir la pestaña «Usuarios».",
            "Invitar a una persona con su correo y elegir el rol: Encargado o Cocinero.",
            "La persona recibe un correo y acepta la invitación desde el enlace, que vence a los 7 días."])
     d.parrafo("Desde la misma lista se cambia el rol de un usuario o se le quita el acceso. El plan avanzado "
@@ -411,6 +419,5 @@ def construir(DocScandalo):
               "requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del "
               "diseño en Figma.")
     d.parrafo("Es la última etapa de la Parte 2. El manual se actualiza junto con la aplicación: cuando una "
-              "función cambie o se diseñen las pantallas que hoy se describen solo con texto, como el registro, "
-              "los proveedores y la configuración, se reemplazan los pasos y se suman sus figuras.")
+              "función o una pantalla cambie, se reemplazan los pasos y sus figuras.")
     return d

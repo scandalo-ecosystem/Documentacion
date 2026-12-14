@@ -12,9 +12,9 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 
 | Si querés… | Abrí |
 |---|---|
-| Leer el proyecto completo | [`Documentacion/Proyecto Final/Proyecto Final - Scandalo.pdf`](Documentacion/Proyecto%20Final/Proyecto%20Final%20-%20Scandalo.pdf): portada, índice y los 15 capítulos en un solo documento (174 páginas). |
+| Leer el proyecto completo | [`Documentacion/Proyecto Final/Proyecto Final - Scandalo.pdf`](Documentacion/Proyecto%20Final/Proyecto%20Final%20-%20Scandalo.pdf): portada, índice y los 15 capítulos en un solo documento (179 páginas). |
 | Leer una etapa suelta | La carpeta de la etapa en `Documentacion/Parte 1/` o `Documentacion/Parte 2/`, que tiene el `.pdf` y el `.docx`. |
-| Ver las pantallas de la aplicación | [`Documentacion/Pantallas de Figma/`](Documentacion/Pantallas%20de%20Figma): las 10 pantallas en PNG. El archivo editable está en [Figma](https://www.figma.com/design/0lRXPVs7u5p6M9bbssqA9f/Scandalo---Prototipo). |
+| Ver las pantallas de la aplicación | [`Documentacion/Pantallas de Figma/`](Documentacion/Pantallas%20de%20Figma): las 15 pantallas en PNG. El archivo editable está en [Figma](https://www.figma.com/design/0lRXPVs7u5p6M9bbssqA9f/Scandalo---Prototipo). |
 | Ver qué falta | [`Documentacion/Pendientes.md`](Documentacion/Pendientes.md) |
 | Saber por qué se decidió algo | El archivo `Decisiones - <Etapa>.md` de la carpeta de esa etapa. |
 | Ver las devoluciones de la cátedra | [`Documentacion/Revisiones/`](Documentacion/Revisiones) |
@@ -33,7 +33,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
     ├── Proyecto Final/           # Documento integrador (.docx + .pdf + Decisiones)
     ├── Parte 1/                  # Formulación del proyecto (capítulos 1 a 11)
     ├── Parte 2/                  # Construcción del proyecto (capítulos 12 a 15)
-    ├── Pantallas de Figma/       # Las 10 pantallas del prototipo en PNG, numeradas en el orden del menú
+    ├── Pantallas de Figma/       # Las 15 pantallas del prototipo en PNG, en el orden del Manual
     ├── Pendientes.md             # Todo lo abierto: decisiones del equipo, propuestas, revisiones externas
     ├── Revisiones/               # Devoluciones de la cátedra y correcciones aplicadas
     ├── _generador/               # Código Python que genera todos los .docx/.pdf, el Excel y el integrador

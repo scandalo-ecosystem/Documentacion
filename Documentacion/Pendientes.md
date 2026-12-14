@@ -55,8 +55,8 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 - [x] **Diseño (cap. 13).** Hecha el 2026-12-14: 12 patrones, diagrama de clases en 3 figuras y diagrama de datos en 3 figuras, con diccionario. El DER pasa de 15 a 19 tablas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO) y suma `precio_carta`. Ver `Parte 2/2.2 Diseño/Decisiones - Diseño.md`.
 - [x] **Arquitectura (cap. 14).** Hecha el 2026-12-14: modelo arquitectónico, 3 diagramas de componentes, despliegue con entornos, y plan de pruebas con 12 pruebas funcionales (CP-01 a CP-12) y una herramienta por capa. Ingreso con correo por el backend (tabla INTENTOS_INGRESO, el modelo pasa a 20 tablas) y RLS sin políticas. Ver `Parte 2/2.3 Arquitectura/Decisiones - Arquitectura.md`.
 - [ ] **Integración continua y lote de comprobantes reales** para medir precisión y tiempos (RNF-02, RNF-03): esperan al repositorio y a la construcción. Etapa: Arquitectura.
-- [x] **Manual de usuario (cap. 15).** Hecha el 2026-12-14: 13 secciones en el orden del menú, 10 pantallas de Figma y tabla de mensajes y solución de problemas. Ver `Parte 2/2.4 Manual de usuario/Decisiones - Manual de usuario.md`.
-- [ ] **Pantallas faltantes en Figma:** registro, alta del negocio, proveedores, perfil y usuarios; el manual las describe solo con texto.
+- [x] **Manual de usuario (cap. 15).** Hecha el 2026-12-14: 13 secciones en el orden del menú, 15 pantallas de Figma y tabla de mensajes y solución de problemas. Ver `Parte 2/2.4 Manual de usuario/Decisiones - Manual de usuario.md`.
+- [x] **Pantallas faltantes en Figma** (2026-12-14): registro, alta del negocio, proveedores, perfil y usuarios, diseñadas y sumadas a Dominio y al Manual.
 - [ ] **Dirección web (dominio .com.ar)** sin nombre definido.
 
 ## 5. Configuración
@@ -66,6 +66,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Pantallas faltantes en Figma**, a pedido del usuario: Registro, Alta del negocio, Proveedores, Perfil y Usuarios del negocio, con el estilo de las demás y conectadas en el prototipo. Las 15 pantallas se renumeraron en el orden del Manual (01 Registro … 15 Usuarios del negocio). Dominio y requerimientos queda en 45 páginas, el Manual en 18 y el integrador en 179.
 - 2026-12-14: **Todo el material al repositorio**, a pedido del usuario: Diapositivas, Proyectos Pasados, Estudio de Mercado y Analisis de Riesgos viejos. El repositorio es privado. El `.gitignore` queda solo con temporales.
 - 2026-12-14: **Pantallas de Figma** en `Documentacion/Pantallas de Figma/`, numeradas en el orden del menú (01 Ingresar … 10 Reportes y alertas), a pedido del usuario; el generador las lee de ahí (`pantallas.py`). Se descartó una exportación vieja del dashboard (variante delivery, con el margen del Salmón en 47,3%).
 - 2026-12-14: **Carpetas reorganizadas por parte**, a pedido del usuario: `Parte 1/1.1 Conceptualizaciones básicas` … `1.11 Impacto ambiental` y `Parte 2/2.1 Dominio y requerimientos` … `2.4 Manual de usuario`, en el orden del proyecto. Objetivos queda dentro de 1.1. Logo del prototipo en la portada del integrador.

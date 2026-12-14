@@ -758,7 +758,10 @@ def _figuras(carpeta):
                            ("f_menu", "menu-screen"), ("f_facturas", "facturas-screen"),
                            ("f_login", "ingresar-screen"), ("f_cargar", "cargar-comprobante-mobile"),
                            ("f_revisar", "revisar-comprobante-screen"), ("f_plato", "plato-escandallo-screen"),
-                           ("f_pedido", "pedido-screen"), ("f_alertas", "alertas-screen")]:
+                           ("f_pedido", "pedido-screen"), ("f_alertas", "alertas-screen"),
+                           ("f_registro", "registro-screen"), ("f_alta", "alta-negocio-screen"),
+                           ("f_prov", "proveedores-screen"), ("f_perfil", "perfil-screen"),
+                           ("f_usuarios", "usuarios-screen")]:
         f[clave] = pantallas.ruta(archivo)
     return f
 
@@ -1088,6 +1091,13 @@ def construir(DocScandalo):
               "lista de insumos, en la factura que lo trajo y en el escandallo de los platos que lo usan.")
 
     d.subseccion("11.3 Pantallas")
+    d.parrafo("El registro permite crear la cuenta con Google o con correo y contraseña, con la regla de la "
+              "contraseña a la vista y la aceptación expresa de los Términos y Condiciones y la Política de "
+              "Privacidad; avisa que se envía un correo de verificación (CU-01 y SG-1).")
+    d.figura(F["f_registro"], "Crear una cuenta.", ancho_pt=390)
+    d.parrafo("En el primer ingreso se da de alta el negocio: nombre, rubro, CUIT opcional, moneda y plan, con "
+              "lo que incluye cada uno. Quien lo crea queda como Dueño (CU-04 y SG-2).")
+    d.figura(F["f_alta"], "Dar de alta el negocio.", ancho_pt=390)
     d.parrafo("La pantalla de ingreso ofrece Google o el correo y la contraseña, y recuerda que al ingresar se "
               "aceptan los Términos y Condiciones y la Política de Privacidad (CU-02).")
     d.figura(F["f_login"], "Ingresar.", ancho_pt=390)
@@ -1115,6 +1125,11 @@ def construir(DocScandalo):
               "aumentaron más. Desde abajo se actualizan precios a mano, se importa una factura o se carga un "
               "insumo nuevo (CU-17 y CU-18).")
     d.figura(F["f_insumos"], "Insumos.", ancho_pt=390)
+    d.parrafo("Proveedores lista cada proveedor con su CUIT, WhatsApp, cantidad de insumos, última compra y "
+              "estado; el elegido muestra al costado sus datos de contacto, los insumos que se le compran y sus "
+              "últimos comprobantes, y desde ahí se edita, se desactiva o se le arma un pedido (CU-13, PP-1 y "
+              "PP-2). Un gráfico compara las compras del último mes por proveedor.")
+    d.figura(F["f_prov"], "Proveedores.", ancho_pt=390)
     d.parrafo("El pedido propone las cantidades de los insumos que están debajo del stock mínimo, calcula el total "
               "con el último precio de cada uno y arma el mensaje para el proveedor, que se envía por WhatsApp o "
               "por correo (CU-14 y CU-15). Es una función del plan avanzado.")
@@ -1133,6 +1148,15 @@ def construir(DocScandalo):
               "afectada. Al costado se configuran los umbrales y el resumen diario por correo, y se descargan los "
               "reportes en Excel del plan avanzado (CU-27).")
     d.figura(F["f_alertas"], "Reportes y alertas.", ancho_pt=390)
+    d.parrafo("El perfil reúne los datos personales, el cambio de contraseña, el resumen diario por correo, los "
+              "negocios del usuario con su rol, la descarga de los datos personales y la baja de la cuenta, que "
+              "queda bloqueada mientras el usuario sea el único Dueño de un negocio (CU-06 y SG-7).")
+    d.figura(F["f_perfil"], "Perfil.", ancho_pt=390)
+    d.parrafo("La configuración del negocio tiene las pestañas de datos, usuarios y plan. En «Usuarios» el Dueño "
+              "ve quién trabaja en el negocio, cambia roles, quita accesos e invita a una persona como Encargado "
+              "o Cocinero; la invitación pendiente muestra cuándo vence. Al costado se resume el plan vigente "
+              "(CU-05, SG-6 y SG-8).")
+    d.figura(F["f_usuarios"], "Usuarios del negocio.", ancho_pt=390)
 
     # 12 ------------------------------------------------------------
     d.seccion("12. Diagrama de objetos")

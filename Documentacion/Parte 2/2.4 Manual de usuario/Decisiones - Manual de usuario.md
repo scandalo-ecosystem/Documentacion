@@ -18,14 +18,14 @@ Capítulo 15, la última etapa de la Parte 2 (2026-12-14). Es un manual paso a p
 12. Mensajes y solución de problemas.
 13. Conclusión.
 
-El documento tiene 16 páginas y 10 figuras: las pantallas de Figma de `Documentacion/Pantallas de Figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
+El documento tiene 18 páginas y 15 figuras: las pantallas de Figma de `Documentacion/Pantallas de Figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
 
 ## 2. Decisiones tomadas
 
 | Decisión | Alternativas consideradas | Justificación | Quién la confirmó |
 |---|---|---|---|
 | Orden del manual = orden del menú lateral de las pantallas, después de cuenta y acceso | Orden por módulo de Dominio (SG, ID, PP…) | El usuario del local encuentra cada función donde la ve en pantalla. | Propuesta, a confirmar |
-| Funciones sin pantalla en Figma (registro, alta del negocio, recuperación, proveedores, perfil, usuarios, plan) descriptas solo con texto, a partir de los RF | Dibujar bocetos nuevos; diseñar las pantallas en Figma | No se inventan pantallas. Se completan cuando se diseñen. | Propuesta, a confirmar |
+| Funciones sin pantalla en Figma descriptas primero solo con texto; el 2026-12-14 se diseñaron registro, alta del negocio, proveedores, perfil y usuarios, y se sumaron como figuras (recuperación de contraseña y plan siguen solo con texto, dentro de otras pantallas) | Dibujar bocetos nuevos | Las pantallas se diseñaron en Figma, como las demás. | Usuario (2026-12-14) |
 | Mensajes de error textuales, tomados de los RF (SG-1.3, SG-1.4, SG-3.1, ID-1.1, ID-2.1, ID-3.1, PP-4.2) | Redactar mensajes nuevos | Coherencia con Dominio y con las pruebas de Arquitectura. Los mensajes sin texto definido (bloqueo, error de lectura, plan avanzado) se describen sin comillas. | Propuesta, a confirmar |
 | Severidad de las alertas con los rótulos de la pantalla (Alta, Media, Baja) | Crítica, advertencia e informativa (Dominio) | Es lo que ve el usuario. Los umbrales se explican con las reglas de AN-1. | Propuesta, a confirmar |
 
@@ -54,4 +54,4 @@ El documento tiene 16 páginas y 10 figuras: las pantallas de Figma de `Document
   - "Queso mozzarella aumentó 12,5%" figura con severidad Alta. Con el umbral de 5%, recién es crítica desde el 15%.
   - "Salmón grillado quedó con margen de 52,7%" (objetivo 55%) también figura como Alta. Está a 2,3 puntos del objetivo: sería advertencia (Media).
   - Hay que corregir la pantalla o los ejemplos.
-- **Pantallas faltantes en Figma:** registro, alta del negocio, lista de proveedores, perfil y usuarios del negocio.
+- ~~**Pantallas faltantes en Figma:** registro, alta del negocio, lista de proveedores, perfil y usuarios del negocio.~~ Resuelto el 2026-12-14.
