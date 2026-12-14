@@ -73,5 +73,5 @@ El documento tiene 16 páginas y 4 figuras, dibujadas con `diagramas.py` (`compo
 ## 5. Pendientes y preguntas abiertas
 
 - Confirmar las propuestas de la tabla 2.
-- ~~Integración continua sin repositorio definido.~~ Resuelto el 2026-12-14: GitHub Actions en repositorios privados de scandalo-ecosystem. **Lote de comprobantes reales** definido (usuario, 2026-12-14): al menos 50 comprobantes de al menos 5 proveedores, pedidos a locales de la encuesta, facturas A y B y remitos, foto y PDF, datos personales tachados. Se junta y se corre durante la construcción.
+- ~~Integración continua sin repositorio definido.~~ Resuelto el 2026-12-14: GitHub Actions en repositorios privados de scandalo-ecosystem. **Lote de comprobantes reales** definido (usuario, 2026-12-14): al menos 50 comprobantes de al menos 5 proveedores, pedidos a locales de la encuesta, facturas A y B y remitos, foto y PDF, datos personales tachados. Es parte del plan de la construcción; como el proyecto es hipotético (usuario, 2026-12-14), no es una tarea real del equipo.
 - Armar el lote de comprobantes reales anonimizados para medir la precisión (RNF-03) y los tiempos (RNF-02).

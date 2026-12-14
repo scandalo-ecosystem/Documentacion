@@ -1,0 +1,54 @@
+RESPUESTA A LA PRIMERA REVISIÓN - ING. GOBBE
+Borrador para revisar por el equipo antes de enviar (2026-12-14)
+Adjuntos sugeridos: Análisis de riesgos - Scandalo.pdf y
+Proyecto Final - Scandalo.pdf (documento integrador)
+
+
+Asunto: Proyecto Final Scandalo - Correcciones de la primera revisión
+
+Buenas tardes, Ing. Gobbe:
+
+Muchas gracias por la revisión y por los comentarios. Le contamos cómo
+aplicamos cada punto.
+
+Objetivos y Localización
+Los dejamos como estaban, según lo conversado. Sobre el punto 4.2.1,
+reconocer los nombres de los platos a partir de la imagen de un menú: lo
+incorporamos al diseño de la aplicación. En Tecnología, la API de IA
+interpreta el texto de los menús, y en Dominio y requerimientos quedó
+como el caso de uso "Importar la carta desde un menú": el dueño sube una
+foto o un PDF de la carta, revisa los platos detectados y los confirma.
+
+Análisis de riesgos
+- Planes de contingencia: los dejamos solo para R1 (falla del OCR), R2
+  (seguridad de los datos) y R3 (caída del sistema), que requieren actuar
+  de inmediato. Para R4 (APIs externas) y R5 (adopción) definimos un
+  seguimiento de indicadores y, ante un desvío, una reunión del equipo
+  para redefinir y corregir el plan.
+- Numeración: la conclusión pasó a ser la sección 6.
+
+Citas y referencias
+- Norma: usamos APA 7 en todos los documentos. Las notas al pie y los
+  hipervínculos informales se reemplazaron por citas en el texto, con
+  autor y año, y cada fuente figura con autor, fecha de publicación,
+  título, fecha de acceso y URL.
+- Ubicación: en los documentos de cada etapa, las referencias van al
+  final de la etapa. En el documento integrador del proyecto van todas
+  juntas al final, en una sola lista alfabética.
+
+Además, completamos las etapas que faltaban: Inversión, Financiamiento,
+Rentabilidad y Conceptualizaciones básicas en la Parte 1, y Dominio y
+requerimientos, Diseño, Arquitectura y Manual de usuario en la Parte 2.
+Adjuntamos el documento integrador con los 15 capítulos y el Análisis de
+riesgos corregido.
+
+Quedamos atentos a cualquier comentario.
+
+Saludos cordiales,
+
+Ancherama Ignacio
+Della Vecchia Priscila
+Gonzalez Tomás
+Sanchez Agustín
+Trotta Milagros
+Vazquez Julián

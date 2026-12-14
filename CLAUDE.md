@@ -41,11 +41,12 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Las 15 etapas están documentadas.** Próximo paso: lo que quede en `Pendientes.md` (confirmaciones del equipo, revisiones externas, dominio web).
 - **Carpetas por parte (2026-12-14):** las etapas están en `Documentacion/Parte 1/1.1 …` a `1.11 …` y `Parte 2/2.1 …` a `2.4 …` (orden del proyecto); Objetivos dentro de 1.1. El integrador tiene el logo del prototipo en la portada (`_generador/logo-scandalo.png`).
 - **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. El repositorio es **privado** y desde el 2026-12-14 se sube **todo**, incluido el material de consulta (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), por decisión del usuario; el `.gitignore` solo excluye temporales. `http.postBuffer` en 500 MB porque el primer push se cortaba.
-- **Dirección web (2026-12-14):** **scandalo.com.ar** (usuario), en Costos, Responsabilidad legal, Arquitectura y Manual.
+- **Dirección web (2026-12-14):** **scandalo.com.ar** (usuario), en Costos, Responsabilidad legal, Arquitectura y Manual. Es hipotética: no se registra.
 - **Propuestas confirmadas (2026-12-14):** el usuario confirmó todas las propuestas de las 15 etapas sin cambios; Rentabilidad explica en 3.2 el mantenimiento y soporte no imputados.
 - **Todo lo abierto** está en `Documentacion/Pendientes.md`: respuesta al Ing. Gobbe (se envía al cerrar los pendientes), supuestos, revisiones externas y lo que espera a la construcción.
 
 **Cómo prefiere trabajar el usuario:**
+- **El proyecto es hipotético** (usuario, 2026-12-14): los documentos describen un plan, pero el equipo no va a registrar el dominio, consultar a un abogado, hacer trámites (AAIP, NIC, marca), firmar contratos ni contactar proveedores. No proponer esas acciones como pendientes reales; si un documento las menciona, son parte del plan.
 - **Idioma:** español.
 - **Preguntas:** cuando falta un dato, preguntar con opciones concretas y marcar la recomendada. El usuario suele elegirla o pedir "dejala como pendiente para revisar luego": en ese caso se aplica y se registra en `Pendientes.md` y en el `Decisiones` de la etapa.
 - **Devoluciones de la cátedra:** el usuario pega el mail del profesor. Se aplican las correcciones y se deja un archivo de texto plano `Documentacion/Revisiones/Revisión N - <Profesor>.txt` con:

@@ -12,7 +12,7 @@ Datos que bloquean o cambian cifras de otras etapas.
 
 | # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
 |---|---|---|---|
-| 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias por etapa) | Primera revisión | — |
+| 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias al final de cada etapa y todas juntas al final del integrador). Borrador listo en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`; lo envía el equipo cuando decida | Primera revisión | — |
 
 Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 
@@ -22,7 +22,7 @@ No queda ninguna: el usuario confirmó todas el 2026-12-14 (ver Resueltos).
 
 ## 3. Revisiones externas
 
-No queda ninguna antes de la entrega. La revisión del abogado se hace antes del lanzamiento (ver sección 4).
+No queda ninguna. La revisión del abogado figura en Responsabilidad legal como parte del plan; como el proyecto es hipotético, no se hace.
 
 ## 4. Etapas que faltan documentar
 
@@ -39,8 +39,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 - [x] **Dominio y requerimientos (cap. 12).** Hecha el 2026-12-09: 7 módulos, 42 requisitos funcionales, 12 no funcionales, 31 casos de uso (11 detallados), 8 diagramas de secuencia y 8 de comunicación, mock-ups (10 pantallas de Figma), navegación y diagrama de objetos (41 páginas). El 2026-12-14 se sumaron las pantallas de Figma: 4 del equipo (dashboard, insumos, menú, facturas) y 6 diseñadas por Claude en el mismo archivo (ingresar, cargar comprobante en celular, revisar factura, escandallo, nuevo pedido, reportes y alertas), exportadas a `Documentacion/Pantallas de Figma/`. Ya no quedan bocetos. Ese mismo día, a pedido del usuario: el margen del Salmón grillado se corrigió a 52,7% (decía 47,3%, que es el food cost), se agregó **Proveedores** al menú lateral de todas las pantallas ("Proveedores y pedidos" no entra en una línea) y se conectó el prototipo: cada ítem del menú y los botones principales navegan, incluido Reportes y alertas, que antes no llevaba a ningún lado. Hay un segundo punto de inicio, "Ingreso". Ver `Parte 2/2.1 Dominio y requerimientos/Decisiones - Dominio y requerimientos.md`.
 - [x] **Diseño (cap. 13).** Hecha el 2026-12-14: 12 patrones, diagrama de clases en 3 figuras y diagrama de datos en 3 figuras, con diccionario. El DER pasa de 15 a 19 tablas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO) y suma `precio_carta`. Ver `Parte 2/2.2 Diseño/Decisiones - Diseño.md`.
 - [x] **Arquitectura (cap. 14).** Hecha el 2026-12-14: modelo arquitectónico, 3 diagramas de componentes, despliegue con entornos, y plan de pruebas con 12 pruebas funcionales (CP-01 a CP-12) y una herramienta por capa. Ingreso con correo por el backend (tabla INTENTOS_INGRESO, el modelo pasa a 20 tablas) y RLS sin políticas. Ver `Parte 2/2.3 Arquitectura/Decisiones - Arquitectura.md`.
-- [ ] **Revisión del abogado antes del lanzamiento** (decisión del usuario, 2026-12-14): los Términos y Condiciones y la Política de Privacidad, en especial el envío a DeepSeek (China) de razón social, CUIT y domicilio de los proveedores y la cláusula del cliente al cargar datos de terceros. Responsabilidad legal ya la planifica; no bloquea la entrega. Etapa: Responsabilidad legal.
-- [ ] **Configurar GitHub Actions y juntar el lote de comprobantes** (definidos el 2026-12-14): CI en los repositorios del código en scandalo-ecosystem; lote de al menos 50 comprobantes reales de al menos 5 proveedores para medir RNF-02 y RNF-03. Se hacen al empezar la construcción; no bloquean la entrega. Etapa: Arquitectura.
+- El proyecto es **hipotético** (usuario, 2026-12-14): la revisión del abogado, la integración continua con GitHub Actions, el lote de comprobantes, la inscripción en la AAIP y el dominio scandalo.com.ar forman parte del plan que describen los documentos, pero no son tareas reales del equipo.
 - [x] **Manual de usuario (cap. 15).** Hecha el 2026-12-14: 13 secciones en el orden del menú, 15 pantallas de Figma y tabla de mensajes y solución de problemas. Ver `Parte 2/2.4 Manual de usuario/Decisiones - Manual de usuario.md`.
 - [x] **Pantallas faltantes en Figma** (2026-12-14): registro, alta del negocio, proveedores, perfil y usuarios, diseñadas y sumadas a Dominio y al Manual.
 - [x] **Dirección web** (2026-12-14): **scandalo.com.ar**, decisión del usuario.
@@ -52,9 +51,10 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Todo el proyecto es hipotético** (usuario): no se registra el dominio, no se consulta a un abogado, no se hace el trámite de la AAIP ni se redacta un contrato de la sociedad. Esas acciones quedan como parte del plan descripto en los documentos, que no cambian. Solo queda responder al Ing. Gobbe (borrador en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`).
 - 2026-12-14: **Integración continua y lote de comprobantes** definidos (usuario): GitHub Actions en scandalo-ecosystem (plan gratuito, USD 12/mes de cómputo, citado en APA) y lote de al menos 50 comprobantes de al menos 5 proveedores. Arquitectura queda en 16 páginas y el integrador en 179.
 - 2026-12-14: **Revisión del abogado** (usuario): se hace antes del lanzamiento, como ya dice Responsabilidad legal; deja de ser un pendiente de la entrega y pasa a la etapa de construcción. Los documentos no cambian.
-- 2026-12-14: **Costo de la AAIP**: las páginas oficiales de argentina.gob.ar dicen «Gratuito» tanto para inscribir al responsable como para registrar la base; la inscripción no vence. Responsabilidad legal lo cita (AAIP, s.f.-a y s.f.-b, acceso 14/12/2026). Para inscribir al responsable se adjunta el contrato o estatuto de la sociedad: el equipo tendría que tener un contrato escrito de la sociedad de hecho al hacer el trámite.
+- 2026-12-14: **Costo de la AAIP**: las páginas oficiales de argentina.gob.ar dicen «Gratuito» tanto para inscribir al responsable como para registrar la base; la inscripción no vence. Responsabilidad legal lo cita (AAIP, s.f.-a y s.f.-b, acceso 14/12/2026).
 - 2026-12-14: **Supuestos cerrados** (usuario): una reunión presencial por semana en Campana, 150 W por notebook y responsables de módulo sin nombres. Los documentos no cambian.
 - 2026-12-14: **Propuestas confirmadas por el usuario**, todas sin cambios: Inversión (depreciación y amortización en Rentabilidad), Financiamiento (modelo de caja, cuota redondeada, marca en el mes 1, IA en 5 meses), Rentabilidad (rampa lineal de clientes), Conceptualizaciones (usuarios mayores de edad), Responsabilidad legal (resguardos de la Ley 24.240), Dominio (módulo SG, 5 usuarios, 10 MB y 10 archivos, umbrales de alertas, fórmulas, bloqueo de 15 minutos, valores de los no funcionales, `precio_carta`, cobro fuera de la app, Excel), Diseño, Arquitectura, Manual y el documento integrador. Único cambio: Rentabilidad ahora explica en 3.2 que el mantenimiento y el soporte no se imputan y cuánto bajaría el VAN si se pagaran (realista con la inversión total: USD -7.227,04). Integrador: 178 páginas.
 - 2026-12-14: **Ubicación de las Referencias** (usuario): en el integrador van todas juntas al final, en una sola lista alfabética (62 fuentes, 6 páginas), con las letras APA asignadas para todo el documento; en los documentos por etapa siguen al final de cada etapa. El integrador queda en 177 páginas. Solo falta comunicárselo al Ing. Gobbe.
