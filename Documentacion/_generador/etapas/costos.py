@@ -225,7 +225,7 @@ def construir(DocScandalo):
         anchos=[200, 181, 110], junta=True,
     )
     d.parrafo([
-        ("A esto se suma el dominio .com.ar, con un arancel anual de ", {}),
+        ("A esto se suma el dominio scandalo.com.ar, con un arancel anual de ", {}),
         (ars(D.DOMINIO_ARS_ANUAL) + ", según los aranceles 2026 de NIC Argentina " + R.c("nic"), {}),
         (f" ({usd(r['dominio_mes'])} por mes). El certificado de seguridad (SSL) está incluido sin costo en "
          "Vercel.", {}),

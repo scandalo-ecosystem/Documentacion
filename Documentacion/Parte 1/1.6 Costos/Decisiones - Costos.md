@@ -74,3 +74,4 @@ Se identificaron, clasificaron (directos/indirectos, CAPEX/OPEX, fijos/variables
 - ~~Mensajería~~: resuelto el 2026-12-08, wa.me + email gratuito (USD 0).
 - **Tarifa de IA:** se usó la tarifa pico; fuera de pico cuesta la mitad.
 - **Push al repositorio:** pendiente hasta que el usuario indique la URL (regla 7 de CLAUDE.md).
+- **Dirección web (2026-12-14, usuario):** el dominio presupuestado es **scandalo.com.ar** (NIC Argentina, mismo arancel; las cifras no cambian).

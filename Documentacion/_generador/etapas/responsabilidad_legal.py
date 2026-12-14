@@ -237,7 +237,7 @@ def construir(DocScandalo):
     for rot, txt in [
         ("Partes:", "la sociedad de hecho titular de Scandalo (el proveedor) y el local gastronómico que se "
                     "registra (el cliente)."),
-        ("Objeto:", "licencia de uso de la aplicación web para digitalizar comprobantes de compra, gestionar "
+        ("Objeto:", "licencia de uso de la aplicación web, disponible en scandalo.com.ar, para digitalizar comprobantes de compra, gestionar "
                     "escandallos y calcular costos y precios sugeridos."),
         ("Suscripción y pago:", "abono mensual por local según el plan elegido (básico o avanzado). Los precios "
                                 "se informan antes de contratar y su modificación se notifica con anticipación."),

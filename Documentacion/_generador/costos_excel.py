@@ -80,7 +80,7 @@ def construir(ruta):
         ("Render Backend Core (0,5 CPU / 512 MB)", 7, "USD/mes", "https://render.com/pricing (plan pago en producción; en desarrollo, plan gratuito)"),                         # B15
         ("Render Procesamiento OCR (1 CPU / 2 GB)", 25, "USD/mes", "https://render.com/pricing (plan pago en producción; en desarrollo, plan gratuito)"),                       # B16
         ("Supabase Pro", 25, "USD/mes", "https://supabase.com/pricing (plan pago en producción; en desarrollo, plan gratuito)"),                                               # B17
-        ("Dominio .com.ar (anual)", D.DOMINIO_ARS_ANUAL, "$ por año", "NIC Argentina (https://nic.ar), arancel 2026"),   # B18
+        ("Dominio scandalo.com.ar (anual)", D.DOMINIO_ARS_ANUAL, "$ por año", "NIC Argentina (https://nic.ar), arancel 2026"),   # B18
         ("DeepSeek deepseek-flash: input (cache miss, pico)", D.IA_PRECIO_INPUT, "USD por 1M tokens", "https://api-docs.deepseek.com/quick_start/pricing"),  # B19
         ("DeepSeek deepseek-flash: output (pico)", D.IA_PRECIO_OUTPUT, "USD por 1M tokens", "https://api-docs.deepseek.com/quick_start/pricing"),  # B20
         ("Valor UMAPI", D.UMAPI_ARS, "$", "https://portaltramites.inpi.gob.ar/InfoPortal/Aranceles"),                  # B21
@@ -205,7 +205,7 @@ def construir(ruta):
                           "Costo total mensual", "Tipo", "¿Se imputa?"], [44, 58, 22, 16, 18, 10, 40])
     fila_ia = 15 + [n for n, _ in D.ESCENARIOS_OCR].index(D.IA_ESCENARIO_OPEX)
     opex = [
-        ("Dominio y certificado de seguridad", "Dominio .com.ar (prorrateo mensual); SSL incluido en Vercel", "1 dominio", f"={P}B18/12/{P}B4", "=D4", "Fijo"),
+        ("Dominio y certificado de seguridad", "Dominio scandalo.com.ar (prorrateo mensual); SSL incluido en Vercel", "1 dominio", f"={P}B18/12/{P}B4", "=D4", "Fijo"),
         ("Alojamiento: Vercel Pro", "Frontend web", "1 miembro", f"={P}B13", "=D5", "Fijo"),
         ("Alojamiento: Render Pro", "Espacio de trabajo del servidor", "1 suscripción", f"={P}B14", "=D6", "Fijo"),
         ("Alojamiento: Render Backend Core", "Instancia 0,5 CPU / 512 MB", "1 instancia", f"={P}B15", "=D7", "Fijo"),

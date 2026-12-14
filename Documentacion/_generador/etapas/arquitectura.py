@@ -55,7 +55,7 @@ ENTORNOS = [
     ("Desarrollo y pruebas", "Planes gratuitos de Vercel, Render y Supabase", "Los servicios gratuitos de Render "
      "se suspenden tras 15 minutos sin tráfico; el backend despierta al servicio OCR con una solicitud al crear "
      "una tarea.", "Pruebas de integración, de API y de punta a punta; demostraciones a la cátedra."),
-    ("Producción", "Vercel Pro, Render Pro y Supabase Pro (São Paulo)", "Backend Core 0,5 CPU / 512 MB; servicio "
+    ("Producción", "Vercel Pro, Render Pro y Supabase Pro (São Paulo)", "Aplicación web en el dominio scandalo.com.ar (NIC Argentina, apuntado a Vercel). Backend Core 0,5 CPU / 512 MB; servicio "
      "OCR 1 CPU / 2 GB como servicio en segundo plano; backups diarios con 7 días de retención.",
      "Atender a los locales desde el lanzamiento (Costos y Rentabilidad)."),
 ]

@@ -98,8 +98,8 @@ def construir(DocScandalo):
     # 2 -------------------------------------------------------------
     d.seccion("2. Antes de empezar")
     d.subseccion("2.1 Qué se necesita")
-    d.vineta("Scandalo es una aplicación web: no se instala. Se abre desde el navegador, escribiendo su "
-             "dirección o desde un acceso guardado en favoritos.", rotulo="Sin instalación:")
+    d.vineta("Scandalo es una aplicación web: no se instala. Se abre desde el navegador, escribiendo la "
+             "dirección **scandalo.com.ar** o desde un acceso guardado en favoritos.", rotulo="Sin instalación:")
     d.vineta("Funciona en las dos últimas versiones de Chrome, Edge, Firefox y Safari, en computadoras y en "
              "celulares. En el celular las pantallas se acomodan en una sola columna.", rotulo="Navegador:")
     d.vineta("Hace falta conexión a Internet. Las fotos de los comprobantes se suben desde la cámara del celular, "

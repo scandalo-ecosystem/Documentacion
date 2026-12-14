@@ -73,7 +73,7 @@ SERVICIOS = [  # (componente según diagrama de despliegue, servicio y plan, USD
     ("Procesamiento OCR", "Render, instancia 1 CPU / 2 GB", 25.0),
     ("Base de datos, autenticación y almacenamiento (bucket)", "Supabase Pro", 25.0),
 ]
-DOMINIO_ARS_ANUAL = 8_500.0        # .com.ar en NIC Argentina (SSL incluido en Vercel)
+DOMINIO_ARS_ANUAL = 8_500.0        # scandalo.com.ar en NIC Argentina (SSL incluido en Vercel)
 # Decisión del 2026-12-08, confirmada el 2026-12-09: planes gratuitos de Vercel, Render y Supabase durante el
 # desarrollo; planes pagos (SERVICIOS) desde la salida a producción.
 PLANES_GRATUITOS_DESARROLLO = True
@@ -195,7 +195,7 @@ def calcular():
     mant = MANTENIMIENTO_HS * VALOR_HORA_OPERACION
     sop = SOPORTE_HS * VALOR_HORA_OPERACION
     r["opex"] = [  # (concepto, detalle, cantidad, unitario, mensual, tipo, se_imputa)
-        ("Dominio y certificado de seguridad", "Dominio .com.ar (prorrateo mensual); SSL incluido en Vercel", "1 dominio", r["dominio_mes"], r["dominio_mes"], "Fijo", True),
+        ("Dominio y certificado de seguridad", "Dominio scandalo.com.ar (prorrateo mensual); SSL incluido en Vercel", "1 dominio", r["dominio_mes"], r["dominio_mes"], "Fijo", True),
         ("Alojamiento: Vercel Pro", "Frontend web", "1 miembro", 20.0, 20.0, "Fijo", True),
         ("Alojamiento: Render Pro", "Espacio de trabajo del servidor", "1 suscripción", 25.0, 25.0, "Fijo", True),
         ("Alojamiento: Render Backend Core", "Instancia 0,5 CPU / 512 MB", "1 instancia", 7.0, 7.0, "Fijo", True),

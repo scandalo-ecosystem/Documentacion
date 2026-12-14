@@ -41,6 +41,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Las 15 etapas están documentadas.** Próximo paso: lo que quede en `Pendientes.md` (confirmaciones del equipo, revisiones externas, dominio web).
 - **Carpetas por parte (2026-12-14):** las etapas están en `Documentacion/Parte 1/1.1 …` a `1.11 …` y `Parte 2/2.1 …` a `2.4 …` (orden del proyecto); Objetivos dentro de 1.1. El integrador tiene el logo del prototipo en la portada (`_generador/logo-scandalo.png`).
 - **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. El repositorio es **privado** y desde el 2026-12-14 se sube **todo**, incluido el material de consulta (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), por decisión del usuario; el `.gitignore` solo excluye temporales. `http.postBuffer` en 500 MB porque el primer push se cortaba.
+- **Dirección web (2026-12-14):** **scandalo.com.ar** (usuario), en Costos, Responsabilidad legal, Arquitectura y Manual.
 - **Todo lo abierto** está en `Documentacion/Pendientes.md`: decisiones del equipo, propuestas a confirmar, revisiones externas, etapas que faltan.
 
 **Cómo prefiere trabajar el usuario:**

@@ -49,7 +49,7 @@ El documento tiene 18 páginas y 15 figuras: las pantallas de Figma de `Document
 
 ## 5. Pendientes y preguntas abiertas
 
-- **Dirección web de Scandalo:** Costos presupuesta un dominio .com.ar, pero el nombre no está definido. El manual dice "su dirección" sin escribirla.
+- ~~**Dirección web de Scandalo:** sin nombre definido.~~ Resuelto el 2026-12-14: **scandalo.com.ar** (usuario); el manual la nombra en 2.1.
 - ~~**Pantalla de Reportes y alertas (Figma):** hay dos ejemplos que no siguen las reglas de AN-1.~~ Resuelto el 2026-12-14: la mozzarella (12,5%) pasó a Media, el salmón queda en Alta con objetivo de 65% (12,3 puntos debajo) y los contadores quedaron en Alta 1, Media 3 y Baja 2. Detalle original:
   - "Queso mozzarella aumentó 12,5%" figura con severidad Alta. Con el umbral de 5%, recién es crítica desde el 15%.
   - "Salmón grillado quedó con margen de 52,7%" (objetivo 55%) también figura como Alta. Está a 2,3 puntos del objetivo: sería advertencia (Media).
