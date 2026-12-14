@@ -28,6 +28,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 ├── Scandalo Propuesta Técnica…   # Propuesta técnica original del equipo (stack y diagramas)
 ├── Clases/                       # Notas de clase
 ├── Prototipo/prototipo/          # Demo en FastAPI + SQLite + Docker (costeo de una pizzería)
+├── Diapositivas/ · Proyectos Pasados/ · Estudio de Mercado/ · Analisis de Riesgos/   # Material de consulta (ver abajo)
 └── Documentacion/
     ├── Proyecto Final/           # Documento integrador (.docx + .pdf + Decisiones)
     ├── Parte 1/                  # Formulación del proyecto (capítulos 1 a 11)
@@ -96,10 +97,11 @@ Todos los documentos usan el mismo estilo:
 
 La especificación completa está en `CLAUDE.md`, §4.
 
-## Qué no está en el repositorio
+## Material de consulta
 
-El material de terceros queda solo en las computadoras del equipo y está excluido en `.gitignore`:
+Además de la documentación, el repositorio guarda el material que el equipo usa como referencia. No forma parte de los entregables:
 
-- las diapositivas de la cátedra;
-- el proyecto de otro grupo que se usa como referencia de estructura;
-- copias viejas de etapas descartadas.
+- `Diapositivas/`: diapositivas de la cátedra de cada etapa (marco teórico).
+- `Proyectos Pasados/`: proyectos aprobados de otros grupos, que se usan como guía de estructura.
+- `Estudio de Mercado/` y `Analisis de Riesgos/`: material viejo de las primeras etapas, ya reemplazado por los documentos de `Documentacion/`.
+- `Clases/`: notas de clase.

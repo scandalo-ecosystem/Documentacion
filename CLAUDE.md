@@ -40,7 +40,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Documento integrador (2026-12-14):** `Documentacion/Proyecto Final/Proyecto Final - Scandalo.docx/.pdf`, 174 páginas. Lo arma `_generador/integrador.py` con `python generar.py integrado`: portada (UTN FRD, docentes, integrantes), índice con páginas en dos pasadas, separadores de Parte 1 y 2, y los 15 capítulos con secciones y figuras numeradas por capítulo. Las Referencias quedan por capítulo; Objetivos no va aparte, porque lo absorbe Conceptualizaciones. **Al cambiar cualquier etapa, regenerar también el integrado.** Ver `Decisiones - Proyecto Final.md`.
 - **Las 15 etapas están documentadas.** Próximo paso: lo que quede en `Pendientes.md` (confirmaciones del equipo, pantallas de Figma faltantes, dominio web).
 - **Carpetas por parte (2026-12-14):** las etapas están en `Documentacion/Parte 1/1.1 …` a `1.11 …` y `Parte 2/2.1 …` a `2.4 …` (orden del proyecto); Objetivos dentro de 1.1. El integrador tiene el logo del prototipo en la portada (`_generador/logo-scandalo.png`).
-- **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. Se sube todo menos el material de terceros (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), excluido en `.gitignore`. `http.postBuffer` en 500 MB porque el primer push se cortaba.
+- **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. El repositorio es **privado** y desde el 2026-12-14 se sube **todo**, incluido el material de consulta (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), por decisión del usuario; el `.gitignore` solo excluye temporales. `http.postBuffer` en 500 MB porque el primer push se cortaba.
 - **Todo lo abierto** está en `Documentacion/Pendientes.md`: decisiones del equipo, propuestas a confirmar, revisiones externas, etapas que faltan.
 
 **Cómo prefiere trabajar el usuario:**
@@ -104,7 +104,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 4. **Ser lo más descriptivo posible.** Redacción completa, en español rioplatense formal (impersonal o primera persona del plural, como los documentos existentes), con introducción, desarrollo justificado y conclusión en cada etapa. Nada de punteos sueltos sin explicación.
 5. **Pensarlo y relacionarlo.** Antes de escribir: releer las etapas existentes (§1), el material de cátedra de esa etapa (§7) y el capítulo equivalente de FaltaUno. Cada etapa debe citar/relacionarse con las anteriores (p. ej. Inversión usa la localización elegida; Rentabilidad usa Inversión y Costos; Riesgos se cruza con Tecnología).
 6. **No asumir: preguntar.** Si falta un dato (cifras, precios, nombres del equipo, decisiones técnicas, fuentes), **consultar al usuario** en lugar de inventarlo. No completar con datos genéricos ni “de relleno”. Si se usa un dato externo, citarlo en **APA 7** (autor, fecha de publicación, título, fecha de acceso y URL), registrándolo en `_generador/referencias.py`.
-7. **Push al terminar.** Al terminar cada documentación se hace `commit` + `push` a `https://github.com/scandalo-ecosystem/Documentacion.git` (rama `main`, configurado el 2026-12-14). Antes de subir, revisar que no entre material de terceros ni secretos; el `.gitignore` excluye FaltaUno, Diapositivas y el material viejo.
+7. **Push al terminar.** Al terminar cada documentación se hace `commit` + `push` a `https://github.com/scandalo-ecosystem/Documentacion.git` (rama `main`, configurado el 2026-12-14). Se sube toda la carpeta (decisión del usuario, 2026-12-14); antes de subir, revisar que no entren secretos (claves, contraseñas, `.env`). Si el repositorio pasara a ser público, consultar antes por el material de terceros (FaltaUno, Diapositivas).
 
 ---
 
@@ -114,8 +114,8 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 Proyecto Final/
 ├── CLAUDE.md
 ├── README.md                              # Presentación del repositorio: qué tiene cada documento y cómo regenerarlos (actualizar si cambian cifras o carpetas)
-├── .gitignore                             # Excluye material de terceros y temporales del repositorio
-├── Proyectos Pasados/                     # Fuera del repo (.gitignore): proyectos aprobados de otros grupos
+├── .gitignore                             # Excluye solo temporales (__pycache__, ~$*, .DS_Store, .env)
+├── Proyectos Pasados/                     # Proyectos aprobados de otros grupos (consulta interna)
 │   └── Proyecto Final - faltauno.pdf      # Proyecto aprobado de referencia (221 págs.)
 ├── Scandalo Propuesta Técnica- proyecto final (1).pdf  # Propuesta técnica del equipo (stack y diagramas)
 ├── Clases/                                # Notas de clase: 1. Clase 27-03-2026 (vacía), 2. Clase 10-04-2026, 3. Clase 24-04-2026 (vacía)
@@ -316,7 +316,7 @@ Para cada etapa nueva: leer el capítulo de FaltaUno correspondiente (páginas i
 
 Consultar estos puntos **antes de generar el primer documento nuevo**, y actualizar este archivo con la respuesta:
 
-- [x] **Push a repositorio** (2026-12-14): `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`; material de terceros excluido en `.gitignore` (decisión del usuario).
+- [x] **Push a repositorio** (2026-12-14): `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`, privado. Se sube toda la carpeta, material de consulta incluido (decisión del usuario, 2026-12-14).
 - [x] **Formato oficial** (confirmado por el usuario, 2026-12-04): estilo **Scandalo** (§4), el de los documentos de `Documentacion/`.
 - [x] **Variante de página** (confirmado, 2026-12-04): **A4**, encabezado `Scandalo - <Etapa>` a la izquierda y pie `Página N` a la izquierda (como Objetivos, Localización y Riesgos). La variante Carta / `Página N de M` del Estudio de mercado **no se usa**.
 - [x] **Decisiones de las etapas ya hechas** (confirmado, 2026-12-04): `Decisiones - <Etapa>.md` se crea **solo para las etapas nuevas**. Objetivos, Estudio de mercado, Localización y Análisis de riesgos no llevan este archivo; para ellas la fuente de verdad son sus PDF en `Documentacion/` (§1).

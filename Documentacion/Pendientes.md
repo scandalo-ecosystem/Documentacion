@@ -66,6 +66,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Todo el material al repositorio**, a pedido del usuario: Diapositivas, Proyectos Pasados, Estudio de Mercado y Analisis de Riesgos viejos. El repositorio es privado. El `.gitignore` queda solo con temporales.
 - 2026-12-14: **Pantallas de Figma** en `Documentacion/Pantallas de Figma/`, numeradas en el orden del menú (01 Ingresar … 10 Reportes y alertas), a pedido del usuario; el generador las lee de ahí (`pantallas.py`). Se descartó una exportación vieja del dashboard (variante delivery, con el margen del Salmón en 47,3%).
 - 2026-12-14: **Carpetas reorganizadas por parte**, a pedido del usuario: `Parte 1/1.1 Conceptualizaciones básicas` … `1.11 Impacto ambiental` y `Parte 2/2.1 Dominio y requerimientos` … `2.4 Manual de usuario`, en el orden del proyecto. Objetivos queda dentro de 1.1. Logo del prototipo en la portada del integrador.
 - 2026-12-14: **Repositorio configurado** y primer push (112 archivos). Se sube todo menos el material de terceros (FaltaUno, Diapositivas de la cátedra y las copias viejas de Estudio de Mercado y Análisis de riesgos), a pedido del usuario.
