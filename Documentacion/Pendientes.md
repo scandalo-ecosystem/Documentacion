@@ -1,0 +1,106 @@
+# Pendientes - Scandalo
+
+Lista consolidada de lo que falta definir, confirmar o hacer en la documentación del Proyecto Final. Se arma a partir de las secciones "Pendientes" y de las decisiones "Propuesta, a confirmar" de cada `Decisiones - <Etapa>.md`. Se actualiza al cerrar cada etapa.
+
+Última actualización: **2026-12-14**.
+
+---
+
+## 1. Decisiones que debe tomar el equipo
+
+Datos que bloquean o cambian cifras de otras etapas.
+
+| # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
+|---|---|---|---|
+| 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias por etapa) | Primera revisión | — |
+
+Se mantienen como supuestos (confirmados el 2026-12-09), por si el equipo tiene el dato real: reuniones presenciales una vez por semana, notebooks de 150 W y responsables de módulo sin nombres (se asignan en las reuniones).
+
+## 2. Propuestas a confirmar
+
+Ya se escribieron en los documentos y no se preguntaron en la revisión del 2026-12-09. Si el equipo no está de acuerdo, se cambian.
+
+| Propuesta | Etapa |
+|---|---|
+| Inversión: **depreciación y amortización** calculadas en Rentabilidad, no en Inversión | Inversión |
+| Financiamiento: modelo de **evolución de ingresos y egresos de caja**; cuota redondeada hacia arriba (USD 0,14 de sobrante); marca en el mes 1 e IA repartida en los 5 meses | Financiamiento |
+| Rentabilidad: mantenimiento y soporte sin imputar; déficit máximo con rampa lineal de clientes dentro de cada año | Rentabilidad |
+| Conceptualizaciones: usuarios **mayores de edad** (dueños, encargados, compras) | Conceptualizaciones básicas |
+| Responsabilidad legal: aplicar los resguardos de consumo (Ley 24.240) aunque el local quizás no sea destinatario final | Responsabilidad legal |
+| Dominio: módulo propio de **Seguridad y cuentas (SG)**; hasta **5 usuarios** en el plan avanzado; comprobantes de hasta **10 MB** y 10 archivos por carga | Dominio y requerimientos |
+| Dominio: alertas de aumento desde el **5%** (crítica desde el 15%) y de margen crítica a más de 10 puntos bajo el objetivo; fórmulas de precio sugerido y margen real sobre el precio de venta | Dominio y requerimientos |
+| Dominio: bloqueo de **15 minutos** tras 5 intentos fallidos; valores de los requisitos no funcionales (2 s, 5 s, 60 s, 90%, 99%) | Dominio y requerimientos |
+| Dominio: cobro de la suscripción fuera de la aplicación; exportación de reportes a Excel | Dominio y requerimientos |
+| Diseño: FACTURAS pasa a COMPROBANTES (facturas y remitos); patrones (capas, cola en tabla con SKIP LOCKED, Estrategia, Adaptador, Observador, multicliente por `negocio_id`); tipos numéricos y CHECK en lugar de enum; único parcial entre comprobantes confirmados; anulación con `anulado` y REVERSION_COMPRA; alertas sin destinatario = para todos los roles habilitados; nombres corregidos (`plato_id`, `proveedor_id`, `activo`) | Diseño |
+| Arquitectura: monolito en capas + servicio OCR separado; Brevo como SMTP de Supabase Auth; servicio OCR como servicio en segundo plano de Render en producción; tres entornos; cobertura mínima de 80%; API REST por módulo | Arquitectura |
+
+## 3. Revisiones externas
+
+- **Abogado:** revisar los Términos y Condiciones y la Política de Privacidad antes del lanzamiento, en especial el envío a DeepSeek (China) de datos de proveedores (razón social, CUIT, domicilio) y la cláusula del cliente al cargar datos de terceros. Etapa: Responsabilidad legal.
+- **Costo de inscribir la base en la AAIP:** no se encontró una fuente oficial que confirme si el trámite es gratuito. Etapa: Responsabilidad legal.
+
+## 4. Etapas que faltan documentar
+
+Siguen el orden de FaltaUno (CLAUDE.md §6).
+
+**Parte 1: próximos 4 capítulos, en este orden** (definido el 2026-12-08)
+
+1. [x] **Inversión (cap. 5).** Hecha el 2026-12-08. Inversión total USD 43.109,23 = aporte no dinerario de los socios USD 33.497,37 + a desembolsar USD 9.611,86 (diferida USD 33,33 + capital de trabajo de 12 meses USD 8.704,72 + imprevistos 10% USD 873,81). Ver `Inversión/Decisiones - Inversión.md`.
+2. [x] **Financiamiento (cap. 7).** Hecha el 2026-12-08. 100% aporte propio de los 6 socios en partes iguales: 5 cuotas mensuales de USD 320,40 por socio durante la construcción; caja al lanzamiento USD 9.578,67. Sin deuda. Ver `Financiamiento/Decisiones - Financiamiento.md`.
+3. [x] **Rentabilidad (cap. 8).** Hecha el 2026-12-08. Precios USD 20 / 40 (promedio USD 26), clientes con crecimiento continuo 10/50/100/150/200 (realista), tasa 10%, sin impuestos. Realista con inversión total: VAN +USD 16.654,91, TIR 17,9%; con el dinero de los socios: VAN +USD 50.152,28, TIR 59,0%. Pesimista con inversión total: VAN −USD 26.865,93. Capital de trabajo verificado (déficit máximo realista USD 7.935,30). Ver `Rentabilidad/Decisiones - Rentabilidad.md`.
+4. [x] **Conceptualizaciones básicas (cap. 1).** Hecha el 2026-12-08. Absorbe Objetivos sin cambios (la carpeta Objetivos queda). Población: 8.091 sociedades gastronómicas (CABA 5.823 + PBA 2.268, padrón CIIU 561019). Cronograma de 5 meses derivado de Costos (740 h). Dirección compartida. Ver `Conceptualizaciones básicas/Decisiones - Conceptualizaciones básicas.md`.
+
+**Parte 2** (completa)
+- [x] **Dominio y requerimientos (cap. 12).** Hecha el 2026-12-09: 7 módulos, 42 requisitos funcionales, 12 no funcionales, 31 casos de uso (11 detallados), 8 diagramas de secuencia y 8 de comunicación, mock-ups (10 pantallas de Figma), navegación y diagrama de objetos (41 páginas). El 2026-12-14 se sumaron las pantallas de Figma: 4 del equipo (dashboard, insumos, menú, facturas) y 6 diseñadas por Claude en el mismo archivo (ingresar, cargar comprobante en celular, revisar factura, escandallo, nuevo pedido, reportes y alertas), exportadas a `_generador/figma/`. Ya no quedan bocetos. Ese mismo día, a pedido del usuario: el margen del Salmón grillado se corrigió a 52,7% (decía 47,3%, que es el food cost), se agregó **Proveedores** al menú lateral de todas las pantallas ("Proveedores y pedidos" no entra en una línea) y se conectó el prototipo: cada ítem del menú y los botones principales navegan, incluido Reportes y alertas, que antes no llevaba a ningún lado. Hay un segundo punto de inicio, "Ingreso". Ver `Dominio y requerimientos/Decisiones - Dominio y requerimientos.md`.
+- [x] **Diseño (cap. 13).** Hecha el 2026-12-14: 12 patrones, diagrama de clases en 3 figuras y diagrama de datos en 3 figuras, con diccionario. El DER pasa de 15 a 19 tablas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO) y suma `precio_carta`. Ver `Diseño/Decisiones - Diseño.md`.
+- [x] **Arquitectura (cap. 14).** Hecha el 2026-12-14: modelo arquitectónico, 3 diagramas de componentes, despliegue con entornos, y plan de pruebas con 12 pruebas funcionales (CP-01 a CP-12) y una herramienta por capa. Ingreso con correo por el backend (tabla INTENTOS_INGRESO, el modelo pasa a 20 tablas) y RLS sin políticas. Ver `Arquitectura/Decisiones - Arquitectura.md`.
+- [ ] **Integración continua y lote de comprobantes reales** para medir precisión y tiempos (RNF-02, RNF-03): esperan al repositorio y a la construcción. Etapa: Arquitectura.
+- [x] **Manual de usuario (cap. 15).** Hecha el 2026-12-14: 13 secciones en el orden del menú, 10 pantallas de Figma y tabla de mensajes y solución de problemas. Ver `Manual de usuario/Decisiones - Manual de usuario.md`.
+- [ ] **Pantallas faltantes en Figma:** registro, alta del negocio, proveedores, perfil y usuarios; el manual las describe solo con texto.
+- [ ] **Dirección web (dominio .com.ar)** sin nombre definido.
+
+## 5. Configuración
+
+- [x] **Traspaso a otra computadora** (cerrado 2026-12-08): entorno virtual en `%USERPROFILE%\venv-scandalo` (Python 3.11), LibreOffice 26.8.3 (winget) y Poppins instalada para el usuario. Nombres con tilde reparados (el zip los había descomprimido como `Localizaci├│n`, `An├ílisis`, `Tecnolog├¡a`, etc.). Los 8 `.docx` y el Excel regenerados coinciden exactamente con los entregados; `generar.py objetivos` da el mismo texto y las mismas 3 páginas, con corrimientos de 1–2 pt por la versión de LibreOffice.
+- [ ] **Repositorio para el push** (regla 7 de CLAUDE.md). El usuario tiene que pasar la URL. Después: inicializar git, excluir `.DS_Store`, y hacer commit y push de toda la documentación.
+
+## 6. Resueltos recientemente
+
+- 2026-12-14: **Documento integrador** `Proyecto Final/Proyecto Final - Scandalo` (.docx y .pdf, 174 páginas). Tiene portada, índice con páginas, Parte 1 (caps. 1–11) y Parte 2 (caps. 12–15). Secciones y figuras se numeran por capítulo y cada capítulo conserva sus Referencias. La revisión de coherencia salió sin diferencias en inversión, desembolso, OPEX, VAN/TIR, horas, población, precios, usuarios y tablas.
+- 2026-12-14: **Alertas de ejemplo de la pantalla Reportes y alertas (Figma)** alineadas con AN-1, a pedido del usuario. El aumento del 12,5% de la mozzarella pasó a Media, porque recién es crítico desde el 15%. El Salmón grillado queda en Alta con margen objetivo de 65% (12,3 puntos debajo); antes decía 55%, que daba advertencia. Se reordenaron las alertas por severidad y se actualizaron los contadores (Alta 1, Media 3, Baja 2). La pantalla se reexportó a `_generador/figma/alertas-screen.png` (2x) y se regeneraron Dominio y requerimientos (42 páginas) y Manual de usuario (16).
+- 2026-12-14: **Manual de usuario** hecho (16 páginas). Con él se completa la Parte 2. En Arquitectura se ajustaron CP-05.4 (un ítem sin vincular se puede dejar afuera) y CP-10.1 (stock 4 kg, mínimo 10 kg, deseado 16 kg) para que coincidan con las pantallas.
+- 2026-12-14: **Arquitectura** hecha (15 páginas). Decisiones del usuario: el ingreso con correo y contraseña pasa por el Backend Core, que cuenta los intentos fallidos y bloquea 15 minutos (Supabase solo ofrece el hook por usuario en Teams y Enterprise); RLS activado sin políticas en todas las tablas; una herramienta de prueba por capa. Resuelve los dos pendientes de Diseño (bloqueo y RLS). Se actualizaron CU-02 en Dominio (42 páginas) y el modelo de Diseño con INTENTOS_INGRESO (16 páginas).
+- 2026-12-14: **Diseño** hecha (15 páginas). El usuario eligió completar el DER de la propuesta técnica: 4 tablas nuevas, columnas de TAREAS_OCR y `precio_carta` en PLATOS (pendiente de Dominio, resuelto).
+- 2026-12-14: **diagramas de Dominio y requerimientos** corregidos tras la revisión del usuario. En los casos de uso, los «include» y «extend» ya no tapan elipses y las líneas de los actores no atraviesan otros casos. En secuencia y comunicación, las etiquetas tienen fondo y no las cruzan líneas; hay más espacio después de cada recuadro «alt».
+- 2026-12-14: **Poppins** estaba copiada pero no registrada en Windows, y los PDF salían sin ella. Se resolvió con `_generador/instalar_fuentes.ps1`. Objetivos y Dominio y requerimientos se regeneraron; los 13 PDF entregables están en Poppins.
+
+- 2026-12-09: **Dominio y requerimientos** hecha. Roles Dueño, Encargado y Cocinero; planes diferenciados por funciones; ingreso con correo o con Google; diagramas completos para los casos clave (decisiones del usuario). **Responsabilidad legal** actualizada con el ingreso con Google: tabla de datos (2.1), tabla de servicios de terceros (3.2) y Política de Privacidad (4.2).
+
+- 2026-12-09: **revisión documento por documento** con el usuario. Se confirmaron sin cambios: Sapag 5.ª ed. (2008); contingencia de R3 con backup diario; DeepSeek con tarifa pico; marca en la clase 42; software como inversión fija intangible y capital de trabajo solo caja; ante caja baja, primero nuevos aportes; mezcla 70/30, sin valor residual y costos fijos constantes por encima de 100 locales; población con el padrón de sociedades; reparto de horas del cronograma; dirección sin responsables nominales; jurisdicción Zárate-Campana; inscripción en la AAIP; a la IA solo texto; reuniones semanales y notebooks de 150 W; método y decisiones de Impacto ambiental. Único cambio: **región de la base de datos São Paulo** (Tecnología y Responsabilidad legal regenerados).
+- 2026-12-09: **Estudio de mercado** tiene ahora "1. Introducción" (marco de la cátedra y relación con las demás etapas); la sección "Qué es Scandalo" quedó dentro de ella.
+- 2026-12-09: **Localización**: el dato de locales pasa a la cifra del Gobierno porteño de 2026 (más de 7.000 locales y 75.000 empleos, vía Turismo de Bolsillo); La Nación (2017) queda solo para la concentración en siete barrios. **Ley 6.392** verificada en el Boletín Oficial: sancionada el 10/12/2020, publicada el 08/01/2021, exención de Ingresos Brutos (art. 18); referencia corregida.
+
+- 2026-12-09: **planes gratuitos en desarrollo confirmados** por el usuario (pagos en producción). Se quitó "pendiente de revisión" de Costos (sección 5.3 y conclusión), Inversión, Financiamiento, Tecnología y el Excel; las cifras con planes pagos quedan solo como referencia.
+- 2026-12-09: **Costos 5.9**, nota con * en la tabla de OPEX (última fila, para que no se separe de la tabla) que explica la resta de mantenimiento y soporte (USD 525) y el total anual (USD 725,39 × 12 = USD 8.704,72).
+
+- 2026-12-09: **Costos 5.8**, nota con * debajo del resumen de CAPEX que explica la resta de los aportes del equipo (notebooks + mano de obra = USD 33.497,37) y cómo se llega a la referencia con planes pagos (USD 33,33 − 0 + 102 × 5 = USD 543,33).
+
+- 2026-12-09: **Costos**, los valores hora de la mano de obra (5.2) tienen respaldo: la tabla de honorarios de referencia del Consejo Profesional de Ciencias Informáticas de la Provincia de Buenos Aires (diciembre 2026) se agregó solo a Referencias; los valores del equipo caen dentro de sus rangos.
+
+- 2026-12-08: **Conceptualizaciones básicas** hecha; Objetivos no se modificó (su contenido se reutiliza desde `objetivos.py`, ahora en constantes, con salida idéntica).
+
+- 2026-12-08: se quitaron todas las menciones a **FaltaUno** de los entregables (texto, Referencias y Excel de Costos). Regla en CLAUDE.md (regla 3).
+
+- 2026-12-08: Rentabilidad pasa de **meseta en 100 locales** (VAN realista −USD 3.149,23) a **crecimiento continuo** 10/50/100/150/200, como FaltaUno (VAN realista +USD 16.654,91, TIR 17,9%).
+
+- 2026-12-08: **material de la cátedra sin cita en el texto** (pedido del usuario). Se quitaron las citas `(Gobbe y Tua, año)` del medio del texto en Análisis de riesgos, Estudio de mercado, Impacto ambiental, Inversión y Responsabilidad legal; ahora dice "la cátedra" o "el material de la cátedra". Las diapositivas siguen en Referencias. Regla en CLAUDE.md §4.2.
+
+- 2026-12-08 (revisión general en el equipo nuevo): en **Análisis de riesgos** se corrigió "se programará copias" por "se programarán copias". En R2, la notificación a los usuarios ya no dice "obligatoria", porque la Ley 25.326 no la exige. La contingencia de R3 se alineó con Costos: ya no menciona un servidor secundario de respaldo (failover), y el cartel pasa a decir "Servicio temporalmente no disponible" en lugar de "Mantenimiento programado". Queda para Conceptualizaciones básicas: Estudio de mercado no tiene "1. Introducción" y Objetivos no tiene introducción ni conclusión.
+
+- 2026-12-08 (cierre de Costos): **tokens de IA** atados a las facturas por escenario (13,2 millones/mes en consolidación, USD 6,93); **mensajería** wa.me + email gratuito (Brevo como referencia, USD 0), incorporada en Tecnología y en la Política de Privacidad; **planes gratuitos** en desarrollo y pagos en producción (queda en la sección 1 para revisar). CAPEX USD 33,33 y OPEX USD 725,39/mes; Excel anexo regenerado.
+- 2026-12-08 (primera revisión, Ing. Gobbe): Riesgos sección 5 con plan de contingencia solo para R1–R3 y seguimiento/replanificación para R4–R5; numeración de la conclusión (6); citas en APA 7 con Referencias al final de cada etapa en todos los documentos. Detalle en `Revisiones/Revisión 1 - Ing. Gobbe.txt`.
+
+- 2026-12-08: OCR Tesseract → **docTR + pdfminer.six**. Se corrigieron Costos, el Excel anexo y Responsabilidad legal.
+- 2026-12-08: DeepSeek recibe también el **texto de facturas y remitos**. Se corrigió Responsabilidad legal (art. 5, inc. 2, c y art. 12).
+- 2026-12-08: R3 pasa a **backups diarios con 7 días de retención**. Se corrigió Análisis de riesgos.
+- 2026-12-08: R2 pasa a **aislamiento lógico por negocio** en una base compartida. Se corrigió Análisis de riesgos.

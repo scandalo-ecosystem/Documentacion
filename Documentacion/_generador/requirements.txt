@@ -1,0 +1,5 @@
+# Dependencias del generador de documentos Scandalo (Python 3.10 o superior)
+python-docx==1.2.0
+openpyxl==3.1.5
+pymupdf==2.2
+matplotlib==3.11.2  # diagramas de Dominio y requerimientos

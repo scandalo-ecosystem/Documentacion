@@ -1,0 +1,216 @@
+PRIMERA REVISIÓN - PROYECTO FINAL SCANDALO
+Revisor: Ing. José Luis Gobbe (cátedra Proyecto Final, UTN FRD)
+Documentos revisados: Objetivos, Localización y Análisis de riesgos
+Correcciones aplicadas: 2026-12-08
+Estado: listo para revisión del equipo antes de responder al profesor
+
+
+======================================================================
+1. DEVOLUCIÓN DEL PROFESOR (texto recibido)
+======================================================================
+
+Buenas noches Ignacio, Milagros, Julián, Priscila, Agustín y Tomás:
+Antes que nada perdón por la demora en responder.
+Acabo de terminar de leer los 3 documentos.
+El documento de Objetivos me gustó, lo dejamos así. Lo único que me causa
+curiosidad es el "4.2.1. Investigar el uso de OCR/IA para reconocer nombres
+de platos a partir de la imagen de un menú." Me parece interesante.
+El documento de Localización está bien, lo dejamos así.
+El documento de Análisis de Riesgos. Sección 5. Planes de Contingencia. Los
+planes de contingencia son para aquellos casos que no una vez que se
+materializa el peligro no tenemos tiempo de ponernos a pensar que hacer, o
+sea hay que actuar, ¡ya! Por eso analizamos antes y elaboramos un plan a
+seguir. El caso típico: incendio. Para los riesgos R1, R2 y R3, está bien
+tener un plan de contingencia. Pero no para los riesgos R4 y R5. Para esos,
+cuando vemos que las cosas no funcionan de acuerdo al plan nos sentamos a
+redifinir y corregir el plan.
+La sección 5 es Planes de contingencia y la conclusión también es 5.
+Corregir la numeración.
+Por último, un tema a revisar en todos los documentos: la citas y
+referencias.
+  1. Las referencias a sitios web se colocaron como hipervínculos o notas al
+     pie informales. Se deben colocar como está definido en las normas APA 7
+     ó IEEE, incluyendo autor, título, fecha de publicación y fecha de acceso.
+  2. Deben definir si van a colocar las referencias bibliográficas al final
+     de cada capítulo o al final de todo el proyecto. Pero deben estar.
+Cualquier duda o consulta la vemos.
+Atentos saludos,
+José Luis Gobbe
+
+
+======================================================================
+2. CORRECCIONES APLICADAS
+======================================================================
+
+2.1 Objetivos
+-------------
+- Sin cambios: el profesor lo aprobó.
+- El punto 4.2.1 (OCR/IA para reconocer platos en la imagen de un menú)
+  le resultó interesante. No requiere corrección. Ese punto ya está en el
+  diseño: en la etapa de Tecnología, DeepSeek interpreta los menús.
+- No cita fuentes externas, por eso no lleva lista de Referencias.
+
+2.2 Localización
+----------------
+- El contenido quedó aprobado. Solo se corrigieron las citas, que el
+  profesor pidió revisar en todos los documentos (ver 2.4).
+- Al revisar la fuente del factor "Cercanía del mercado" se verificó el
+  dato en el artículo de La Nación: BA Capital Gastronómica relevó 10.732
+  locales en CABA, casi el 60% en siete barrios.
+  - La oración ahora dice eso, con su cita.
+  - Se quitó la mención a "informes sectoriales de IDECBA" porque no había
+    una fuente identificable para citarla.
+
+2.3 Análisis de riesgos
+-----------------------
+a) Sección 5. Planes de contingencia (criterio del profesor):
+   - Se explica qué es un plan de contingencia: la respuesta definida de
+     antemano para actuar de inmediato cuando el riesgo se materializa,
+     como ante un incendio.
+   - 5.1 "Planes de contingencia para R1, R2 y R3": se mantienen los tres
+     protocolos (falla crítica de OCR, brecha de seguridad, caída del
+     sistema).
+   - 5.2 "Seguimiento y replanificación para R4 y R5": estos riesgos ya
+     no tienen plan de contingencia.
+     - Se controla su evolución: alertas de facturación y cambios de
+       condiciones de las APIs para R4; locales registrados y uso real
+       frente al Estudio de mercado para R5.
+     - Ante un desvío, el equipo se reúne para redefinir y corregir el
+       plan.
+     - Las ideas que antes figuraban como contingencia (cambiar de
+       proveedor de IA, límite de escaneos, piloto con gestores
+       contables) quedan como alternativas a evaluar en esa
+       replanificación.
+   - Se adaptó la conclusión a esta distinción.
+b) Numeración: el documento entregado tenía "5. Planes de contingencia" y
+   "5. Conclusión". La versión actual dice "6. Conclusión".
+c) Se agregó la cita del material de cátedra sobre el método de
+   probabilidad e impacto (ISO 31000).
+d) Cambios previos de la etapa de Tecnología (2026-12-08), ya incluidos en
+   esta versión:
+   - R2: aislamiento lógico de los datos de cada negocio en una base
+     compartida.
+   - R3: copias de seguridad diarias, con 7 días de retención.
+
+2.4 Citas y referencias (todos los documentos)
+----------------------------------------------
+Decisiones del equipo (2026-12-08):
+- Norma: APA 7.
+- Ubicación: al final de cada etapa, en una sección "Referencias" sin
+  número (como los anexos). Así cada entrega se lee sola. Al armar el
+  documento final se puede sumar una bibliografía general.
+- Las notas al pie "Fuente: URL" se reemplazaron por citas en el texto:
+  - parentética: (Autor, año);
+  - narrativa: Autor (año), cuando el autor ya se nombra en la oración.
+- Cada referencia incluye autor, fecha de publicación, título en cursiva,
+  sitio y "Recuperado el <fecha de acceso> de <URL>".
+- Si la página no tiene fecha, se usa "s.f.".
+- Las leyes se citan con su fecha de sanción y la de publicación en el
+  Boletín Oficial.
+
+Fechas de acceso:
+- 4 de diciembre de 2026 para los precios tomados en la etapa de Costos
+  (Vercel, Render, Supabase, NIC, INPI, Figma, DeepSeek, BNA y Mercado
+  Libre).
+- 8 de diciembre de 2026 para el resto: todas las URL se volvieron a abrir
+  ese día.
+
+Aplicado en:
+- Estudio de mercado (4 referencias):
+  - material de cátedra;
+  - IPC de abril de 2026 del INDEC (se verificó el 2,6% de Restaurantes y
+    hoteles en el informe técnico);
+  - MarketMan (se verificó el rango de USD 199 a 249);
+  - Haddock (se verificó la digitalización de facturas).
+  - Las referencias van antes del Anexo (encuesta), como pide APA.
+- Localización (3 referencias):
+  - Sapag Chain y Sapag Chain (2008);
+  - artículo de La Nación;
+  - Ley 6.392 de CABA (Distrito Tecnológico).
+- Análisis de riesgos (1 referencia): material de cátedra.
+- Costos (13 referencias): precios de servicios, BNA, Mercado Libre, NIC,
+  INPI, Figma, Ley 19.550, docTR, pdfminer.six, FaltaUno.
+- Responsabilidad legal (14 referencias):
+  - leyes 25.326, 26.388, 11.723, 22.362, 24.240 y 26.994;
+  - Decreto 1558/2001;
+  - AAIP;
+  - artículo de IAPP;
+  - políticas de DeepSeek;
+  - regiones de Supabase;
+  - material de cátedra;
+  - FaltaUno.
+- Impacto ambiental (5 referencias):
+  - Ley 25.675;
+  - Ley 14.321 PBA;
+  - ISO 14001:2015 e ISO 14001:2026;
+  - material de cátedra.
+- Tecnología (12 referencias):
+  - propuesta técnica del equipo;
+  - FaltaUno;
+  - Angular, Spring Boot, PostgreSQL, docTR, pdfminer.six y Tesseract;
+  - documentación de Supabase;
+  - precios de DeepSeek.
+
+Implementación: las fuentes están en un registro único,
+Documentacion/_generador/referencias.py. Cada etapa toma de ahí sus citas,
+y la lista de Referencias se arma sola, en orden alfabético y con sangría
+francesa.
+
+
+======================================================================
+3. HALLAZGOS AL REVISAR LAS FUENTES
+======================================================================
+
+- La norma ISO 14001:2015, que cita Impacto ambiental, figura como
+  retirada en el sitio de ISO. La reemplaza la ISO 14001:2026, publicada
+  en abril de 2026. El documento cita la edición 2015, en la que se basa
+  el material de cátedra, y aclara que existe la nueva edición.
+- Varias URL de Infoleg fallaban o respondían con error. Se reemplazaron
+  por las del sitio oficial argentina.gob.ar/normativa, que tienen el
+  mismo texto.
+- La URL de la licencia de Spring Boot daba error 404. Ahora se cita el
+  repositorio oficial.
+- El dato de locales gastronómicos de Localización viene de un artículo de
+  2017 (La Nación, con datos de BA Capital Gastronómica). Es la fuente que
+  usó el equipo, pero tiene casi nueve años.
+
+
+======================================================================
+4. PARA CONFIRMAR POR EL EQUIPO
+======================================================================
+
+1. Edición de Sapag usada en Localización. Se citó la 5.ª edición (2008,
+   McGraw-Hill), la última firmada solo por Nassir y Reinaldo Sapag Chain,
+   como menciona el texto. Si usaron la 6.ª (2014, con J. M. Sapag
+   Puelles), hay que cambiarla.
+2. Página del Boletín Oficial de CABA (Ley 6.392). No se pudo abrir desde
+   acá; el sitio no respondió. Se identificó la norma por el buscador.
+   Conviene que alguien la abra y confirme el título y la fecha de acceso.
+3. Publicación de Mercado Libre de la notebook. Por pedido del equipo, se
+   cita sin el enlace a la publicación (Mercado Libre Argentina, s.f.).
+   Se usó como fecha de acceso el 4/12/2026, el día en que se fijaron los
+   precios de Costos.
+4. ¿Actualizar el dato de locales gastronómicos de Localización con una
+   fuente más reciente? El profesor no lo pidió.
+5. Responder al profesor qué decidimos sobre las referencias: APA 7 y una
+   lista al final de cada etapa.
+
+
+======================================================================
+5. ARCHIVOS MODIFICADOS
+======================================================================
+
+Regenerados (.docx y .pdf):
+  Documentacion/Análisis de riesgos/   (4 páginas)
+  Documentacion/Localización/          (4 páginas)
+  Documentacion/Estudio de mercado/    (6 páginas)
+  Documentacion/Costos/                (12 páginas)
+  Documentacion/Responsabilidad legal/ (8 páginas)
+  Documentacion/Impacto ambiental/     (6 páginas)
+  Documentacion/Tecnología/            (11 páginas)
+  Documentacion/Objetivos/             (3 páginas; sin cambios de contenido)
+
+Generador:
+  _generador/referencias.py          (nuevo: registro de fuentes APA 7)
+  _generador/scandalo_docx.py        (nuevo bloque "Referencias")
+  _generador/etapas/*.py             (citas en el texto en lugar de notas)
