@@ -69,7 +69,7 @@ Después de generar, borrar las carpetas `__pycache__` que deja Python (no forma
 
 ### 5. Verificar
 
-Abrir el PDF generado y compararlo con otro de `Documentacion/` (por ejemplo `Parte 1/1.1 Conceptualizaciones básicas/Objetivos/Objetivos - Scandalo.pdf`): fondo crema, banda `SCANDALO`, barras naranjas, tablas con encabezado dorado y filas alternadas, todo en Poppins. Cantidad de páginas esperada al 2026-12-14: Conceptualizaciones básicas 9, Dominio y requerimientos 45, Diseño 16, Arquitectura 16, Manual de usuario 18, Proyecto Final (integrador) 179, Objetivos 3, Estudio de mercado 6, Localización 4, Análisis de riesgos 4, Costos 13, Inversión 6, Financiamiento 5, Rentabilidad 8, Responsabilidad legal 8, Impacto ambiental 6, Tecnología 11 (puede variar en ±1 si cambia la versión de LibreOffice).
+Abrir el PDF generado y compararlo con otro de `Documentacion/` (por ejemplo `Parte 1/1.1 Conceptualizaciones básicas/Objetivos/Objetivos - Scandalo.pdf`): fondo crema, banda `SCANDALO`, barras naranjas, tablas con encabezado dorado y filas alternadas, todo en Poppins. Cantidad de páginas esperada al 2026-12-14: Conceptualizaciones básicas 9, Dominio y requerimientos 45, Diseño 16, Arquitectura 16, Manual de usuario 18, Proyecto Final (integrador) 179, Objetivos 3, Estudio de mercado 6, Localización 4, Análisis de riesgos 4, Costos 13, Inversión 6, Financiamiento 5, Rentabilidad 8, Responsabilidad legal 8, Impacto ambiental 6, Tecnología 11, Supuestos técnicos 8 (puede variar en ±1 si cambia la versión de LibreOffice).
 
 ## Agregar una etapa nueva
 

@@ -28,7 +28,8 @@ from scandalo_docx import DocScandalo  # noqa: E402
 
 ETAPAS = ["conceptualizaciones", "objetivos", "estudio_de_mercado", "localizacion", "analisis_de_riesgos", "costos", "inversion", "financiamiento", "rentabilidad",
           "responsabilidad_legal", "impacto_ambiental", "tecnologia",
-          "dominio_requerimientos", "diseno", "arquitectura", "manual_usuario"]
+          "dominio_requerimientos", "diseno", "arquitectura", "manual_usuario",
+          "supuestos_tecnicos"]  # el último es interno (Revisión del equipo), no entra en el integrador
 EXCEL_COSTOS = os.path.join(DOCUMENTACION, "Parte 1", "1.6 Costos", "Anexo - Costos Scandalo.xlsx")
 
 

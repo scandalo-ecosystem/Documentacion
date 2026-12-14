@@ -13,6 +13,7 @@ Datos que bloquean o cambian cifras de otras etapas.
 | # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
 |---|---|---|---|
 | 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias al final de cada etapa y todas juntas al final del integrador). Borrador listo en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`; lo envía el equipo cuando decida | Primera revisión | — |
+| 2 | **Evaluar los supuestos técnicos** en `Revisión del equipo/Supuestos técnicos - Scandalo.pdf` (OK / Cambiar / Duda por supuesto; empezar por la sección 9). Lo responden los integrantes con más experiencia técnica | Pedido del usuario (2026-12-14) | Según la respuesta: Costos, Inversión, Rentabilidad, Tecnología, Diseño, Arquitectura |
 
 Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 

@@ -43,6 +43,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. El repositorio es **privado** y desde el 2026-12-14 se sube **todo**, incluido el material de consulta (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), por decisión del usuario; el `.gitignore` solo excluye temporales. `http.postBuffer` en 500 MB porque el primer push se cortaba.
 - **Dirección web (2026-12-14):** **scandalo.com.ar** (usuario), en Costos, Responsabilidad legal, Arquitectura y Manual. Es hipotética: no se registra.
 - **Propuestas confirmadas (2026-12-14):** el usuario confirmó todas las propuestas de las 15 etapas sin cambios; Rentabilidad explica en 3.2 el mantenimiento y soporte no imputados.
+- **Supuestos técnicos para el equipo (2026-12-14):** `Documentacion/Revisión del equipo/Supuestos técnicos - Scandalo.pdf`, 8 páginas: 45 supuestos numerados (T, O, I, S, D, R, P) con columna «Respuesta» (OK / Cambiar / Duda) y 7 preguntas prioritarias. Lo pidió el usuario para que sus compañeros los evalúen. Si responden «Cambiar», corregir la etapa afectada, regenerar el integrador y regenerar este documento.
 - **Todo lo abierto** está en `Documentacion/Pendientes.md`: respuesta al Ing. Gobbe (se envía al cerrar los pendientes), supuestos, revisiones externas y lo que espera a la construcción.
 
 **Cómo prefiere trabajar el usuario:**
@@ -142,7 +143,8 @@ Proyecto Final/
 │   │   ├── 2.3 Arquitectura/              # .docx + .pdf + Decisiones
 │   │   └── 2.4 Manual de usuario/         # .docx + .pdf + Decisiones
 │   ├── Proyecto Final/                    # Documento integrador: Proyecto Final - Scandalo.docx + .pdf + Decisiones
-│   ├── Revisiones/                        # Devoluciones de la cátedra y correcciones aplicadas (texto plano)
+│   ├── Revisiones/                        # Devoluciones de la cátedra y correcciones aplicadas (texto plano); borrador de respuesta a Gobbe
+│   ├── Revisión del equipo/               # Supuestos técnicos - Scandalo (.docx + .pdf): supuestos técnicos para que el equipo los evalúe (interno, no entra en el integrador; etapas/supuestos_tecnicos.py)
 │   ├── Pendientes.md                      # Pendientes consolidados de todas las etapas (actualizar al cerrar cada una)
 │   ├── _generador/                        # Código que genera los .docx/.pdf (ver §5 y su README.md)
 │   │   ├── README.md                      # Puesta en marcha en un equipo nuevo y uso del generador
