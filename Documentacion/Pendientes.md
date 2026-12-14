@@ -23,7 +23,6 @@ No queda ninguna: el usuario confirmó todas el 2026-12-14 (ver Resueltos).
 ## 3. Revisiones externas
 
 - **Abogado:** revisar los Términos y Condiciones y la Política de Privacidad antes del lanzamiento, en especial el envío a DeepSeek (China) de datos de proveedores (razón social, CUIT, domicilio) y la cláusula del cliente al cargar datos de terceros. Etapa: Responsabilidad legal.
-- **Costo de inscribir la base en la AAIP:** no se encontró una fuente oficial que confirme si el trámite es gratuito. Etapa: Responsabilidad legal.
 
 ## 4. Etapas que faltan documentar
 
@@ -52,6 +51,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Costo de la AAIP**: las páginas oficiales de argentina.gob.ar dicen «Gratuito» tanto para inscribir al responsable como para registrar la base; la inscripción no vence. Responsabilidad legal lo cita (AAIP, s.f.-a y s.f.-b, acceso 14/12/2026). Para inscribir al responsable se adjunta el contrato o estatuto de la sociedad: el equipo tendría que tener un contrato escrito de la sociedad de hecho al hacer el trámite.
 - 2026-12-14: **Supuestos cerrados** (usuario): una reunión presencial por semana en Campana, 150 W por notebook y responsables de módulo sin nombres. Los documentos no cambian.
 - 2026-12-14: **Propuestas confirmadas por el usuario**, todas sin cambios: Inversión (depreciación y amortización en Rentabilidad), Financiamiento (modelo de caja, cuota redondeada, marca en el mes 1, IA en 5 meses), Rentabilidad (rampa lineal de clientes), Conceptualizaciones (usuarios mayores de edad), Responsabilidad legal (resguardos de la Ley 24.240), Dominio (módulo SG, 5 usuarios, 10 MB y 10 archivos, umbrales de alertas, fórmulas, bloqueo de 15 minutos, valores de los no funcionales, `precio_carta`, cobro fuera de la app, Excel), Diseño, Arquitectura, Manual y el documento integrador. Único cambio: Rentabilidad ahora explica en 3.2 que el mantenimiento y el soporte no se imputan y cuánto bajaría el VAN si se pagaran (realista con la inversión total: USD -7.227,04). Integrador: 178 páginas.
 - 2026-12-14: **Ubicación de las Referencias** (usuario): en el integrador van todas juntas al final, en una sola lista alfabética (62 fuentes, 6 páginas), con las letras APA asignadas para todo el documento; en los documentos por etapa siguen al final de cada etapa. El integrador queda en 177 páginas. Solo falta comunicárselo al Ing. Gobbe.

@@ -82,6 +82,6 @@ La estructura se basa en el capítulo 9 de FaltaUno y en las diapositivas de cá
 - ~~Ingreso con Google~~: incorporado el 2026-12-09 a partir de Dominio y requerimientos. Con Google, Scandalo recibe nombre, correo y foto de perfil (nunca la contraseña); figura en la tabla de datos (2.1), en servicios de terceros (3.2) y en la Política de Privacidad (4.2).
 - **Datos de proveedores enviados a DeepSeek:** que un abogado revise la base legal y la cláusula del cliente al cargar datos de terceros.
 - **Revisión por un abogado** de los Términos y Condiciones y de la Política de Privacidad antes del lanzamiento.
-- **Costo de inscribir la base en la AAIP:** no se encontró una fuente oficial que confirme si el trámite es gratuito.
+- ~~**Costo de inscribir la base en la AAIP.**~~ Resuelto el 2026-12-14: es gratuito (inscripción del responsable y de la base, sin vencimiento), según las páginas oficiales de argentina.gob.ar, citadas en el documento. Para inscribir al responsable hay que adjuntar el contrato o estatuto de la sociedad.
 - **Jurisdicción Zárate-Campana:** confirmar con el equipo.
 - **Push al repositorio:** pendiente hasta que el usuario indique la URL.

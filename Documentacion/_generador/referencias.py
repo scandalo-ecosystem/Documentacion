@@ -118,6 +118,15 @@ REFS = {
     "aaip": _web("Agencia de Acceso a la Información Pública [AAIP]", "s.f.",
                  "Trámites ante el Registro Nacional de Bases de Datos Personales",
                  "https://www.argentina.gob.ar/aaip/datospersonales/tramites", sitio="Argentina.gob.ar", cita="AAIP"),
+    "aaip_responsable": _web("Agencia de Acceso a la Información Pública [AAIP]", "s.f.",
+                             "Inscribir un responsable de bases de datos personales privadas",
+                             "https://www.argentina.gob.ar/servicio/inscribir-un-responsable-de-bases-de-datos-"
+                             "personales-privadas", sitio="Argentina.gob.ar", cita="AAIP",
+                             acceso="14 de diciembre de 2026"),
+    "aaip_base": _web("Agencia de Acceso a la Información Pública [AAIP]", "s.f.",
+                      "Registrar bases de datos personales privadas",
+                      "https://www.argentina.gob.ar/registrar-bases-de-datos-personales-privadas",
+                      sitio="Argentina.gob.ar", cita="AAIP", acceso="14 de diciembre de 2026"),
 
     "padron_caba": _web("Indicadores AR", "s.f.-a", "Empresas de servicios de expendio de comidas y bebidas en establecimientos con servicio de mesa y/o en mostrador n.c.p. en Ciudad Autónoma de Buenos Aires: padrón",
                         "https://indicadores.ar/empresas/sector/561019/caba", cita="Indicadores AR", anio="s.f.-a"),

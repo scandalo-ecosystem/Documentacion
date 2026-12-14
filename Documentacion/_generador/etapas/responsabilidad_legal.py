@@ -15,7 +15,7 @@ ARCHIVO = "Responsabilidad legal - Scandalo"
 
 def construir(DocScandalo):
     d = DocScandalo(etapa="Responsabilidad Legal")
-    R = Citador()
+    R = Citador(letras={"aaip_responsable": "a", "aaip_base": "b", "aaip": "c"})
     B = {"b": True}
 
     # ------------------------------------------------------------------ 1
@@ -91,10 +91,13 @@ def construir(DocScandalo):
         ("Registro de bases de datos (art. 21):",
          "la inscripción es obligatoria para las bases privadas destinadas a dar informes, que no es el caso de "
          "Scandalo. Aun así, se propone inscribir la base en el Registro Nacional de Bases de Datos de la AAIP "
-         "como buena práctica; el trámite se realiza a distancia con clave fiscal"),
+         "como buena práctica. El trámite se realiza a distancia, en la plataforma Trámites a Distancia con "
+         "clave fiscal, en dos pasos: primero se inscribe al responsable, adjuntando el contrato de la sociedad, y "
+         "después la base. Los dos son gratuitos y la inscripción no vence; solo hay que actualizarla si cambian "
+         "los datos declarados"),
     ]:
         if rot.startswith("Registro"):
-            d.vineta([(txt, {}), (" " + R.c("aaip"), {}), (".", {})], rotulo=rot)
+            d.vineta([(txt, {}), (" " + R.c("aaip_responsable", "aaip_base", "aaip"), {}), (".", {})], rotulo=rot)
         else:
             d.vineta(txt, rotulo=rot)
 
