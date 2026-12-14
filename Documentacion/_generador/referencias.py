@@ -249,20 +249,35 @@ def _orden(ref):
     return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
 
 
+def letras_globales(claves):
+    """Letras APA (s.f.-a, s.f.-b…) para un conjunto de fuentes: solo donde coinciden autor y año, en el orden
+    alfabético de la lista. Las usa el documento integrador, que tiene una única lista de Referencias."""
+    grupos = {}
+    for k in sorted(claves, key=lambda k: _orden(REFS[k])):
+        grupos.setdefault((REFS[k]["cita"], REFS[k]["anio"]), []).append(k)
+    return {k: "abcdefghijklmnopqrstuvwxyz"[i] for g in grupos.values() if len(g) > 1 for i, k in enumerate(g)}
+
+
 class Citador:
     """Registra las fuentes citadas en una etapa y arma su lista de referencias."""
+
+    # El integrador fija estas dos para todo el documento: letras comunes y registro de las fuentes usadas.
+    LETRAS_GLOBALES = None
+    REGISTRO = None
 
     def __init__(self, letras=None):
         """letras: {clave: "a"} para distinguir obras del mismo autor y año en esta etapa (APA: s.f.-a, s.f.-b).
         Las letras se asignan siguiendo el orden alfabético de los títulos."""
         self.usadas = []
-        self.letras = letras or {}
+        self.letras = Citador.LETRAS_GLOBALES if Citador.LETRAS_GLOBALES is not None else (letras or {})
 
     def _usar(self, clave):
         if clave not in REFS:
             raise KeyError(f"Referencia inexistente: {clave}")
         if clave not in self.usadas:
             self.usadas.append(clave)
+        if Citador.REGISTRO is not None:
+            Citador.REGISTRO.add(clave)
         r = REFS[clave]
         if clave in self.letras:
             letra = self.letras[clave]

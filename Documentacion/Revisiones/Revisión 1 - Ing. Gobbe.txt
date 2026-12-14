@@ -96,9 +96,10 @@ d) Cambios previos de la etapa de Tecnología (2026-12-08), ya incluidos en
 ----------------------------------------------
 Decisiones del equipo (2026-12-08):
 - Norma: APA 7.
-- Ubicación: al final de cada etapa, en una sección "Referencias" sin
-  número (como los anexos). Así cada entrega se lee sola. Al armar el
-  documento final se puede sumar una bibliografía general.
+- Ubicación (actualizada el 2026-12-14): en los documentos de cada etapa,
+  al final de la etapa, en una sección "Referencias" sin número (como los
+  anexos), así cada entrega se lee sola. En el documento integrador
+  (Proyecto Final - Scandalo), todas juntas al final, en una sola lista.
 - Las notas al pie "Fuente: URL" se reemplazaron por citas en el texto:
   - parentética: (Autor, año);
   - narrativa: Autor (año), cuando el autor ya se nombra en la oración.

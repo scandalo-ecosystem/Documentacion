@@ -66,6 +66,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Ubicación de las Referencias** (usuario): en el integrador van todas juntas al final, en una sola lista alfabética (62 fuentes, 6 páginas), con las letras APA asignadas para todo el documento; en los documentos por etapa siguen al final de cada etapa. El integrador queda en 177 páginas. Solo falta comunicárselo al Ing. Gobbe.
 - 2026-12-14: **Dirección web scandalo.com.ar** (usuario). Figura en Costos (dominio de NIC Argentina, también en el Excel), Responsabilidad legal (objeto de los Términos y Condiciones), Arquitectura (entorno de producción) y Manual (2.1). La decisión de citas ya está aplicada y el usuario la confirmó; solo falta enviarle la respuesta al Ing. Gobbe.
 - 2026-12-14: **Pantallas faltantes en Figma**, a pedido del usuario: Registro, Alta del negocio, Proveedores, Perfil y Usuarios del negocio, con el estilo de las demás y conectadas en el prototipo. Las 15 pantallas se renumeraron en el orden del Manual (01 Registro … 15 Usuarios del negocio). Dominio y requerimientos queda en 45 páginas, el Manual en 18 y el integrador en 179.
 - 2026-12-14: **Todo el material al repositorio**, a pedido del usuario: Diapositivas, Proyectos Pasados, Estudio de Mercado y Analisis de Riesgos viejos. El repositorio es privado. El `.gitignore` queda solo con temporales.

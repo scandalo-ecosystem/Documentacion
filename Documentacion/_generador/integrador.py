@@ -7,7 +7,9 @@ Cada capítulo es la etapa tal cual se genera sola, con estos cambios automátic
 - secciones renumeradas con el capítulo ("1. Introducción" pasa a "13.1 Introducción", "2.4" pasa a "13.2.4");
 - figuras numeradas por capítulo ("Figura 13.6") y las referencias del texto a figuras y secciones ajustadas
   (una "sección" precedida por el nombre de otra etapa, como "Diseño, sección 2.2", apunta a ese capítulo);
-- las Referencias quedan al final de cada capítulo (las letras APA s.f.-a, s.f.-b son de cada etapa).
+- las Referencias de todos los capítulos van juntas al final, en una sola lista alfabética sin repetidos (decisión
+  del usuario, 2026-12-14); las letras APA s.f.-a, s.f.-b se asignan para todo el documento, así las citas del
+  texto coinciden con esa lista. Los documentos de cada etapa siguen con sus Referencias al final.
 Objetivos no va aparte: Conceptualizaciones básicas lo absorbe (cap. 1).
 
 El índice se arma en dos pasadas: la primera genera el PDF con páginas en 0 y de ahí se leen las páginas de cada
@@ -27,6 +29,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt
 
 import scandalo_docx as S
+from referencias import Citador, letras_globales
 from scandalo_docx import DocScandalo, _fuente_run, _sombrear
 
 CARPETA = "Proyecto Final"
@@ -140,6 +143,9 @@ class Capitulo(DocScandalo):
         super()._runs(p, [(self._reescribir(t) if isinstance(t, str) and not o.get("link") else t, o)
                           for t, o in runs])
 
+    def referencias(self, entradas, titulo="Referencias"):
+        pass  # van todas juntas al final del documento (Integrador.referencias_finales)
+
     def guardar(self, ruta):  # lo guarda el integrador
         pass
 
@@ -219,6 +225,28 @@ class Integrador(DocScandalo):
             else:
                 self._runs(p, [(texto, {"size": 9}), ("\t" + pag, {"size": 9})])
 
+    def referencias_finales(self, claves):
+        """Lista única de Referencias al final del documento, con su propio encabezado y entrada en el índice."""
+        self.titulos.append((2, "Referencias"))
+        sec = self.doc.add_section(WD_SECTION.NEW_PAGE)
+        sec.different_first_page_header_footer = False
+        sec.header.is_linked_to_previous = False
+        hp = sec.header.paragraphs[0]
+        for r in list(hp.runs):
+            r._element.getparent().remove(r._element)
+        _fuente_run(hp.add_run("Scandalo - Referencias"), size=7.5)
+        self.banda("Referencias", size=18, primero=True)
+        R = Citador()
+        for k in claves:
+            R.ref(k)
+        for runs in R.lista():
+            p = self.doc.add_paragraph()
+            pf = p.paragraph_format
+            pf.left_indent = Pt(36)
+            pf.first_line_indent = Pt(-36)
+            pf.space_after = Pt(6)
+            self._runs(p, runs)
+
     def separador_parte(self, parte, nombre, caps):
         self.titulos.append((1, f"{parte}. {nombre}"))
         sec = self.doc.add_section(WD_SECTION.NEW_PAGE)
@@ -237,7 +265,9 @@ class Integrador(DocScandalo):
 
 
 def construir(paginas=None):
-    """Arma el documento. paginas: lista con la página de cada entrada del índice (None en la primera pasada)."""
+    """Arma el documento. paginas: lista con la página de cada entrada del índice (None en la primera pasada).
+    Antes hay que fijar Citador.LETRAS_GLOBALES (ver generar)."""
+    Citador.REGISTRO = set()
     base = Integrador()
     base.portada()
     # índice: se escribe después de conocer los títulos, en un documento auxiliar que se copia acá
@@ -250,6 +280,7 @@ def construir(paginas=None):
             n += 1
             m = importlib.import_module(f"etapas.{mod}")
             m.construir(lambda etapa=None, _n=n, _t=titulo, **kw: Capitulo(base, _n, _t, etapa, **kw))
+    base.referencias_finales(Citador.REGISTRO)
     # el índice va después de la portada: se genera al final y se mueve
     cuerpo = base.doc.element.body
     antes = len(cuerpo)
@@ -294,13 +325,20 @@ def generar(documentacion, soffice):
         subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", carpeta, docx],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    d = construir()
-    d.guardar(docx)
-    convertir()
-    paginas = paginas_del_indice(pdf, d.titulos)
-    d = construir(paginas)
-    d.guardar(docx)
-    convertir()
+    # pasada 0: qué fuentes se citan en todo el documento, para asignar las letras APA comunes
+    Citador.LETRAS_GLOBALES = {}
+    try:
+        construir()
+        Citador.LETRAS_GLOBALES = letras_globales(Citador.REGISTRO)
+        d = construir()
+        d.guardar(docx)
+        convertir()
+        paginas = paginas_del_indice(pdf, d.titulos)
+        d = construir(paginas)
+        d.guardar(docx)
+        convertir()
+    finally:
+        Citador.LETRAS_GLOBALES = Citador.REGISTRO = None
     if paginas_del_indice(pdf, d.titulos) != paginas:
         print("  ATENCIÓN: el índice cambió de páginas entre pasadas; revisar.")
     print("OK", docx, "+ .pdf")
