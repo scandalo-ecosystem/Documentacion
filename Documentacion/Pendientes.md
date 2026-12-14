@@ -18,21 +18,7 @@ Se mantienen como supuestos (confirmados el 2026-12-09), por si el equipo tiene 
 
 ## 2. Propuestas a confirmar
 
-Ya se escribieron en los documentos y no se preguntaron en la revisión del 2026-12-09. Si el equipo no está de acuerdo, se cambian.
-
-| Propuesta | Etapa |
-|---|---|
-| Inversión: **depreciación y amortización** calculadas en Rentabilidad, no en Inversión | Inversión |
-| Financiamiento: modelo de **evolución de ingresos y egresos de caja**; cuota redondeada hacia arriba (USD 0,14 de sobrante); marca en el mes 1 e IA repartida en los 5 meses | Financiamiento |
-| Rentabilidad: mantenimiento y soporte sin imputar; déficit máximo con rampa lineal de clientes dentro de cada año | Rentabilidad |
-| Conceptualizaciones: usuarios **mayores de edad** (dueños, encargados, compras) | Conceptualizaciones básicas |
-| Responsabilidad legal: aplicar los resguardos de consumo (Ley 24.240) aunque el local quizás no sea destinatario final | Responsabilidad legal |
-| Dominio: módulo propio de **Seguridad y cuentas (SG)**; hasta **5 usuarios** en el plan avanzado; comprobantes de hasta **10 MB** y 10 archivos por carga | Dominio y requerimientos |
-| Dominio: alertas de aumento desde el **5%** (crítica desde el 15%) y de margen crítica a más de 10 puntos bajo el objetivo; fórmulas de precio sugerido y margen real sobre el precio de venta | Dominio y requerimientos |
-| Dominio: bloqueo de **15 minutos** tras 5 intentos fallidos; valores de los requisitos no funcionales (2 s, 5 s, 60 s, 90%, 99%) | Dominio y requerimientos |
-| Dominio: cobro de la suscripción fuera de la aplicación; exportación de reportes a Excel | Dominio y requerimientos |
-| Diseño: FACTURAS pasa a COMPROBANTES (facturas y remitos); patrones (capas, cola en tabla con SKIP LOCKED, Estrategia, Adaptador, Observador, multicliente por `negocio_id`); tipos numéricos y CHECK en lugar de enum; único parcial entre comprobantes confirmados; anulación con `anulado` y REVERSION_COMPRA; alertas sin destinatario = para todos los roles habilitados; nombres corregidos (`plato_id`, `proveedor_id`, `activo`) | Diseño |
-| Arquitectura: monolito en capas + servicio OCR separado; Brevo como SMTP de Supabase Auth; servicio OCR como servicio en segundo plano de Render en producción; tres entornos; cobertura mínima de 80%; API REST por módulo | Arquitectura |
+No queda ninguna: el usuario confirmó todas el 2026-12-14 (ver Resueltos).
 
 ## 3. Revisiones externas
 
@@ -66,6 +52,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Propuestas confirmadas por el usuario**, todas sin cambios: Inversión (depreciación y amortización en Rentabilidad), Financiamiento (modelo de caja, cuota redondeada, marca en el mes 1, IA en 5 meses), Rentabilidad (rampa lineal de clientes), Conceptualizaciones (usuarios mayores de edad), Responsabilidad legal (resguardos de la Ley 24.240), Dominio (módulo SG, 5 usuarios, 10 MB y 10 archivos, umbrales de alertas, fórmulas, bloqueo de 15 minutos, valores de los no funcionales, `precio_carta`, cobro fuera de la app, Excel), Diseño, Arquitectura, Manual y el documento integrador. Único cambio: Rentabilidad ahora explica en 3.2 que el mantenimiento y el soporte no se imputan y cuánto bajaría el VAN si se pagaran (realista con la inversión total: USD -7.227,04). Integrador: 178 páginas.
 - 2026-12-14: **Ubicación de las Referencias** (usuario): en el integrador van todas juntas al final, en una sola lista alfabética (62 fuentes, 6 páginas), con las letras APA asignadas para todo el documento; en los documentos por etapa siguen al final de cada etapa. El integrador queda en 177 páginas. Solo falta comunicárselo al Ing. Gobbe.
 - 2026-12-14: **Dirección web scandalo.com.ar** (usuario). Figura en Costos (dominio de NIC Argentina, también en el Excel), Responsabilidad legal (objeto de los Términos y Condiciones), Arquitectura (entorno de producción) y Manual (2.1). La decisión de citas ya está aplicada y el usuario la confirmó; solo falta enviarle la respuesta al Ing. Gobbe.
 - 2026-12-14: **Pantallas faltantes en Figma**, a pedido del usuario: Registro, Alta del negocio, Proveedores, Perfil y Usuarios del negocio, con el estilo de las demás y conectadas en el prototipo. Las 15 pantallas se renumeraron en el orden del Manual (01 Registro … 15 Usuarios del negocio). Dominio y requerimientos queda en 45 páginas, el Manual en 18 y el integrador en 179.

@@ -14,17 +14,17 @@ El modelo pasa de las **15 tablas** del DER de la propuesta técnica a **19**, y
 | Decisión | Alternativas consideradas | Justificación | Quién la confirmó |
 |---|---|---|---|
 | **Completar el DER** de la propuesta técnica: 4 tablas nuevas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO), columnas de TAREAS_OCR y columnas que piden los requisitos | Solo lo mínimo (precio_carta y TAREAS_OCR) | Cada requisito funcional de Dominio tiene que tener dónde guardarse | Usuario (2026-12-14) |
-| FACTURAS pasa a llamarse **COMPROBANTES**, con tipo FACTURA o REMITO | Dos tablas separadas | ID-1 admite facturas y remitos con la misma estructura | Propuesta, a confirmar |
-| Arquitectura en capas en el Backend Core: controladores con DTO, servicios con transacción, modelo de dominio y repositorios sobre JDBC | Lógica en controladores; JPA | Mantenibilidad (RNF-09); Tecnología eligió JDBC | Propuesta, a confirmar |
-| Cola en la tabla TAREAS_OCR con `SELECT … FOR UPDATE SKIP LOCKED` y hasta 3 intentos | Servicio de colas externo | Sin costo extra; PostgreSQL lo documenta para colas | Propuesta, a confirmar |
-| Estrategia para el extractor (pdfminer.six o docTR); Adaptador para la IA (DeepSeek) y para la mensajería (Brevo, wa.me) | Llamadas directas | Reemplazables: control de R1 y R4 | Propuesta, a confirmar |
-| Observador (eventos de Spring) para recalcular platos y evaluar alertas cuando cambia un costo | Llamadas directas entre servicios | Desacopla los módulos ID, PC y AN | Propuesta, a confirmar |
-| Multicliente por columna `negocio_id` en una sola base; el backend toma el negocio de la membresía del usuario | Base o esquema por negocio | Un solo proyecto de Supabase (Costos); escala a 200 locales | Propuesta, a confirmar |
-| Tipos: uuid; montos `numeric(14,2)`, cantidades `numeric(12,3)`, porcentajes `numeric(5,2)`; `timestamptz`; valores cerrados como varchar con CHECK | Tipos enum de PostgreSQL | Agregar un valor no requiere migrar el tipo; BigDecimal sin pérdida (RNF-11) | Propuesta, a confirmar |
-| Índice único parcial (negocio, proveedor, tipo, número) solo entre comprobantes **confirmados** | Único en todos los estados | Permite subir dos veces el mismo archivo pero no confirmarlo dos veces (ID-3.1) | Propuesta, a confirmar |
-| Anular un comprobante marca `anulado` en HISTORIAL_PRECIOS y registra un movimiento REVERSION_COMPRA | Borrar filas | Trazabilidad (RNF-12); el costo vuelve al anterior (ID-5) | Propuesta, a confirmar |
-| ALERTAS.usuario_id nulo = alerta para todos los roles que pueden verla (AN-5); leída y resuelta son por alerta, no por usuario | Una fila por destinatario | Más simple; alcanza para locales chicos | Propuesta, a confirmar |
-| Nombres corregidos: `receta_id` pasa a `plato_id`, `provedor_id` a `proveedor_id`, `active` a `activo`; entidad_tipo pasa a INGREDIENTE / PLATO / COMPROBANTE | Mantenerlos | Coherencia con Dominio | Propuesta, a confirmar |
+| FACTURAS pasa a llamarse **COMPROBANTES**, con tipo FACTURA o REMITO | Dos tablas separadas | ID-1 admite facturas y remitos con la misma estructura | Usuario (2026-12-14) |
+| Arquitectura en capas en el Backend Core: controladores con DTO, servicios con transacción, modelo de dominio y repositorios sobre JDBC | Lógica en controladores; JPA | Mantenibilidad (RNF-09); Tecnología eligió JDBC | Usuario (2026-12-14) |
+| Cola en la tabla TAREAS_OCR con `SELECT … FOR UPDATE SKIP LOCKED` y hasta 3 intentos | Servicio de colas externo | Sin costo extra; PostgreSQL lo documenta para colas | Usuario (2026-12-14) |
+| Estrategia para el extractor (pdfminer.six o docTR); Adaptador para la IA (DeepSeek) y para la mensajería (Brevo, wa.me) | Llamadas directas | Reemplazables: control de R1 y R4 | Usuario (2026-12-14) |
+| Observador (eventos de Spring) para recalcular platos y evaluar alertas cuando cambia un costo | Llamadas directas entre servicios | Desacopla los módulos ID, PC y AN | Usuario (2026-12-14) |
+| Multicliente por columna `negocio_id` en una sola base; el backend toma el negocio de la membresía del usuario | Base o esquema por negocio | Un solo proyecto de Supabase (Costos); escala a 200 locales | Usuario (2026-12-14) |
+| Tipos: uuid; montos `numeric(14,2)`, cantidades `numeric(12,3)`, porcentajes `numeric(5,2)`; `timestamptz`; valores cerrados como varchar con CHECK | Tipos enum de PostgreSQL | Agregar un valor no requiere migrar el tipo; BigDecimal sin pérdida (RNF-11) | Usuario (2026-12-14) |
+| Índice único parcial (negocio, proveedor, tipo, número) solo entre comprobantes **confirmados** | Único en todos los estados | Permite subir dos veces el mismo archivo pero no confirmarlo dos veces (ID-3.1) | Usuario (2026-12-14) |
+| Anular un comprobante marca `anulado` en HISTORIAL_PRECIOS y registra un movimiento REVERSION_COMPRA | Borrar filas | Trazabilidad (RNF-12); el costo vuelve al anterior (ID-5) | Usuario (2026-12-14) |
+| ALERTAS.usuario_id nulo = alerta para todos los roles que pueden verla (AN-5); leída y resuelta son por alerta, no por usuario | Una fila por destinatario | Más simple; alcanza para locales chicos | Usuario (2026-12-14) |
+| Nombres corregidos: `receta_id` pasa a `plato_id`, `provedor_id` a `proveedor_id`, `active` a `activo`; entidad_tipo pasa a INGREDIENTE / PLATO / COMPROBANTE | Mantenerlos | Coherencia con Dominio | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave
 

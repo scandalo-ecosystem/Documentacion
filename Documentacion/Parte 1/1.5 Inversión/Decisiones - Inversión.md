@@ -13,7 +13,7 @@ Se reorganizaron el CAPEX y el OPEX de Costos según las categorías de la cáte
 | **Imprevistos: 10% del monto a desembolsar** (USD 873,81), no se aplica sobre los aportes | Sin imprevistos | La cátedra los incluye en la inversión diferida; los aportes no implican pagos | Usuario (2026-12-08) |
 | Clasificación: notebooks = inversión fija tangible; desarrollo del software, IA de prueba, marca INPI, infraestructura y sociedad = inversión fija intangible (diferida) | Mano de obra como capital de trabajo (FaltaUno) | Las horas de desarrollo construyen el software, que es un activo intangible ("tecnología e ingeniería" en la clasificación de la cátedra) | Usuario (2026-12-09) |
 | Capital de trabajo solo con disponibles (caja y banco): sin existencias, exigibles ni pasivo corriente | Método contable | Servicio por suscripción, cobro por adelantado, sin deudas al inicio | Usuario (2026-12-09) |
-| Depreciación y amortización se calculan en **Rentabilidad**, no acá | Incluirlas en Inversión | FaltaUno no las incluye en Inversión; la cátedra las presenta en las diapositivas de Rentabilidad | Propuesta, a confirmar |
+| Depreciación y amortización se calculan en **Rentabilidad**, no acá | Incluirlas en Inversión | FaltaUno no las incluye en Inversión; la cátedra las presenta en las diapositivas de Rentabilidad | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave (reutilizar tal cual)
 

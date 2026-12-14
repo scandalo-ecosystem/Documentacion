@@ -24,10 +24,10 @@ El documento tiene 18 páginas y 15 figuras: las pantallas de Figma de `Document
 
 | Decisión | Alternativas consideradas | Justificación | Quién la confirmó |
 |---|---|---|---|
-| Orden del manual = orden del menú lateral de las pantallas, después de cuenta y acceso | Orden por módulo de Dominio (SG, ID, PP…) | El usuario del local encuentra cada función donde la ve en pantalla. | Propuesta, a confirmar |
+| Orden del manual = orden del menú lateral de las pantallas, después de cuenta y acceso | Orden por módulo de Dominio (SG, ID, PP…) | El usuario del local encuentra cada función donde la ve en pantalla. | Usuario (2026-12-14) |
 | Funciones sin pantalla en Figma descriptas primero solo con texto; el 2026-12-14 se diseñaron registro, alta del negocio, proveedores, perfil y usuarios, y se sumaron como figuras (recuperación de contraseña y plan siguen solo con texto, dentro de otras pantallas) | Dibujar bocetos nuevos | Las pantallas se diseñaron en Figma, como las demás. | Usuario (2026-12-14) |
-| Mensajes de error textuales, tomados de los RF (SG-1.3, SG-1.4, SG-3.1, ID-1.1, ID-2.1, ID-3.1, PP-4.2) | Redactar mensajes nuevos | Coherencia con Dominio y con las pruebas de Arquitectura. Los mensajes sin texto definido (bloqueo, error de lectura, plan avanzado) se describen sin comillas. | Propuesta, a confirmar |
-| Severidad de las alertas con los rótulos de la pantalla (Alta, Media, Baja) | Crítica, advertencia e informativa (Dominio) | Es lo que ve el usuario. Los umbrales se explican con las reglas de AN-1. | Propuesta, a confirmar |
+| Mensajes de error textuales, tomados de los RF (SG-1.3, SG-1.4, SG-3.1, ID-1.1, ID-2.1, ID-3.1, PP-4.2) | Redactar mensajes nuevos | Coherencia con Dominio y con las pruebas de Arquitectura. Los mensajes sin texto definido (bloqueo, error de lectura, plan avanzado) se describen sin comillas. | Usuario (2026-12-14) |
+| Severidad de las alertas con los rótulos de la pantalla (Alta, Media, Baja) | Crítica, advertencia e informativa (Dominio) | Es lo que ve el usuario. Los umbrales se explican con las reglas de AN-1. | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave
 

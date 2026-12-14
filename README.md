@@ -12,7 +12,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 
 | Si querés… | Abrí |
 |---|---|
-| Leer el proyecto completo | [`Documentacion/Proyecto Final/Proyecto Final - Scandalo.pdf`](Documentacion/Proyecto%20Final/Proyecto%20Final%20-%20Scandalo.pdf): portada, índice y los 15 capítulos en un solo documento (177 páginas), con todas las Referencias al final. |
+| Leer el proyecto completo | [`Documentacion/Proyecto Final/Proyecto Final - Scandalo.pdf`](Documentacion/Proyecto%20Final/Proyecto%20Final%20-%20Scandalo.pdf): portada, índice y los 15 capítulos en un solo documento (178 páginas), con todas las Referencias al final. |
 | Leer una etapa suelta | La carpeta de la etapa en `Documentacion/Parte 1/` o `Documentacion/Parte 2/`, que tiene el `.pdf` y el `.docx`. |
 | Ver las pantallas de la aplicación | [`Documentacion/Pantallas de Figma/`](Documentacion/Pantallas%20de%20Figma): las 15 pantallas en PNG. El archivo editable está en [Figma](https://www.figma.com/design/0lRXPVs7u5p6M9bbssqA9f/Scandalo---Prototipo). |
 | Ver qué falta | [`Documentacion/Pendientes.md`](Documentacion/Pendientes.md) |

@@ -18,8 +18,8 @@ Se armó el flujo de fondos de 5 años de operación en tres casos y se aplicaro
 | **Presentar ambas evaluaciones** (inversión total y dinero de los socios) con sensibilidad | Subir precios a USD 22 / 44 | Muestra cuánto pesa el trabajo del equipo en el resultado | Usuario (2026-12-08) |
 | **Costos fijos constantes aunque se superen los 100 locales**, declarado como simplificación | Sumar un escalón de infraestructura (Render OCR, Supabase) | Sin datos de capacidad todavía; se revisa al acercarse a esa escala | Usuario (2026-12-09) |
 | Inversión del año 0 = inversión total de Inversión; recupero del capital de trabajo en el año 5; **sin valor residual** del software ni de las notebooks | Valor residual (método contable, comercial o económico) | Prudencia | Usuario (2026-12-09) |
-| Costos: OPEX fijo de Costos constante (USD 718,46/mes) + IA variable USD 0,0693 por local y por mes; mantenimiento y soporte siguen sin imputarse | Imputar mantenimiento y soporte (USD 525/mes) | Coherente con Costos | Propuesta, a confirmar |
-| Déficit acumulado máximo con rampa lineal de clientes dentro de cada año | — | Verifica el capital de trabajo de Inversión | Propuesta, a confirmar |
+| Costos: OPEX fijo de Costos constante (USD 718,46/mes) + IA variable USD 0,0693 por local y por mes; mantenimiento y soporte siguen sin imputarse | Imputar mantenimiento y soporte (USD 525/mes) | Coherente con Costos | Usuario (2026-12-14) |
+| Déficit acumulado máximo con rampa lineal de clientes dentro de cada año | — | Verifica el capital de trabajo de Inversión | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave (reutilizar tal cual)
 
@@ -59,3 +59,4 @@ Se armó el flujo de fondos de 5 años de operación en tres casos y se aplicaro
 - **Escala de la infraestructura** por encima de 100 locales: hoy se supone que los costos fijos no cambian.
 - ~~Planes gratuitos en desarrollo~~: confirmado el 2026-12-09.
 - Push al repositorio: pendiente (regla 7 de CLAUDE.md).
+- **Mantenimiento y soporte (2026-12-14, usuario):** siguen sin imputarse, pero ahora 3.2 lo dice de forma explícita: 21 h/mes a USD 25 (USD 525/mes, USD 6.300/año), valor actual en 5 años USD 23.881,96. Si se pagaran, el VAN realista con la inversión total sería USD -7.227,04 y el del dinero de los socios USD 26.270,33. La rentabilidad realista depende de que el equipo siga a cargo de la aplicación. El documento queda en 8 páginas.

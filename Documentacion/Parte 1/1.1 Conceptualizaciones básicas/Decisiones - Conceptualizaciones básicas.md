@@ -13,7 +13,7 @@ Capítulo 1 de la Parte 1: presenta el proyecto completo en 14 secciones (introd
 | Orden y reparto del cronograma: requerimientos, formulación y arquitectura (meses 1–2); facturas (2–3); carga manual (3); escandallos (3–4); motor de cálculo (4); fijación de precios (4–5); registro histórico (5); coordinación (1–5). Horas de cada módulo repartidas en partes iguales entre sus meses | — | Dependencias entre módulos; el mes 5 queda liviano para integración, pruebas y puesta en producción | Usuario (2026-12-09) |
 | **Dirección compartida**, sin líder único: decisiones en reuniones de equipo, responsables por módulo, tareas en Trello, coordinación repartida | Un líder (Ancherama Ignacio); roles por perfil de Costos | Coherente con la sociedad de hecho y los aportes iguales | Usuario (2026-12-08). Responsables por módulo: a definir |
 | **Población objetivo con el padrón de sociedades** (Indicadores AR, CIIU 561019): CABA 5.823 + Provincia de Buenos Aires 2.268 = 8.091, presentada como referencia mínima | Solo cualitativa; total nacional de FEHGRA (84.000 hoteleros y gastronómicos); ficha sectorial de la Ciudad (los PDF del GCBA dan error 404 y la página de fichas responde "Acceso denegado") | Única cifra verificable por rubro y jurisdicción encontrada | Usuario (2026-12-08) |
-| Población: usuarios mayores de edad (dueños, encargados, compras) | — | Servicio pago entre negocios; coherente con Términos y Condiciones | Propuesta, a confirmar |
+| Población: usuarios mayores de edad (dueños, encargados, compras) | — | Servicio pago entre negocios; coherente con Términos y Condiciones | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave (reutilizar tal cual)
 

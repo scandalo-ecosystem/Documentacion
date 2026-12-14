@@ -30,6 +30,8 @@ def construir(DocScandalo):
     esc = {e["nombre"]: e for e in res["escenarios"]}
     real, pes, opt = esc["Realista"], esc["Pesimista"], esc["Optimista"]
     caja = FIN.calcular()["saldo_lanzamiento"]
+    # valor actual del mantenimiento y soporte no imputados (se mencionan en 3.2)
+    mant_va = r["opex_aportes"] * 12 * sum(1 / (1 + RD.TASA) ** t for t in range(1, RD.ANIOS + 1))
     d = DocScandalo(etapa=ETAPA)
     R = Citador()
     B = {"b": True}
@@ -139,6 +141,16 @@ def construir(DocScandalo):
                                "propio, la tasa representa el costo de oportunidad de los socios más una prima por "
                                "el riesgo de un emprendimiento nuevo; es la rentabilidad mínima que el equipo le "
                                "exige al proyecto."),
+        ("Mantenimiento y soporte:", f"no se imputan. Costos los valoriza en {D.MANTENIMIENTO_HS + D.SOPORTE_HS} "
+                                     f"horas por mes ({D.MANTENIMIENTO_HS} de mantenimiento y {D.SOPORTE_HS} de "
+                                     f"soporte) a {usd(D.VALOR_HORA_OPERACION, 0)} la hora, es decir "
+                                     f"{usd(r['opex_aportes'])} por mes ({usd(r['opex_aportes'] * 12)} por año), "
+                                     "pero los realizan los propios socios, sin sueldo, como parte de su aporte. "
+                                     "Si se pagaran, el valor actual de ese costo en los cinco años sería "
+                                     f"{usd(mant_va)}: el VAN realista con la inversión total pasaría a "
+                                     f"{usd(real['van'] - mant_va)} y el del dinero de los socios a "
+                                     f"{usd(real['van_dinero'] - mant_va)}. La rentabilidad del caso realista "
+                                     "depende, entonces, de que el equipo siga a cargo de la aplicación."),
         ("Impuestos:", "no se incluyen. Es una simplificación: incorporar IVA, Ingresos "
                        "Brutos y Ganancias reduciría los flujos."),
         ("Moneda:", "todos los valores en dólares constantes, para que la inflación no distorsione la comparación."),

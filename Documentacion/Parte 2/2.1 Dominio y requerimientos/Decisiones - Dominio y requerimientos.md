@@ -20,16 +20,16 @@ El documento tiene 45 páginas. El 2026-12-14, por la decisión de Arquitectura,
 | Los planes se diferencian **por funciones**. Básico (USD 20): OCR de comprobantes, ingredientes, platos y costeo, alertas, dashboard. Avanzado (USD 40): suma pedidos, stock, reportes históricos con exportación y varios usuarios | Por cantidad de comprobantes o de platos | Coherente con los precios de Rentabilidad | Usuario (2026-12-09) |
 | Ingreso con **correo y contraseña o con cuenta de Google** (Supabase Auth) | Solo correo | Menos fricción; Supabase lo trae resuelto | Usuario (2026-12-09) |
 | Alcance de los diagramas **"Completo, casos clave"**: casos de uso de todo el sistema; especificación, secuencia y comunicación de unos 10 casos clave; mock-ups como bocetos; diagrama de objetos | Solo casos de uso; todo para todos los casos | Profundidad similar a la del proyecto de referencia sin multiplicar páginas | Usuario (2026-12-09) |
-| Módulos: los 6 de Tecnología más **Seguridad y cuentas (SG)**. Códigos SG, ID, PP, IN, PC, AN, RD | Seguridad dentro de cada módulo | Los requisitos de cuentas y roles necesitan un lugar propio | Propuesta, a confirmar |
-| **Hasta 5 usuarios** por local en el plan avanzado; en el básico, solo el Dueño | Usuarios ilimitados | Límite simple y comunicable | Propuesta, a confirmar |
-| Archivos de comprobantes: JPG, PNG o PDF, **10 MB** cada uno y hasta **10 archivos** por carga | Otros límites | Una foto de celular pesa menos de 10 MB | Propuesta, a confirmar |
-| Alerta de aumento de precio: advertencia desde **5%**, crítica desde el triple (**15%**); margen en riesgo: advertencia bajo el objetivo, crítica a **más de 10 puntos** por debajo | Umbrales fijos sin configurar | El Dueño puede cambiar el umbral (AN-4) | Propuesta, a confirmar |
-| Fórmulas: precio sugerido = costo por porción ÷ (1 − margen objetivo); margen real = (precio de carta − costo por porción) ÷ precio de carta | Margen sobre el costo (markup) | El margen sobre el precio de venta es el que usa el sector | Propuesta, a confirmar |
-| Bloqueo del ingreso por **15 minutos** tras **5 intentos fallidos** seguidos | Captcha; sin bloqueo | Medida de control de R2 | Propuesta, a confirmar |
-| Valores de los no funcionales: pantallas en menos de 2 s (95%); recálculo de 200 platos en menos de 5 s; 90% de comprobantes listos en 60 s; 90% de campos bien leídos; disponibilidad del 99% | — | Verificables en el plan de pruebas de Arquitectura | Propuesta, a confirmar |
-| Nuevo atributo **`precio_carta`** del plato, que no está en el DER de la propuesta técnica | Calcular el margen solo con el precio sugerido | Sin él no hay margen real ni alerta de margen en riesgo. Se incorpora en Diseño | Propuesta, a confirmar |
-| El cobro de la suscripción queda **fuera de la aplicación** | Pasarela de pago integrada | Simplifica el alcance; queda como requisito futuro | Propuesta, a confirmar |
-| Exportación de reportes a **Excel** (plan avanzado) | PDF; CSV | Es la herramienta que hoy usan los locales | Propuesta, a confirmar |
+| Módulos: los 6 de Tecnología más **Seguridad y cuentas (SG)**. Códigos SG, ID, PP, IN, PC, AN, RD | Seguridad dentro de cada módulo | Los requisitos de cuentas y roles necesitan un lugar propio | Usuario (2026-12-14) |
+| **Hasta 5 usuarios** por local en el plan avanzado; en el básico, solo el Dueño | Usuarios ilimitados | Límite simple y comunicable | Usuario (2026-12-14) |
+| Archivos de comprobantes: JPG, PNG o PDF, **10 MB** cada uno y hasta **10 archivos** por carga | Otros límites | Una foto de celular pesa menos de 10 MB | Usuario (2026-12-14) |
+| Alerta de aumento de precio: advertencia desde **5%**, crítica desde el triple (**15%**); margen en riesgo: advertencia bajo el objetivo, crítica a **más de 10 puntos** por debajo | Umbrales fijos sin configurar | El Dueño puede cambiar el umbral (AN-4) | Usuario (2026-12-14) |
+| Fórmulas: precio sugerido = costo por porción ÷ (1 − margen objetivo); margen real = (precio de carta − costo por porción) ÷ precio de carta | Margen sobre el costo (markup) | El margen sobre el precio de venta es el que usa el sector | Usuario (2026-12-14) |
+| Bloqueo del ingreso por **15 minutos** tras **5 intentos fallidos** seguidos | Captcha; sin bloqueo | Medida de control de R2 | Usuario (2026-12-14) |
+| Valores de los no funcionales: pantallas en menos de 2 s (95%); recálculo de 200 platos en menos de 5 s; 90% de comprobantes listos en 60 s; 90% de campos bien leídos; disponibilidad del 99% | — | Verificables en el plan de pruebas de Arquitectura | Usuario (2026-12-14) |
+| Nuevo atributo **`precio_carta`** del plato, que no está en el DER de la propuesta técnica | Calcular el margen solo con el precio sugerido | Sin él no hay margen real ni alerta de margen en riesgo. Se incorpora en Diseño | Usuario (2026-12-14) |
+| El cobro de la suscripción queda **fuera de la aplicación** | Pasarela de pago integrada | Simplifica el alcance; queda como requisito futuro | Usuario (2026-12-14) |
+| Exportación de reportes a **Excel** (plan avanzado) | PDF; CSV | Es la herramienta que hoy usan los locales | Usuario (2026-12-14) |
 
 ## 3. Datos y supuestos clave
 

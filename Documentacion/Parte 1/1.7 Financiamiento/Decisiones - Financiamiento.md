@@ -11,9 +11,9 @@ Se describieron y evaluaron las fuentes de financiación (internas y externas) y
 | **Fuente: aporte propio de los 6 socios en partes iguales** (USD 1.601,98 c/u) | Aporte propio + préstamo bancario para el capital de trabajo; aporte propio + programas públicos o concursos como complemento | Monto accesible, sin costo financiero, independencia; la sociedad de hecho no emite acciones. Es lo que hizo FaltaUno | Usuario (2026-12-08) |
 | **Aportes en 5 cuotas mensuales durante la construcción:** USD 320,40 por socio (USD 1.922,40/mes; USD 1.602,00 por socio en total) | Un aporte único al lanzamiento (USD 1.601,98 c/u); cuotas de USD 120,90/mes por socio durante la operación | La reserva de 12 meses queda completa al lanzar; menor esfuerzo mensual | Usuario (2026-12-08) |
 | **Fuentes externas descriptas en general**, sin programas concretos | Buscar programas vigentes (nacionales, PBA, bancos) y citarlos | Mismo nivel que FaltaUno; no se van a usar ahora | Usuario (2026-12-08) |
-| Modelo de planeamiento: **evolución de ingresos y egresos de caja** (cash flow) | Evolución del activo, pasivo y patrimonio neto | Sin crédito bancario y con pocos movimientos, el presupuesto de caja alcanza | Propuesta, a confirmar |
-| Cuota redondeada al centavo **hacia arriba** (sobrante USD 0,14 en caja) | Redondeo comercial (el fondo quedaría corto) | El fondo no puede quedar por debajo de lo necesario | Propuesta, a confirmar |
-| En la construcción, la marca se paga el mes 1 y la IA (USD 5,25) en partes iguales en los 5 meses (USD 1,05/mes) | Otro calendario | Supuesto simple; el monto es mínimo | Propuesta, a confirmar |
+| Modelo de planeamiento: **evolución de ingresos y egresos de caja** (cash flow) | Evolución del activo, pasivo y patrimonio neto | Sin crédito bancario y con pocos movimientos, el presupuesto de caja alcanza | Usuario (2026-12-14) |
+| Cuota redondeada al centavo **hacia arriba** (sobrante USD 0,14 en caja) | Redondeo comercial (el fondo quedaría corto) | El fondo no puede quedar por debajo de lo necesario | Usuario (2026-12-14) |
+| En la construcción, la marca se paga el mes 1 y la IA (USD 5,25) en partes iguales en los 5 meses (USD 1,05/mes) | Otro calendario | Supuesto simple; el monto es mínimo | Usuario (2026-12-14) |
 | Ante una caja cercana al mínimo: primero nuevos aportes de los socios, luego fuentes externas | Préstamo directo | Orden de medidas de la cátedra; evita intereses | Usuario (2026-12-09) |
 
 ## 3. Datos y supuestos clave (reutilizar tal cual)
