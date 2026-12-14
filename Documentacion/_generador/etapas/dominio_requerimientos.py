@@ -16,6 +16,7 @@ import os
 import tempfile
 
 import diagramas as G
+import pantallas
 from referencias import Citador
 
 ETAPA = "Dominio y requerimientos"
@@ -752,14 +753,13 @@ def _figuras(carpeta):
         ("prv", "fac", "emite"), ("prv", "neg", "provee a"), ("fac", "mov", "origina"), ("fac", "his", "registra"),
         ("his", "que", ""), ("mov", "que", ""), ("que", "ite", "se usa en"), ("ite", "pla", "compone"),
         ("pla", "neg", "")], alto=112)
-    # Pantallas diseñadas por el equipo en Figma ("Scandalo - Prototipo"), exportadas a PNG el 2026-12-14
-    figma = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figma")
+    # Pantallas de Figma ("Scandalo - Prototipo"), en Documentacion/Pantallas de Figma (ver pantallas.py)
     for clave, archivo in [("f_dash", "dashboard-screen"), ("f_insumos", "insumos-screen"),
                            ("f_menu", "menu-screen"), ("f_facturas", "facturas-screen"),
                            ("f_login", "ingresar-screen"), ("f_cargar", "cargar-comprobante-mobile"),
                            ("f_revisar", "revisar-comprobante-screen"), ("f_plato", "plato-escandallo-screen"),
                            ("f_pedido", "pedido-screen"), ("f_alertas", "alertas-screen")]:
-        f[clave] = os.path.join(figma, archivo + ".png")
+        f[clave] = pantallas.ruta(archivo)
     return f
 
 

@@ -1,18 +1,19 @@
 """Manual de usuario - Scandalo (cap. 15, última etapa de la Parte 2).
 
 Explica el uso de la aplicación paso a paso, con las pantallas de Figma ("Scandalo - Prototipo", exportadas a
-_generador/figma/) y los requisitos de Dominio y requerimientos (mensajes de error textuales, planes y roles).
+Documentacion/Pantallas de Figma/) y los requisitos de Dominio y requerimientos (mensajes de error textuales, planes y roles).
 Las pantallas que no tienen diseño en Figma (registro, alta del negocio, proveedores, configuración) se
 describen solo con texto, a partir de los requisitos.
 """
 
 import os
 
+import pantallas
+
 ETAPA = "Manual de usuario"
 CARPETA = "Parte 2/2.4 Manual de usuario"
 ARCHIVO = "Manual de usuario - Scandalo"
 
-FIGMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figma")
 ANCHO = 400
 
 MENU = [
@@ -76,7 +77,7 @@ def construir(DocScandalo):
     d.vineta = lambda c, **kw: _vineta(_md(c) if isinstance(c, str) and "**" in c else c, **kw)
 
     def fig(archivo, epigrafe, ancho=ANCHO):
-        d.figura(os.path.join(FIGMA, archivo + ".png"), epigrafe, ancho_pt=ancho)
+        d.figura(pantallas.ruta(archivo), epigrafe, ancho_pt=ancho)
 
     def pasos(lista):
         for i, p in enumerate(lista, 1):

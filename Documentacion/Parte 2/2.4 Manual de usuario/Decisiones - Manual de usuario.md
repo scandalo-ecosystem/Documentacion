@@ -18,7 +18,7 @@ Capítulo 15, la última etapa de la Parte 2 (2026-12-14). Es un manual paso a p
 12. Mensajes y solución de problemas.
 13. Conclusión.
 
-El documento tiene 16 páginas y 10 figuras: las pantallas de Figma de `_generador/figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
+El documento tiene 16 páginas y 10 figuras: las pantallas de Figma de `Documentacion/Pantallas de Figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
 
 ## 2. Decisiones tomadas
 

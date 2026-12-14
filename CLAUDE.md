@@ -31,7 +31,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Parte 1 completa.**
 - **Dominio y requerimientos hecha (2026-12-09):** primera etapa de la Parte 2.
   - Roles Dueño, Encargado y Cocinero; planes por funciones; ingreso con correo o con Google.
-  - 7 módulos (SG, ID, PP, IN, PC, AN, RD), 42 RF, 12 RNF, 31 casos de uso (11 detallados), 8 diagramas de secuencia y 8 de comunicación, mock-ups (10 pantallas de Figma en `_generador/figma/`: 4 del equipo y 6 diseñadas por Claude en el mismo archivo, 2026-12-14) y diagrama de objetos.
+  - 7 módulos (SG, ID, PP, IN, PC, AN, RD), 42 RF, 12 RNF, 31 casos de uso (11 detallados), 8 diagramas de secuencia y 8 de comunicación, mock-ups (10 pantallas de Figma en `Documentacion/Pantallas de Figma/`: 4 del equipo y 6 diseñadas por Claude en el mismo archivo, 2026-12-14) y diagrama de objetos.
   - Responsabilidad legal actualizada con el ingreso con Google.
   - Ver `Decisiones - Dominio y requerimientos.md`.
 - **Diseño hecha (2026-12-14):** 12 patrones (capas, DTO, repositorio sobre JDBC, cola en TAREAS_OCR con SKIP LOCKED, Estrategia, Adaptador, Observador, multicliente por `negocio_id`), diagrama de clases (3 figuras) y diagrama de datos (3 figuras) con diccionario. El usuario eligió completar el DER: de 15 a 19 tablas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO), FACTURAS pasa a COMPROBANTES y PLATOS suma `precio_carta`. Ver `Decisiones - Diseño.md`.
@@ -133,6 +133,7 @@ Proyecto Final/
 │   │   ├── 1.9 Responsabilidad legal/     # .docx + .pdf + Decisiones
 │   │   ├── 1.10 Análisis de riesgos/      # .docx + .pdf
 │   │   └── 1.11 Impacto ambiental/        # .docx + .pdf + Decisiones
+│   ├── Pantallas de Figma/                # 10 pantallas en PNG (01 Ingresar … 10 Reportes y alertas); las usan Dominio y Manual vía _generador/pantallas.py
 │   ├── Parte 2/                           # Construcción
 │   │   ├── 2.1 Dominio y requerimientos/  # .docx + .pdf + Decisiones
 │   │   ├── 2.2 Diseño/                    # .docx + .pdf + Decisiones
@@ -148,6 +149,7 @@ Proyecto Final/
 │   │   ├── scandalo_docx.py               # Estilo Scandalo (página, barras, tablas, notas al pie, Referencias)
 │   │   ├── referencias.py                 # Fuentes en APA 7 y clase Citador
 │   │   ├── generar.py                     # Genera .docx, convierte a .pdf y regenera el Excel de Costos
+│   │   ├── pantallas.py                   # Ruta y nombre de cada pantalla de Figma (Documentacion/Pantallas de Figma)
 │   │   ├── integrador.py                  # Documento único del Proyecto Final (generar.py integrado)
 │   │   ├── costos_datos.py                # Datos y cálculos de Costos (fuente única para el doc y el Excel)
 │   │   ├── costos_excel.py                # Genera el Excel anexo de Costos con fórmulas (openpyxl)

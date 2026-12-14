@@ -13,6 +13,7 @@ Código que produce los `.docx`, `.pdf` y el Excel anexo de Costos de `Documenta
 | `rentabilidad_datos.py` | Datos y cálculos de Rentabilidad (precios, clientes, tasa, VAN, TIR, sensibilidad). |
 | `costos_excel.py` | Arma `Parte 1/1.6 Costos/Anexo - Costos Scandalo.xlsx` con fórmulas (openpyxl). |
 | `diagramas.py` | Diagramas UML (casos de uso, secuencia, comunicación, objetos) y bocetos de pantallas, dibujados con matplotlib en los colores de Scandalo. Se insertan con `d.figura(...)`. |
+| `pantallas.py` | Ubica las pantallas de Figma en `Documentacion/Pantallas de Figma/` (`ruta("dashboard-screen")`). Si se reexporta una pantalla, se reemplaza el PNG ahí con el mismo nombre. |
 | `integrador.py` | Documento único del Proyecto Final (`Documentacion/Proyecto Final/`). Une las 15 etapas con portada, índice con páginas (dos pasadas), separadores de Parte 1 y 2, y renumera secciones y figuras por capítulo (`13.2.4`, `Figura 13.6`). Se genera con `python generar.py integrado`. |
 | `etapas/<etapa>.py` | Contenido de cada etapa: `ETAPA`, `CARPETA`, `ARCHIVO` y `construir(DocScandalo)`. |
 | `instalar_fuentes.ps1` | Instala y registra Poppins para el usuario en Windows (ver paso 1). |
