@@ -20,7 +20,7 @@ import diagramas as G
 from referencias import Citador
 
 ETAPA = "Diseño"
-CARPETA = "Diseño"
+CARPETA = "Parte 2/2.2 Diseño"
 ARCHIVO = "Diseño - Scandalo"
 
 B = {"b": True}

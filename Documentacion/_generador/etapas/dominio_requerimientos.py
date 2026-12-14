@@ -19,7 +19,7 @@ import diagramas as G
 from referencias import Citador
 
 ETAPA = "Dominio y requerimientos"
-CARPETA = "Dominio y requerimientos"
+CARPETA = "Parte 2/2.1 Dominio y requerimientos"
 ARCHIVO = "Dominio y requerimientos - Scandalo"
 
 B = {"b": True}

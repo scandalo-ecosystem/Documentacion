@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from referencias import Citador  # noqa: E402
 
 ETAPA = "Responsabilidad Legal"
-CARPETA = "Responsabilidad legal"
+CARPETA = "Parte 1/1.9 Responsabilidad legal"
 ARCHIVO = "Responsabilidad legal - Scandalo"
 
 

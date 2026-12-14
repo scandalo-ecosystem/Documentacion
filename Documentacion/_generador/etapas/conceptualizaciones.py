@@ -18,7 +18,7 @@ from etapas import inversion as INV
 from etapas import financiamiento as FIN
 
 ETAPA = "Conceptualizaciones básicas"
-CARPETA = "Conceptualizaciones básicas"
+CARPETA = "Parte 1/1.1 Conceptualizaciones básicas"
 ARCHIVO = "Conceptualizaciones básicas - Scandalo"
 
 B = {"b": True}

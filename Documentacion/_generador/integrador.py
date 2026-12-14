@@ -31,6 +31,7 @@ from scandalo_docx import DocScandalo, _fuente_run, _sombrear
 
 CARPETA = "Proyecto Final"
 ARCHIVO = "Proyecto Final - Scandalo"
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo-scandalo.png")  # del prototipo, recortado
 
 PARTES = [
     ("Parte 1", "Formulación del proyecto", [
@@ -180,19 +181,24 @@ class Integrador(DocScandalo):
         _fuente_run(p.add_run(texto), size=size, color=color, b=b)
 
     def portada(self):
+        logo = self.doc.add_paragraph()
+        logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        logo.paragraph_format.space_before = Pt(18)
+        logo.paragraph_format.space_after = Pt(0)
+        logo.add_run().add_picture(LOGO, width=Pt(150))
         self._centrado("Aplicación web de gestión financiera y costeo de recetas (escandallos) para negocios "
-                       "gastronómicos", size=12, antes=40, despues=60)
+                       "gastronómicos", size=12, antes=16, despues=36)
         self._centrado("Universidad Tecnológica Nacional", size=12, b=True)
         self._centrado("Facultad Regional Delta", size=12)
-        self._centrado("Ingeniería en Sistemas de Información", size=11, despues=30)
-        self._centrado("Proyecto Final · Ciclo 2026", size=12, b=True, color=S.C_NARANJA, despues=40)
+        self._centrado("Ingeniería en Sistemas de Información", size=11, despues=24)
+        self._centrado("Proyecto Final · Ciclo 2026", size=12, b=True, color=S.C_NARANJA, despues=28)
         self._centrado("Docentes", size=11, b=True, color=S.C_SUBTIT)
         for x in DOCENTES:
             self._centrado(x, size=10.5, despues=2)
         self._centrado("Integrantes", size=11, b=True, color=S.C_SUBTIT, antes=24)
         for x in INTEGRANTES:
             self._centrado(x, size=10.5, despues=2)
-        self._centrado("Campana, diciembre de 2026", size=10, color=S.C_PIE, antes=60)
+        self._centrado("Campana, diciembre de 2026", size=10, color=S.C_PIE, antes=36)
 
     def indice(self, paginas=None):
         self.seccion("Índice", salto_pagina=True)

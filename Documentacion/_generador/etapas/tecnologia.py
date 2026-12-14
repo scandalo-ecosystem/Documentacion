@@ -10,7 +10,7 @@ from costos_datos import calcular, usd  # noqa: E402
 from referencias import Citador  # noqa: E402
 
 ETAPA = "Tecnología"
-CARPETA = "Tecnología"
+CARPETA = "Parte 1/1.3 Tecnología"
 ARCHIVO = "Tecnología - Scandalo"
 
 

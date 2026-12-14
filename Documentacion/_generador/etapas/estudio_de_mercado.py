@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from referencias import Citador  # noqa: E402
 
 ETAPA = "Estudio de Mercado"
-CARPETA = "Estudio de mercado"
+CARPETA = "Parte 1/1.2 Estudio de mercado"
 ARCHIVO = "Estudio de mercado - Scandalo"
 
 URL_ENCUESTA = "https://form.jotform.com/261605736579064"

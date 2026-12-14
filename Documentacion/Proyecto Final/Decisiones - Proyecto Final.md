@@ -19,7 +19,7 @@ Cada capítulo es la etapa tal como se genera sola. No hay contenido duplicado a
 | Objetivos no va como capítulo aparte | Incluirlo como capítulo 0 o anexo | Conceptualizaciones básicas lo reproduce sin cambios (secciones 1.4 a 1.9). | Propuesta, a confirmar |
 | Referencias al final de cada capítulo | Una lista única al final | Respeta la Revisión 1 del Ing. Gobbe, que pidió Referencias por etapa. Además, las letras APA de mismo autor y sin fecha (s.f.-a, s.f.-b) se asignan por etapa: una lista única obligaría a reletrar todas las citas. | Propuesta, a confirmar |
 | Secciones y figuras numeradas por capítulo (13.2.4, Figura 13.6). Las referencias del texto se ajustan solas: "sección 2.4" pasa a "13.2.4" y "Diseño, sección 2.2" pasa a "13.2.2". | Numeración global de figuras | Es como se numera en el proyecto de referencia, y las citas entre etapas siguen siendo válidas. | Propuesta, a confirmar |
-| Portada: título, UTN FRD, Ingeniería en Sistemas de Información, Proyecto Final · Ciclo 2026, docentes, integrantes en orden alfabético, "Campana, diciembre de 2026" | Incluir el logo o los legajos | Datos confirmados en CLAUDE.md. El logo no está en la carpeta y los legajos no se conocen. | Propuesta, a confirmar |
+| Portada: banda SCANDALO, logo del prototipo (`_generador/logo-scandalo.png`, recortado), título, UTN FRD, Ingeniería en Sistemas de Información, Proyecto Final · Ciclo 2026, docentes, integrantes en orden alfabético, "Campana, diciembre de 2026" | Sin logo; incluir legajos | El logo lo pidió el usuario (2026-12-14). Los legajos no se conocen. | Usuario (logo); resto propuesta |
 | El Excel anexo de Costos sigue siendo un archivo aparte | Incrustarlo como tabla | Es una planilla con fórmulas; el capítulo 6 ya resume sus cifras. | Propuesta, a confirmar |
 
 ## 3. Revisión de coherencia (2026-12-14)
@@ -39,4 +39,3 @@ Tecnología dice que "al iniciar sesión, Supabase Auth valida sus credenciales"
 ## 4. Pendientes
 
 - Confirmar las propuestas de la tabla 2.
-- Para agregar el logo a la portada, hay que exportarlo de Figma a `_generador/`.

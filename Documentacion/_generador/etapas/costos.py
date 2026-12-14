@@ -8,7 +8,7 @@ from scandalo_docx import _sombrear
 from docx.oxml import OxmlElement
 
 ETAPA = "Costos"
-CARPETA = "Costos"
+CARPETA = "Parte 1/1.6 Costos"
 ARCHIVO = "Costos - Scandalo"
 
 

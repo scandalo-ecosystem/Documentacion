@@ -1,7 +1,7 @@
 """Objetivos - Scandalo. Contenido idéntico al PDF original (Documentacion/_originales)."""
 
 ETAPA = "Objetivos"
-CARPETA = "Objetivos"
+CARPETA = "Parte 1/1.1 Conceptualizaciones básicas/Objetivos"
 ARCHIVO = "Objetivos - Scandalo"
 
 # Contenido aprobado por la cátedra (Revisión 1): lo reutiliza Conceptualizaciones básicas, sin cambios.

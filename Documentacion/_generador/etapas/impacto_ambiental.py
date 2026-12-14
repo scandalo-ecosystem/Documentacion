@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from referencias import Citador  # noqa: E402
 
 ETAPA = "Impacto Ambiental"
-CARPETA = "Impacto ambiental"
+CARPETA = "Parte 1/1.11 Impacto ambiental"
 ARCHIVO = "Impacto ambiental - Scandalo"
 
 

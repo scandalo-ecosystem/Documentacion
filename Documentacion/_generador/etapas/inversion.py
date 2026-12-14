@@ -11,7 +11,7 @@ from costos_datos import num, usd
 from referencias import Citador
 
 ETAPA = "Inversión"
-CARPETA = "Inversión"
+CARPETA = "Parte 1/1.5 Inversión"
 ARCHIVO = "Inversión - Scandalo"
 
 MESES_CAPITAL_TRABAJO = 12

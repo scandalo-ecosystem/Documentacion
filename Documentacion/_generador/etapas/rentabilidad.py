@@ -12,7 +12,7 @@ from etapas import financiamiento as FIN
 from referencias import Citador
 
 ETAPA = "Rentabilidad"
-CARPETA = "Rentabilidad"
+CARPETA = "Parte 1/1.8 Rentabilidad"
 ARCHIVO = "Rentabilidad - Scandalo"
 
 

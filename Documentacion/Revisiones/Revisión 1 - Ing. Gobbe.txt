@@ -201,14 +201,14 @@ francesa.
 ======================================================================
 
 Regenerados (.docx y .pdf):
-  Documentacion/Análisis de riesgos/   (4 páginas)
-  Documentacion/Localización/          (4 páginas)
-  Documentacion/Estudio de mercado/    (6 páginas)
-  Documentacion/Costos/                (12 páginas)
-  Documentacion/Responsabilidad legal/ (8 páginas)
-  Documentacion/Impacto ambiental/     (6 páginas)
-  Documentacion/Tecnología/            (11 páginas)
-  Documentacion/Objetivos/             (3 páginas; sin cambios de contenido)
+  Documentacion/Parte 1/1.10 Análisis de riesgos/   (4 páginas)
+  Documentacion/Parte 1/1.4 Localización/          (4 páginas)
+  Documentacion/Parte 1/1.2 Estudio de mercado/    (6 páginas)
+  Documentacion/Parte 1/1.6 Costos/                (12 páginas)
+  Documentacion/Parte 1/1.9 Responsabilidad legal/ (8 páginas)
+  Documentacion/Parte 1/1.11 Impacto ambiental/     (6 páginas)
+  Documentacion/Parte 1/1.3 Tecnología/            (11 páginas)
+  Documentacion/Parte 1/1.1 Conceptualizaciones básicas/Objetivos/             (3 páginas; sin cambios de contenido)
 
 Generador:
   _generador/referencias.py          (nuevo: registro de fuentes APA 7)

@@ -9,7 +9,7 @@ describen solo con texto, a partir de los requisitos.
 import os
 
 ETAPA = "Manual de usuario"
-CARPETA = "Manual de usuario"
+CARPETA = "Parte 2/2.4 Manual de usuario"
 ARCHIVO = "Manual de usuario - Scandalo"
 
 FIGMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figma")

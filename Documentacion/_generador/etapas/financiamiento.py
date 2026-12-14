@@ -15,7 +15,7 @@ from etapas import inversion as INV
 from referencias import Citador
 
 ETAPA = "Financiamiento"
-CARPETA = "Financiamiento"
+CARPETA = "Parte 1/1.7 Financiamiento"
 ARCHIVO = "Financiamiento - Scandalo"
 
 SOCIOS = 6
