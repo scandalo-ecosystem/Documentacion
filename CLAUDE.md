@@ -113,6 +113,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 ```
 Proyecto Final/
 ├── CLAUDE.md
+├── README.md                              # Presentación del repositorio: qué tiene cada documento y cómo regenerarlos (actualizar si cambian cifras o carpetas)
 ├── .gitignore                             # Excluye material de terceros y temporales del repositorio
 ├── Proyecto Final - faltauno.pdf          # Proyecto aprobado de referencia (221 págs.)
 ├── Scandalo Propuesta Técnica- proyecto final (1).pdf  # Propuesta técnica del equipo (stack y diagramas)
