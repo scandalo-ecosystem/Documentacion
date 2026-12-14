@@ -10,7 +10,7 @@ Capítulo 14, tercera etapa de la Parte 2 (2026-12-14). Contenido:
 - El diagrama de despliegue, con los entornos y la publicación de versiones.
 - El plan de pruebas: estrategia por nivel, 12 pruebas funcionales (CP-01 a CP-12), automatización y criterios de aceptación.
 
-El documento tiene 15 páginas y 4 figuras, dibujadas con `diagramas.py` (`componente`, `nodo`, `artefacto`, `uso`).
+El documento tiene 16 páginas y 4 figuras, dibujadas con `diagramas.py` (`componente`, `nodo`, `artefacto`, `uso`).
 
 ## 2. Decisiones tomadas
 
@@ -18,7 +18,7 @@ El documento tiene 15 páginas y 4 figuras, dibujadas con `diagramas.py` (`compo
 |---|---|---|---|
 | **Ingreso con correo y contraseña por el Backend Core** (`POST /auth/ingresar`). Cuenta los intentos en la tabla INTENTOS_INGRESO y bloquea 15 minutos al quinto fallido seguido. Google sigue directo con Supabase Auth. | Hook de verificación de contraseña de Supabase; bloqueo solo por IP (límites de Supabase); bajar SG-3.1 a "limitar intentos por IP" | Supabase limita los intentos por IP (150 cada 5 min en el endpoint de token). El hook por usuario (Password Verification Attempt) solo existe en Teams y Enterprise, y Costos usa Pro. | Usuario, 2026-12-14 |
 | **RLS activado sin políticas** en todas las tablas. El backend usa un rol propio de PostgreSQL con `bypassrls`. | Sin RLS; RLS con políticas por `negocio_id` como segunda barrera | Una tabla sin RLS se lee y escribe con la clave pública. Sin políticas, nada queda expuesto. El aislamiento sigue en el backend (patrón multicliente de Diseño). | Usuario, 2026-12-14 |
-| **Una herramienta de prueba por capa:** JUnit + Mockito (backend), pytest (OCR), Vitest (web), Postman (API) y Playwright (punta a punta). Integración continua cuando haya repositorio. | Solo pruebas manuales; un único framework de punta a punta | Cada capa se prueba con su herramienta estándar. Vitest es hoy el runner por defecto de Angular CLI (angular.dev). | Usuario, 2026-12-14 |
+| **Una herramienta de prueba por capa:** JUnit + Mockito (backend), pytest (OCR), Vitest (web), Postman (API) y Playwright (punta a punta). Integración continua con **GitHub Actions** en la organización scandalo-ecosystem (usuario, 2026-12-14; el plan gratuito incluye USD 12/mes de cómputo, ~2.000 min Linux, así que Costos no cambia). | Solo pruebas manuales; un único framework de punta a punta | Cada capa se prueba con su herramienta estándar. Vitest es hoy el runner por defecto de Angular CLI (angular.dev). | Usuario, 2026-12-14 |
 | Brevo como **SMTP propio de Supabase Auth** (verificación y recuperación). | Correo integrado de Supabase | El correo integrado admite 2 mensajes por hora, solo a direcciones del equipo, y no es para producción (Supabase Docs). | Usuario (2026-12-14) |
 | Modelo: **monolito en capas + servicio OCR separado**. | Sin servidor propio; microservicios | Reglas de negocio y transacciones en el servidor, con un costo acorde al equipo y a 200 locales. Es el mismo modelo que Tecnología. | Usuario (2026-12-14) |
 | Backend Core en Render **como imagen Docker**. | Runtime nativo | Render no tiene runtime nativo de Java; Java se despliega con Docker (Render Docs). | Verificado, 2026-12-14 |
@@ -73,5 +73,5 @@ El documento tiene 15 páginas y 4 figuras, dibujadas con `diagramas.py` (`compo
 ## 5. Pendientes y preguntas abiertas
 
 - Confirmar las propuestas de la tabla 2.
-- La integración continua y la ejecución automática de las pruebas dependen del repositorio, que todavía no está definido (regla 7).
+- ~~Integración continua sin repositorio definido.~~ Resuelto el 2026-12-14: GitHub Actions en repositorios privados de scandalo-ecosystem. **Lote de comprobantes reales** definido (usuario, 2026-12-14): al menos 50 comprobantes de al menos 5 proveedores, pedidos a locales de la encuesta, facturas A y B y remitos, foto y PDF, datos personales tachados. Se junta y se corre durante la construcción.
 - Armar el lote de comprobantes reales anonimizados para medir la precisión (RNF-03) y los tiempos (RNF-02).

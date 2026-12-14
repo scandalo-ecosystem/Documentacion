@@ -40,7 +40,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 - [x] **Diseño (cap. 13).** Hecha el 2026-12-14: 12 patrones, diagrama de clases en 3 figuras y diagrama de datos en 3 figuras, con diccionario. El DER pasa de 15 a 19 tablas (INVITACIONES, COMPROBANTE_ITEMS, VENTAS, HISTORIAL_COSTOS_PLATO) y suma `precio_carta`. Ver `Parte 2/2.2 Diseño/Decisiones - Diseño.md`.
 - [x] **Arquitectura (cap. 14).** Hecha el 2026-12-14: modelo arquitectónico, 3 diagramas de componentes, despliegue con entornos, y plan de pruebas con 12 pruebas funcionales (CP-01 a CP-12) y una herramienta por capa. Ingreso con correo por el backend (tabla INTENTOS_INGRESO, el modelo pasa a 20 tablas) y RLS sin políticas. Ver `Parte 2/2.3 Arquitectura/Decisiones - Arquitectura.md`.
 - [ ] **Revisión del abogado antes del lanzamiento** (decisión del usuario, 2026-12-14): los Términos y Condiciones y la Política de Privacidad, en especial el envío a DeepSeek (China) de razón social, CUIT y domicilio de los proveedores y la cláusula del cliente al cargar datos de terceros. Responsabilidad legal ya la planifica; no bloquea la entrega. Etapa: Responsabilidad legal.
-- [ ] **Integración continua y lote de comprobantes reales** para medir precisión y tiempos (RNF-02, RNF-03): esperan al repositorio y a la construcción. Etapa: Arquitectura.
+- [ ] **Configurar GitHub Actions y juntar el lote de comprobantes** (definidos el 2026-12-14): CI en los repositorios del código en scandalo-ecosystem; lote de al menos 50 comprobantes reales de al menos 5 proveedores para medir RNF-02 y RNF-03. Se hacen al empezar la construcción; no bloquean la entrega. Etapa: Arquitectura.
 - [x] **Manual de usuario (cap. 15).** Hecha el 2026-12-14: 13 secciones en el orden del menú, 15 pantallas de Figma y tabla de mensajes y solución de problemas. Ver `Parte 2/2.4 Manual de usuario/Decisiones - Manual de usuario.md`.
 - [x] **Pantallas faltantes en Figma** (2026-12-14): registro, alta del negocio, proveedores, perfil y usuarios, diseñadas y sumadas a Dominio y al Manual.
 - [x] **Dirección web** (2026-12-14): **scandalo.com.ar**, decisión del usuario.
@@ -52,6 +52,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Integración continua y lote de comprobantes** definidos (usuario): GitHub Actions en scandalo-ecosystem (plan gratuito, USD 12/mes de cómputo, citado en APA) y lote de al menos 50 comprobantes de al menos 5 proveedores. Arquitectura queda en 16 páginas y el integrador en 179.
 - 2026-12-14: **Revisión del abogado** (usuario): se hace antes del lanzamiento, como ya dice Responsabilidad legal; deja de ser un pendiente de la entrega y pasa a la etapa de construcción. Los documentos no cambian.
 - 2026-12-14: **Costo de la AAIP**: las páginas oficiales de argentina.gob.ar dicen «Gratuito» tanto para inscribir al responsable como para registrar la base; la inscripción no vence. Responsabilidad legal lo cita (AAIP, s.f.-a y s.f.-b, acceso 14/12/2026). Para inscribir al responsable se adjunta el contrato o estatuto de la sociedad: el equipo tendría que tener un contrato escrito de la sociedad de hecho al hacer el trámite.
 - 2026-12-14: **Supuestos cerrados** (usuario): una reunión presencial por semana en Campana, 150 W por notebook y responsables de módulo sin nombres. Los documentos no cambian.

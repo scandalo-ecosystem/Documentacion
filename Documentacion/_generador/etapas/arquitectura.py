@@ -6,7 +6,8 @@ Decisiones del usuario (2026-12-14):
   los planes Teams y Enterprise. El ingreso con Google sigue directo con Supabase Auth.
 - Row Level Security activado sin políticas en todas las tablas; el backend usa un rol propio que lo saltea.
 - Plan de pruebas con una herramienta por capa: JUnit y Mockito, pytest, Vitest (runner por defecto de Angular),
-  Postman y Playwright. La integración continua espera al repositorio.
+  Postman y Playwright. Integración continua con GitHub Actions en la organización scandalo-ecosystem (usuario,
+  2026-12-14); lote de al menos 50 comprobantes reales de al menos 5 proveedores para medir RNF-02 y RNF-03.
 
 Hallazgo: el correo propio de Supabase Auth admite 2 mensajes por hora y no sirve para producción; los correos de
 verificación y recuperación salen por Brevo como SMTP propio.
@@ -503,13 +504,13 @@ def construir(DocScandalo):
               f"un minuto en volver {R.c('render_free')}; por eso los tiempos de RNF-01 y RNF-02 se miden solo en "
               "producción o en un entorno con planes pagos.")
     d.subseccion("4.2 Publicación de versiones")
-    d.parrafo("Cada servicio se publica desde el repositorio del equipo. Render reemplaza la versión en ejecución "
+    d.parrafo("Cada servicio se publica desde su repositorio en la organización del equipo en GitHub "
+              "(scandalo-ecosystem). Render reemplaza la versión en ejecución "
               f"sin cortar el servicio y permite configurar chequeos de salud {R.c('render_deploys')}: el Backend "
               "Core expone un recurso de estado que Render consulta antes de dirigirle tráfico a la versión nueva. "
               "Los cambios de la base se aplican con scripts de migración versionados junto al código, antes de "
               "publicar el backend que los usa. Una versión solo se publica si pasaron las pruebas de la sección "
-              "5; mientras el repositorio no esté definido, esas pruebas se corren a mano antes de cada "
-              "publicación.")
+              "5, que GitHub Actions corre en cada cambio (sección 5.3).")
 
     # 5 -------------------------------------------------------------
     d.seccion("5. Plan de pruebas")
@@ -521,8 +522,10 @@ def construir(DocScandalo):
     d.tabla(["Nivel", "Qué se prueba", "Herramienta", "Cuándo"], [list(n) for n in NIVELES], [16, 42, 24, 18])
     d.parrafo("Los datos de prueba son los mismos de las pantallas de Figma y del diagrama de objetos: la "
               "milanesa napolitana, la factura MM-002154 de Mayorista Central y el pedido a Lácteos del Sur. Para "
-              "medir la precisión de la lectura se arma además un lote de comprobantes reales de proveedores, "
-              "con los datos personales tachados.")
+              "medir la precisión y los tiempos de la lectura (RNF-02 y RNF-03) se arma además, durante la "
+              "construcción, un lote de al menos 50 comprobantes reales de al menos 5 proveedores distintos, "
+              "pedidos a locales que respondieron la encuesta del Estudio de mercado. El lote mezcla facturas A y "
+              "B y remitos, en foto de celular y en PDF, y los datos personales van tachados.")
 
     d.subseccion("5.2 Casos de prueba funcionales")
     d.parrafo("Cada prueba indica el requisito que verifica, sus dependencias, el tipo y la técnica. Las pruebas "
@@ -554,8 +557,14 @@ def construir(DocScandalo):
     d.tabla(["Capa", "Herramienta", "Qué se automatiza", "Requisitos"], [list(a) for a in AUTOMATIZACION],
             [16, 17, 50, 17])
     d.parrafo("Además, cada lenguaje se revisa con su analizador estático de código y cada cambio pasa por la "
-              "revisión de otro integrante antes de integrarse. Cuando el equipo defina el repositorio, estas "
-              "pruebas se ejecutarán de forma automática en cada cambio (integración continua).")
+              "revisión de otro integrante antes de integrarse.")
+    d.parrafo(f"Las pruebas unitarias, de integración y de API se ejecutan solas en cada cambio con GitHub Actions "
+              "(integración continua), en los repositorios privados de la organización scandalo-ecosystem: si "
+              "alguna falla, el cambio no se integra ni se publica. El plan gratuito de GitHub para "
+              "organizaciones incluye USD 12 por mes de cómputo para repositorios privados, unos 2.000 minutos "
+              f"en un ejecutor Linux estándar a USD 0,006 el minuto {R.c('github_actions')}. Alcanza para el "
+              "equipo, así que Costos no cambia. Las pruebas de punta a punta y las de precisión, más lentas, se "
+              "corren antes de cada versión.")
 
     d.subseccion("5.4 Criterios de aceptación")
     d.vineta("Todos los casos de la sección 5.2 dan la salida esperada.", rotulo="Casos funcionales:")
