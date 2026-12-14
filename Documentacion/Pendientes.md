@@ -62,10 +62,11 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 ## 5. Configuración
 
 - [x] **Traspaso a otra computadora** (cerrado 2026-12-08): entorno virtual en `%USERPROFILE%\venv-scandalo` (Python 3.11), LibreOffice 26.8.3 (winget) y Poppins instalada para el usuario. Nombres con tilde reparados (el zip los había descomprimido como `Localizaci├│n`, `An├ílisis`, `Tecnolog├¡a`, etc.). Los 8 `.docx` y el Excel regenerados coinciden exactamente con los entregados; `generar.py objetivos` da el mismo texto y las mismas 3 páginas, con corrimientos de 1–2 pt por la versión de LibreOffice.
-- [ ] **Repositorio para el push** (regla 7 de CLAUDE.md). El usuario tiene que pasar la URL. Después: inicializar git, excluir `.DS_Store`, y hacer commit y push de toda la documentación.
+- [x] **Repositorio** (2026-12-14): `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. Primer push hecho.
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Repositorio configurado** y primer push (112 archivos). Se sube todo menos el material de terceros (FaltaUno, Diapositivas de la cátedra y las copias viejas de Estudio de Mercado y Análisis de riesgos), a pedido del usuario.
 - 2026-12-14: **Documento integrador** `Proyecto Final/Proyecto Final - Scandalo` (.docx y .pdf, 174 páginas). Tiene portada, índice con páginas, Parte 1 (caps. 1–11) y Parte 2 (caps. 12–15). Secciones y figuras se numeran por capítulo y cada capítulo conserva sus Referencias. La revisión de coherencia salió sin diferencias en inversión, desembolso, OPEX, VAN/TIR, horas, población, precios, usuarios y tablas.
 - 2026-12-14: **Alertas de ejemplo de la pantalla Reportes y alertas (Figma)** alineadas con AN-1, a pedido del usuario. El aumento del 12,5% de la mozzarella pasó a Media, porque recién es crítico desde el 15%. El Salmón grillado queda en Alta con margen objetivo de 65% (12,3 puntos debajo); antes decía 55%, que daba advertencia. Se reordenaron las alertas por severidad y se actualizaron los contadores (Alta 1, Media 3, Baja 2). La pantalla se reexportó a `_generador/figma/alertas-screen.png` (2x) y se regeneraron Dominio y requerimientos (42 páginas) y Manual de usuario (16).
 - 2026-12-14: **Manual de usuario** hecho (16 páginas). Con él se completa la Parte 2. En Arquitectura se ajustaron CP-05.4 (un ítem sin vincular se puede dejar afuera) y CP-10.1 (stock 4 kg, mínimo 10 kg, deseado 16 kg) para que coincidan con las pantallas.

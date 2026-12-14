@@ -38,8 +38,9 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Arquitectura hecha (2026-12-14):** monolito en capas + servicio OCR separado; 3 diagramas de componentes, despliegue (Vercel, Render con Docker y servicio en segundo plano, Supabase São Paulo) y plan de pruebas con 12 pruebas funcionales (CP-01 a CP-12) y una herramienta por capa (JUnit + Mockito, pytest, Vitest, Postman, Playwright). El usuario eligió: ingreso con correo por el Backend Core con bloqueo en la tabla INTENTOS_INGRESO (el modelo pasa a 20 tablas; CU-02 de Dominio actualizado) y RLS sin políticas en Supabase. Ver `Decisiones - Arquitectura.md`.
 - **Manual de usuario hecho (2026-12-14):** 13 secciones en el orden del menú lateral, las 10 pantallas de Figma, pasos numerados y tabla de mensajes (textuales de los RF). Las funciones sin pantalla se describen solo con texto. Ver `Decisiones - Manual de usuario.md`.
 - **Documento integrador (2026-12-14):** `Documentacion/Proyecto Final/Proyecto Final - Scandalo.docx/.pdf`, 174 páginas. Lo arma `_generador/integrador.py` con `python generar.py integrado`: portada (UTN FRD, docentes, integrantes), índice con páginas en dos pasadas, separadores de Parte 1 y 2, y los 15 capítulos con secciones y figuras numeradas por capítulo. Las Referencias quedan por capítulo; Objetivos no va aparte, porque lo absorbe Conceptualizaciones. **Al cambiar cualquier etapa, regenerar también el integrado.** Ver `Decisiones - Proyecto Final.md`.
-- **Las 15 etapas están documentadas.** Próximo paso: lo que quede en `Pendientes.md` (confirmaciones del equipo, pantallas de Figma faltantes, alertas de ejemplo de la pantalla de Reportes, dominio web) y el push.
-- **Todo lo abierto** está en `Documentacion/Pendientes.md`: decisiones del equipo, propuestas a confirmar, revisiones externas, etapas que faltan y push.
+- **Las 15 etapas están documentadas.** Próximo paso: lo que quede en `Pendientes.md` (confirmaciones del equipo, pantallas de Figma faltantes, dominio web).
+- **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. Se sube todo menos el material de terceros (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), excluido en `.gitignore`. `http.postBuffer` en 500 MB porque el primer push se cortaba.
+- **Todo lo abierto** está en `Documentacion/Pendientes.md`: decisiones del equipo, propuestas a confirmar, revisiones externas, etapas que faltan.
 
 **Cómo prefiere trabajar el usuario:**
 - **Idioma:** español.
@@ -51,7 +52,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Al cerrar cualquier trabajo:**
   - regenerar y revisar visualmente los PDF;
   - actualizar `Decisiones - <Etapa>.md`, `Pendientes.md` y este archivo si cambian cifras o decisiones;
-  - recordar que el push sigue pendiente (regla 7).
+  - hacer commit y push al repositorio (regla 7).
 
 ---
 
@@ -102,7 +103,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 4. **Ser lo más descriptivo posible.** Redacción completa, en español rioplatense formal (impersonal o primera persona del plural, como los documentos existentes), con introducción, desarrollo justificado y conclusión en cada etapa. Nada de punteos sueltos sin explicación.
 5. **Pensarlo y relacionarlo.** Antes de escribir: releer las etapas existentes (§1), el material de cátedra de esa etapa (§7) y el capítulo equivalente de FaltaUno. Cada etapa debe citar/relacionarse con las anteriores (p. ej. Inversión usa la localización elegida; Rentabilidad usa Inversión y Costos; Riesgos se cruza con Tecnología).
 6. **No asumir: preguntar.** Si falta un dato (cifras, precios, nombres del equipo, decisiones técnicas, fuentes), **consultar al usuario** en lugar de inventarlo. No completar con datos genéricos ni “de relleno”. Si se usa un dato externo, citarlo en **APA 7** (autor, fecha de publicación, título, fecha de acceso y URL), registrándolo en `_generador/referencias.py`.
-7. **Push al terminar (PENDIENTE de configurar).** Al terminar cada documentación se debe hacer `commit` + `push` a un repositorio que el usuario va a indicar. Hoy la carpeta **no es un repositorio git** y **no hay repo definido**: hasta que el usuario pase la URL, recordarle este punto al cerrar cada documento y no hacer push. Ver §8.
+7. **Push al terminar.** Al terminar cada documentación se hace `commit` + `push` a `https://github.com/scandalo-ecosystem/Documentacion.git` (rama `main`, configurado el 2026-12-14). Antes de subir, revisar que no entre material de terceros ni secretos; el `.gitignore` excluye FaltaUno, Diapositivas y el material viejo.
 
 ---
 
@@ -111,6 +112,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 ```
 Proyecto Final/
 ├── CLAUDE.md
+├── .gitignore                             # Excluye material de terceros y temporales del repositorio
 ├── Proyecto Final - faltauno.pdf          # Proyecto aprobado de referencia (221 págs.)
 ├── Scandalo Propuesta Técnica- proyecto final (1).pdf  # Propuesta técnica del equipo (stack y diagramas)
 ├── 1. Clase 27-03-2026.md                 # Notas de clase (vacía)
@@ -252,7 +254,7 @@ Tomada de **Objetivos - Scandalo** como documento de referencia y aplicada a tod
 - Herramientas Python: usar un entorno virtual **fuera de la carpeta del proyecto** (no instalar en el sistema) con `requirements.txt` (`python-docx`, `openpyxl`, `pymupdf`, `matplotlib`).
 - **Diagramas y figuras** (desde Dominio y requerimientos): se dibujan con código en `_generador/diagramas.py` (casos de uso, secuencia, comunicación, objetos, bocetos de pantallas) y se insertan con `d.figura(ruta_png, epígrafe)`, que numera "Figura N." sola. No usar imágenes hechas a mano: así se regeneran igual que el texto.
 - **Excel anexo de Costos**: `python generar.py excel` (o `python costos_excel.py "../Costos/Anexo - Costos Scandalo.xlsx"`). Si cambia un precio, editar `costos_datos.py` y regenerar **el Excel y el documento**, así ambos coinciden.
-- **Al terminar**: completar `Decisiones - <Etapa>.md`, actualizar `Documentacion/Pendientes.md` (sumar lo nuevo y pasar lo resuelto a "Resueltos recientemente") y hacer push al repositorio indicado (regla 7; hoy pendiente).
+- **Al terminar**: completar `Decisiones - <Etapa>.md`, actualizar `Documentacion/Pendientes.md` (sumar lo nuevo y pasar lo resuelto a "Resueltos recientemente") y hacer commit + push al repositorio (regla 7).
 
 ---
 
@@ -310,7 +312,7 @@ Para cada etapa nueva: leer el capítulo de FaltaUno correspondiente (páginas i
 
 Consultar estos puntos **antes de generar el primer documento nuevo**, y actualizar este archivo con la respuesta:
 
-- [ ] **Push a repositorio**: el usuario indicará el repo. Hasta entonces, recordar al cerrar cada documento que falta configurarlo. Al definirse: inicializar git (o clonar), excluir `.DS_Store`, y hacer commit + push al terminar cada documentación.
+- [x] **Push a repositorio** (2026-12-14): `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`; material de terceros excluido en `.gitignore` (decisión del usuario).
 - [x] **Formato oficial** (confirmado por el usuario, 2026-12-04): estilo **Scandalo** (§4), el de los documentos de `Documentacion/`.
 - [x] **Variante de página** (confirmado, 2026-12-04): **A4**, encabezado `Scandalo - <Etapa>` a la izquierda y pie `Página N` a la izquierda (como Objetivos, Localización y Riesgos). La variante Carta / `Página N de M` del Estudio de mercado **no se usa**.
 - [x] **Decisiones de las etapas ya hechas** (confirmado, 2026-12-04): `Decisiones - <Etapa>.md` se crea **solo para las etapas nuevas**. Objetivos, Estudio de mercado, Localización y Análisis de riesgos no llevan este archivo; para ellas la fuente de verdad son sus PDF en `Documentacion/` (§1).
