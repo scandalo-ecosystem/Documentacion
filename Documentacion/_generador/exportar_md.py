@@ -38,7 +38,6 @@ EXPORTAR = [
     ("07-diseno.md", "Parte 2/2.2 Diseño", "Diseño - Scandalo"),
     ("08-arquitectura.md", "Parte 2/2.3 Arquitectura", "Arquitectura - Scandalo"),
     ("09-manual-de-usuario.md", "Parte 2/2.4 Manual de usuario", "Manual de usuario - Scandalo"),
-    ("10-supuestos-tecnicos.md", "Revisión del equipo", "Supuestos técnicos - Scandalo"),
 ]
 
 

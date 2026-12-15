@@ -34,7 +34,7 @@ Idioma: **español rioplatense** en el chat, los commits, los PR y la documentac
 | Presupuesto y límites de los planes | `docs/especificacion/03-costos.md` |
 | Datos personales y qué puede salir a la IA | `docs/especificacion/04-responsabilidad-legal.md` |
 | Riesgos R1–R5 | `docs/especificacion/05-analisis-de-riesgos.md` |
-| Supuestos técnicos que el equipo está revisando | `docs/especificacion/10-supuestos-tecnicos.md` |
+| Supuestos técnicos aprobados por el equipo (54) | `docs/especificacion/10-supuestos-tecnicos.md` |
 
 La especificación se exportó de los documentos oficiales: **no la edites**. Si algo está mal o falta, lo anotás en `docs/ESTADO.md` (sección «Consultas al usuario») y preguntás.
 

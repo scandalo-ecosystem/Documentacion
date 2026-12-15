@@ -86,7 +86,7 @@ Los permisos de `.claude/settings.json` los aplica Claude Code, pero no cubren t
 
 ## 5. Riesgos detectados al armar el paquete
 
-Están también en los Supuestos técnicos, que ahora tienen 54 (I-09 e I-10 son nuevos):
+El equipo aprobó los 54 supuestos técnicos (2026-12-15). Estos puntos se comprueban durante el desarrollo:
 
 - **Memoria del plan gratuito de Render:** 512 MB y 0,1 CPU. docTR y Spring Boot pueden no entrar. La iteración 0 lo mide antes de seguir.
 - **Regiones:** Render no tiene región en Sudamérica y la base está en São Paulo. Cada consulta suma la demora entre continentes.

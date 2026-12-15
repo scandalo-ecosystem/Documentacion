@@ -18,7 +18,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 | Ver qué falta | [`Documentacion/Pendientes.md`](Documentacion/Pendientes.md) |
 | Saber por qué se decidió algo | El archivo `Decisiones - <Etapa>.md` de la carpeta de esa etapa. |
 | Ver las devoluciones de la cátedra | [`Documentacion/Revisiones/`](Documentacion/Revisiones) |
-| Revisar los supuestos técnicos (para el equipo) | [`Documentacion/Revisión del equipo/Supuestos técnicos - Scandalo.pdf`](Documentacion/Revisi%C3%B3n%20del%20equipo/Supuestos%20t%C3%A9cnicos%20-%20Scandalo.pdf): cada supuesto técnico con su justificación y una columna para responder OK, Cambiar o Duda. |
+| Anotar un cambio para hacer | [`Documentacion/Modificaciones/Modificaciones.md`](Documentacion/Modificaciones/Modificaciones.md) |
 | Preparar a la IA que va a programar el sistema | [`Prompt desarrollo/v1/LEEME.md`](Prompt%20desarrollo/v1/LEEME.md): CLAUDE.md, metodología de trabajo, configuración de los servicios y la especificación en Markdown. |
 | Modificar o regenerar un documento | [`Documentacion/_generador/README.md`](Documentacion/_generador/README.md) |
 
@@ -38,7 +38,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
     ├── Pantallas de Figma/       # Las 15 pantallas del prototipo en PNG, en el orden del Manual
     ├── Pendientes.md             # Todo lo abierto: decisiones del equipo, propuestas, revisiones externas
     ├── Revisiones/               # Devoluciones de la cátedra y correcciones aplicadas
-    ├── Revisión del equipo/      # Supuestos técnicos para que el equipo los evalúe (interno)
+    ├── Modificaciones/           # Cambios que pide el equipo (Modificaciones.md)
     ├── _generador/               # Código Python que genera todos los .docx/.pdf, el Excel y el integrador
     └── _originales/              # PDF originales de las primeras etapas (antes de estandarizar el formato)
 ```

@@ -15,11 +15,11 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesiÃ³n y se actuali
 |---|---|---|---|
 | | | | |
 
-## Supuestos tÃ©cnicos con respuesta del equipo
+## Supuestos tÃ©cnicos
 
-El equipo estÃ¡ evaluando `docs/especificacion/10-supuestos-tecnicos.md`. Cuando el usuario pase las respuestas, anotar acÃ¡ las que digan Â«CambiarÂ» o Â«DudaÂ» y no programar sobre esas partes hasta resolverlas.
+El equipo aprobÃ³ los 54 sin cambios (2026-12-15). Anotar acÃ¡ los que no se cumplan al medirlos y avisar al usuario.
 
-| Supuesto | Respuesta | QuÃ© cambia en el desarrollo |
+| Supuesto | QuÃ© se midiÃ³ | QuÃ© se propone |
 |---|---|---|
 | | | |
 
@@ -39,43 +39,43 @@ El equipo estÃ¡ evaluando `docs/especificacion/10-supuestos-tecnicos.md`. Cuando
 |---|---|---|---|---|---|
 | SG-1 | Registro | 1 | Pendiente | | |
 | SG-2 | Alta del negocio | 1 | Pendiente | | |
-| SG-3 | Inicio de sesión | 1 | Pendiente | | |
-| SG-4 | Recuperación de contraseña | 1 | Pendiente | | |
-| SG-5 | Selección de negocio | 1 | Pendiente | | |
+| SG-3 | Inicio de sesiÃ³n | 1 | Pendiente | | |
+| SG-4 | RecuperaciÃ³n de contraseÃ±a | 1 | Pendiente | | |
+| SG-5 | SelecciÃ³n de negocio | 1 | Pendiente | | |
 | SG-6 | Usuarios del negocio (plan avanzado) | 6 | Pendiente | | |
 | SG-7 | Perfil y baja de la cuenta | 1 | Pendiente | | |
 | SG-8 | Plan del negocio | 1 | Pendiente | | |
-| SG-9 | Cierre de sesión | 1 | Pendiente | | |
+| SG-9 | Cierre de sesiÃ³n | 1 | Pendiente | | |
 | ID-1 | Carga de comprobante | 3 | Pendiente | | |
-| ID-2 | Procesamiento automático | 3 | Pendiente | | |
-| ID-3 | Revisión y confirmación | 3 | Pendiente | | |
+| ID-2 | Procesamiento automÃ¡tico | 3 | Pendiente | | |
+| ID-3 | RevisiÃ³n y confirmaciÃ³n | 3 | Pendiente | | |
 | ID-4 | Carga manual | 3 | Pendiente | | |
 | ID-5 | Listado de comprobantes | 3 | Pendiente | | |
 | PP-1 | Proveedores | 2 | Pendiente | | |
 | PP-2 | Ingredientes por proveedor | 2 | Pendiente | | |
 | PP-3 | Armado de pedido (plan avanzado) | 6 | Pendiente | | |
-| PP-4 | Envío de pedido (plan avanzado) | 6 | Pendiente | | |
-| PP-5 | Recepción (plan avanzado) | 6 | Pendiente | | |
+| PP-4 | EnvÃ­o de pedido (plan avanzado) | 6 | Pendiente | | |
+| PP-5 | RecepciÃ³n (plan avanzado) | 6 | Pendiente | | |
 | IN-1 | Ingredientes | 2 | Pendiente | | |
 | IN-2 | Costo unitario vigente | 2 | Pendiente | | |
 | IN-3 | Historial de precios | 2 | Pendiente | | |
 | IN-4 | Stock (plan avanzado) | 6 | Pendiente | | |
-| IN-5 | Ventas del día (plan avanzado) | 6 | Pendiente | | |
+| IN-5 | Ventas del dÃ­a (plan avanzado) | 6 | Pendiente | | |
 | IN-6 | Ajustes y mermas (plan avanzado) | 6 | Pendiente | | |
-| IN-7 | Conversión de unidades | 2 | Pendiente | | |
+| IN-7 | ConversiÃ³n de unidades | 2 | Pendiente | | |
 | PC-1 | Platos | 4 | Pendiente | | |
 | PC-2 | Escandallo | 4 | Pendiente | | |
-| PC-3 | Cálculo del costo y del precio | 4 | Pendiente | | |
-| PC-4 | Recálculo automático | 4 | Pendiente | | |
-| PC-5 | Fijación del precio de carta | 4 | Pendiente | | |
-| PC-6 | Importar la carta desde un menú | 4 | Pendiente | | |
+| PC-3 | CÃ¡lculo del costo y del precio | 4 | Pendiente | | |
+| PC-4 | RecÃ¡lculo automÃ¡tico | 4 | Pendiente | | |
+| PC-5 | FijaciÃ³n del precio de carta | 4 | Pendiente | | |
+| PC-6 | Importar la carta desde un menÃº | 4 | Pendiente | | |
 | PC-7 | Consulta de recetas | 4 | Pendiente | | |
-| AN-1 | Generación de alertas | 5 | Pendiente | | |
+| AN-1 | GeneraciÃ³n de alertas | 5 | Pendiente | | |
 | AN-2 | Bandeja de alertas | 5 | Pendiente | | |
 | AN-3 | Resumen por correo | 5 | Pendiente | | |
-| AN-4 | Configuración | 5 | Pendiente | | |
+| AN-4 | ConfiguraciÃ³n | 5 | Pendiente | | |
 | AN-5 | Alertas por rol | 5 | Pendiente | | |
 | RD-1 | Dashboard | 7 | Pendiente | | |
-| RD-2 | Evolución de costos y márgenes (plan avanzado) | 7 | Pendiente | | |
+| RD-2 | EvoluciÃ³n de costos y mÃ¡rgenes (plan avanzado) | 7 | Pendiente | | |
 | RD-3 | Compras por proveedor (plan avanzado) | 7 | Pendiente | | |
-| RD-4 | Exportación (plan avanzado) | 7 | Pendiente | | |
+| RD-4 | ExportaciÃ³n (plan avanzado) | 7 | Pendiente | | |
