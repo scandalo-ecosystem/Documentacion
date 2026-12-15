@@ -19,6 +19,7 @@ Documentación del Proyecto Final de **Ingeniería en Sistemas de Información**
 | Saber por qué se decidió algo | El archivo `Decisiones - <Etapa>.md` de la carpeta de esa etapa. |
 | Ver las devoluciones de la cátedra | [`Documentacion/Revisiones/`](Documentacion/Revisiones) |
 | Revisar los supuestos técnicos (para el equipo) | [`Documentacion/Revisión del equipo/Supuestos técnicos - Scandalo.pdf`](Documentacion/Revisi%C3%B3n%20del%20equipo/Supuestos%20t%C3%A9cnicos%20-%20Scandalo.pdf): cada supuesto técnico con su justificación y una columna para responder OK, Cambiar o Duda. |
+| Preparar a la IA que va a programar el sistema | [`Prompt desarrollo/v1/LEEME.md`](Prompt%20desarrollo/v1/LEEME.md): CLAUDE.md, metodología de trabajo, configuración de los servicios y la especificación en Markdown. |
 | Modificar o regenerar un documento | [`Documentacion/_generador/README.md`](Documentacion/_generador/README.md) |
 
 ## Estructura del repositorio

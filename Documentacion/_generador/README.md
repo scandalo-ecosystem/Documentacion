@@ -15,6 +15,7 @@ Código que produce los `.docx`, `.pdf` y el Excel anexo de Costos de `Documenta
 | `diagramas.py` | Diagramas UML (casos de uso, secuencia, comunicación, objetos) y bocetos de pantallas, dibujados con matplotlib en los colores de Scandalo. Se insertan con `d.figura(...)`. |
 | `pantallas.py` | Ubica las pantallas de Figma en `Documentacion/Pantallas de Figma/` (`ruta("dashboard-screen")`). Si se reexporta una pantalla, se reemplaza el PNG ahí con el mismo nombre. |
 | `integrador.py` | Documento único del Proyecto Final (`Documentacion/Proyecto Final/`). Une las 15 etapas con portada, índice con páginas (dos pasadas), separadores de Parte 1 y 2, y renumera secciones y figuras por capítulo (`13.2.4`, `Figura 13.6`). Se genera con `python generar.py integrado`. |
+| `exportar_md.py` | Exporta a Markdown los `.docx` de las etapas que sirven para programar, con sus figuras, y el esquema de las 20 tablas (de `etapas/diseno.py`). Lo usa `python generar.py prompt`, que además copia las pantallas de Figma a `Prompt desarrollo/v1/docs/`. |
 | `etapas/<etapa>.py` | Contenido de cada etapa: `ETAPA`, `CARPETA`, `ARCHIVO` y `construir(DocScandalo)`. |
 | `instalar_fuentes.ps1` | Instala y registra Poppins para el usuario en Windows (ver paso 1). |
 | `fuentes/` | Copia de la fuente **Poppins** (licencia SIL OFL, `OFL.txt`) para instalar en un equipo nuevo. |
@@ -63,7 +64,7 @@ Desde esta carpeta (`Documentacion/_generador`):
 ~/venv-scandalo/bin/python generar.py
 ```
 
-Sin argumentos regenera las 16 etapas (incluida Objetivos), el Excel y el documento integrador; este último tarda alrededor de un minuto porque convierte dos veces. Para una sola etapa: `python generar.py costos`; para el Excel: `python generar.py excel`. Los nombres de etapa son los de `ETAPAS` en `generar.py`.
+Sin argumentos regenera las 16 etapas (incluida Objetivos), el Excel, el documento integrador y la especificación en Markdown del paquete de desarrollo (`prompt`); este último tarda alrededor de un minuto porque convierte dos veces. Para una sola etapa: `python generar.py costos`; para el Excel: `python generar.py excel`. Los nombres de etapa son los de `ETAPAS` en `generar.py`.
 
 Después de generar, borrar las carpetas `__pycache__` que deja Python (no forman parte del proyecto).
 

@@ -30,6 +30,9 @@ ETAPAS = ["conceptualizaciones", "objetivos", "estudio_de_mercado", "localizacio
           "responsabilidad_legal", "impacto_ambiental", "tecnologia",
           "dominio_requerimientos", "diseno", "arquitectura", "manual_usuario",
           "supuestos_tecnicos"]  # el último es interno (Revisión del equipo), no entra en el integrador
+# Paquete para la IA de desarrollo (Prompt desarrollo/<versión>): especificación en Markdown + pantallas de Figma
+PROMPT_VERSION = "v1"
+PROMPT_DOCS = os.path.join(os.path.dirname(DOCUMENTACION), "Prompt desarrollo", PROMPT_VERSION, "docs")
 EXCEL_COSTOS = os.path.join(DOCUMENTACION, "Parte 1", "1.6 Costos", "Anexo - Costos Scandalo.xlsx")
 
 
@@ -89,12 +92,25 @@ def generar_excel():
     print("OK", EXCEL_COSTOS)
 
 
+def generar_prompt():
+    """Exporta la especificación a Markdown y copia las pantallas de Figma al paquete de la IA de desarrollo.
+    Usa los .docx ya generados: regenerar antes las etapas que hayan cambiado."""
+    import exportar_md
+    exportar_md.exportar_todo(os.path.join(PROMPT_DOCS, "especificacion"))
+    destino = os.path.join(PROMPT_DOCS, "pantallas")
+    shutil.rmtree(destino, ignore_errors=True)
+    shutil.copytree(os.path.join(DOCUMENTACION, "Pantallas de Figma"), destino)
+    print("OK", PROMPT_DOCS)
+
+
 if __name__ == "__main__":
-    pedidos = sys.argv[1:] or ETAPAS + ["excel", "integrado"]
-    soffice = buscar_soffice() if any(p != "excel" for p in pedidos) else None
+    pedidos = sys.argv[1:] or ETAPAS + ["excel", "integrado", "prompt"]
+    soffice = buscar_soffice() if any(p not in ("excel", "prompt") for p in pedidos) else None
     for n in pedidos:
         if n == "excel":
             generar_excel()
+        elif n == "prompt":
+            generar_prompt()
         elif n == "integrado":
             import integrador
             verificar_fuentes(integrador.generar(DOCUMENTACION, soffice))

@@ -43,7 +43,8 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 - **Repositorio (2026-12-14):** `https://github.com/scandalo-ecosystem/Documentacion.git`, rama `main`. El repositorio es **privado** y desde el 2026-12-14 se sube **todo**, incluido el material de consulta (FaltaUno, Diapositivas, Estudio de Mercado y Analisis de Riesgos viejos), por decisión del usuario; el `.gitignore` solo excluye temporales. `http.postBuffer` en 500 MB porque el primer push se cortaba.
 - **Dirección web (2026-12-14):** **scandalo.com.ar** (usuario), en Costos, Responsabilidad legal, Arquitectura y Manual. Es hipotética: no se registra.
 - **Propuestas confirmadas (2026-12-14):** el usuario confirmó todas las propuestas de las 15 etapas sin cambios; Rentabilidad explica en 3.2 el mantenimiento y soporte no imputados.
-- **Supuestos técnicos para el equipo (2026-12-14):** `Documentacion/Revisión del equipo/Supuestos técnicos - Scandalo.pdf`, 8 páginas: 45 supuestos numerados (T, O, I, S, D, R, P) con columna «Respuesta» (OK / Cambiar / Duda) y 7 preguntas prioritarias. Lo pidió el usuario para que sus compañeros los evalúen. Si responden «Cambiar», corregir la etapa afectada, regenerar el integrador y regenerar este documento.
+- **Supuestos técnicos para el equipo (2026-12-14):** `Documentacion/Revisión del equipo/Supuestos técnicos - Scandalo.pdf`, 9 páginas: 54 supuestos numerados (T, O, I, S, D, R, P) con columna «Respuesta» (OK / Cambiar / Duda) y 8 preguntas prioritarias. Lo pidió el usuario para que sus compañeros los evalúen; el 2026-12-14 se revisó que no faltara ninguno y se sumaron 9 (región São Paulo, plan gratuito de Render de 512 MB, región de Render en EE.UU., planes por funciones, cobro fuera de la app, varios negocios por usuario, comprobante repetido, API de 15 recursos, Excel). Si responden «Cambiar», corregir la etapa afectada, regenerar el integrador, este documento y el paquete de desarrollo (`python generar.py prompt`).
+- **Paquete para la IA de desarrollo (2026-12-14):** `Prompt desarrollo/v1/` (pedido del usuario): CLAUDE.md para Claude Code, metodología por iteraciones (0 Fundaciones … 8 Cierre), configuración de servicios desde Chrome (`docs/SERVICIOS.md`), avisos al celular con Remote Control, permisos en `.claude/settings.json`, reglas por servicio en `.claude/rules/` y la especificación en Markdown generada con `python generar.py prompt` (`_generador/exportar_md.py`). La carpeta de trabajo de la IA está marcada `[x]`: **el usuario va a indicar cuál es**; al saberla, reemplazar `[x]` en `CLAUDE.md` y `PROMPT-INICIAL.md` del paquete. Si una etapa cambia, regenerar también el paquete.
 - **Todo lo abierto** está en `Documentacion/Pendientes.md`: respuesta al Ing. Gobbe (se envía al cerrar los pendientes), supuestos, revisiones externas y lo que espera a la construcción.
 
 **Cómo prefiere trabajar el usuario:**
@@ -117,6 +118,7 @@ Este archivo define cómo trabajar en la **documentación del Proyecto Final**. 
 ```
 Proyecto Final/
 ├── CLAUDE.md
+├── Prompt desarrollo/                     # Paquetes para la IA de desarrollo (v1: CLAUDE.md, metodología, servicios, especificación en Markdown); ver su LEEME.md
 ├── README.md                              # Presentación del repositorio: qué tiene cada documento y cómo regenerarlos (actualizar si cambian cifras o carpetas)
 ├── .gitignore                             # Excluye solo temporales (__pycache__, ~$*, .DS_Store, .env)
 ├── Proyectos Pasados/                     # Proyectos aprobados de otros grupos (consulta interna)

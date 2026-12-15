@@ -13,7 +13,8 @@ Datos que bloquean o cambian cifras de otras etapas.
 | # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
 |---|---|---|---|
 | 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias al final de cada etapa y todas juntas al final del integrador). Borrador listo en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`; lo envía el equipo cuando decida | Primera revisión | — |
-| 2 | **Evaluar los supuestos técnicos** en `Revisión del equipo/Supuestos técnicos - Scandalo.pdf` (OK / Cambiar / Duda por supuesto; empezar por la sección 9). Lo responden los integrantes con más experiencia técnica | Pedido del usuario (2026-12-14) | Según la respuesta: Costos, Inversión, Rentabilidad, Tecnología, Diseño, Arquitectura |
+| 2 | **Evaluar los supuestos técnicos** en `Revisión del equipo/Supuestos técnicos - Scandalo.pdf` (54 supuestos, OK / Cambiar / Duda; empezar por las 8 preguntas de la sección 9). Lo responden los integrantes con más experiencia técnica. Conviene hacerlo antes de que la IA de desarrollo empiece a programar | Pedido del usuario (2026-12-14) | Según la respuesta: Costos, Inversión, Rentabilidad, Tecnología, Diseño, Arquitectura y el paquete `Prompt desarrollo` |
+| 3 | **Indicar la carpeta de trabajo de la IA de desarrollo** (marcada `[x]` en `Prompt desarrollo/v1/CLAUDE.md` y `PROMPT-INICIAL.md`) y seguir la puesta en marcha de `Prompt desarrollo/v1/LEEME.md`: Chrome, avisos al celular y primer mensaje | Pedido del usuario (2026-12-14) | — |
 
 Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 
@@ -52,6 +53,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-14: **Paquete para la IA de desarrollo v1** en `Prompt desarrollo/v1/` (CLAUDE.md, metodología, servicios, estado, permisos, reglas y especificación en Markdown). **Supuestos técnicos revisados:** se sumaron 9 que faltaban (54 en total) y una pregunta prioritaria sobre las regiones (8).
 - 2026-12-14: **Todo el proyecto es hipotético** (usuario): no se registra el dominio, no se consulta a un abogado, no se hace el trámite de la AAIP ni se redacta un contrato de la sociedad. Esas acciones quedan como parte del plan descripto en los documentos, que no cambian. Solo queda responder al Ing. Gobbe (borrador en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`).
 - 2026-12-14: **Integración continua y lote de comprobantes** definidos (usuario): GitHub Actions en scandalo-ecosystem (plan gratuito, USD 12/mes de cómputo, citado en APA) y lote de al menos 50 comprobantes de al menos 5 proveedores. Arquitectura queda en 16 páginas y el integrador en 179.
 - 2026-12-14: **Revisión del abogado** (usuario): se hace antes del lanzamiento, como ya dice Responsabilidad legal; deja de ser un pendiente de la entrega y pasa a la etapa de construcción. Los documentos no cambian.

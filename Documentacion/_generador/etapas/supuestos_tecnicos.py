@@ -46,9 +46,9 @@ def construir(DocScandalo):
               "la aplicación, cuánto tarda en leer una factura, cómo se guardan los datos. Algunas salieron de la "
               "propuesta técnica del equipo y otras se propusieron al escribir cada etapa. Este documento las reúne "
               "en un solo lugar para que las revisen quienes tienen más experiencia técnica.")
-    d.parrafo("El proyecto es hipotético: no se va a construir ni a lanzar. Aun así, la cátedra puede preguntar "
-              "por cualquiera de estas decisiones, así que conviene que todo el equipo esté de acuerdo y pueda "
-              "defenderlas.")
+    d.parrafo("La cátedra puede preguntar por cualquiera de estas decisiones y, además, son las que va a seguir la "
+              "IA que programe el sistema (carpeta «Prompt desarrollo»). Conviene que todo el equipo esté de "
+              "acuerdo y pueda defenderlas antes de empezar a programar.")
     d.subseccion("1.1 Cómo responder")
     d.parrafo("Cada supuesto tiene un número (por ejemplo, T-03) y una columna «Respuesta» vacía. Completarla con "
               "una de estas opciones:")
@@ -151,6 +151,20 @@ def construir(DocScandalo):
             ("Los costos fijos de infraestructura **no cambian en los 5 años**, aun con 200 locales.",
              "Simplificación de Rentabilidad.",
              "Con más de 100 locales quizás haga falta una instancia OCR mayor: bajaría el VAN."),
+            ("La base de datos y los archivos están en la región de **São Paulo** de Supabase.",
+             "Es la región más cercana a la Argentina: menos demora en cada consulta.",
+             "Otra región (por ejemplo, Estados Unidos) suma demora y cambia la transferencia internacional de "
+             "datos en Responsabilidad legal."),
+            ("Durante el desarrollo, el backend y el servicio OCR **entran en las instancias gratuitas de Render**, "
+             "de **512 MB y 0,1 CPU**.",
+             "Es lo que permite el CAPEX de USD 33,33 (planes gratuitos en desarrollo).",
+             "docTR y Spring Boot pueden no entrar en 512 MB: habría que correr el OCR en la computadora de un "
+             "integrante durante el desarrollo o pagar una instancia, lo que sube el CAPEX."),
+            ("El backend y el servicio OCR corren en Render **en Estados Unidos** (Render no tiene región en "
+             "Sudamérica), y la base está en São Paulo. La documentación no fija la región de Render.",
+             "Se propone la región del este de Estados Unidos, la más cercana a São Paulo.",
+             "Cada consulta a la base suma la demora del viaje entre los dos continentes: puede poner en riesgo "
+             "las pantallas en menos de 2 segundos (R-01) si una pantalla hace muchas consultas."),
             ], "I")
 
     # 5 -------------------------------------------------------------
@@ -174,6 +188,14 @@ def construir(DocScandalo):
             ("Roles **Dueño, Encargado y Cocinero**; hasta **5 usuarios** por negocio en el plan avanzado.",
              "Refleja cómo se reparte el trabajo en un local.",
              "Cambia Dominio, Diseño y el Manual."),
+            ("Los planes se distinguen **por funciones**: el backend habilita pedidos, stock, reportes históricos, "
+             "Excel y usuarios adicionales solo en el plan avanzado.",
+             "Precio simple de explicar (USD 20 y USD 40).",
+             "Planes por cantidad de comprobantes obligan a medir el uso y cambian Rentabilidad."),
+            ("El **cobro de la suscripción queda fuera de la aplicación**: no hay pasarela de pago integrada.",
+             "Simplifica el alcance; queda como requisito futuro.",
+             "Integrar un cobro (por ejemplo, Mercado Pago) suma desarrollo, comisiones en Costos y requisitos de "
+             "Responsabilidad legal."),
             ], "S")
 
     # 6 -------------------------------------------------------------
@@ -206,6 +228,16 @@ def construir(DocScandalo):
              "− costo) ÷ precio de carta.",
              "El margen sobre el precio de venta es el que usa la gastronomía.",
              "Con margen sobre el costo (markup) cambian Dominio, pantallas y Manual."),
+            ("Un **usuario puede pertenecer a varios negocios**, con un rol en cada uno (tabla USUARIO_NEGOCIOS).",
+             "Un dueño con dos locales usa una sola cuenta.",
+             "Un negocio por cuenta simplifica, pero obliga a crear cuentas duplicadas."),
+            ("Un comprobante repetido se detecta con un índice único (negocio, proveedor, tipo y número) **solo "
+             "entre los confirmados**.",
+             "Permite subir dos veces el mismo archivo por error sin bloquear la carga; el aviso llega al confirmar.",
+             "Solo cambia Diseño."),
+            ("API REST con **15 recursos principales**, uno por grupo de casos de uso.",
+             "Coincide con los módulos de Dominio y simplifica las pruebas con Postman.",
+             "Con GraphQL cambian Arquitectura y las pruebas."),
             ], "D")
 
     # 7 -------------------------------------------------------------
@@ -234,6 +266,9 @@ def construir(DocScandalo):
              "el objetivo.",
              "Con una inflación de 2 a 3% mensual, 5% ya es un aumento fuera de lo normal.",
              "Cambia Dominio, las pantallas de Figma y el Manual."),
+            ("Los reportes se exportan a **Excel** (plan avanzado).",
+             "Es la herramienta que hoy usan los locales.",
+             "PDF o CSV cambian Dominio y el Manual."),
             ], "R")
 
     # 8 -------------------------------------------------------------
@@ -265,8 +300,8 @@ def construir(DocScandalo):
     for rot, txt in [
         ("Memoria del backend (I-02):", "¿alcanza una instancia de 512 MB para Spring Boot en Docker con el "
                                         "tráfico de 200 locales, o hay que presupuestar la siguiente?"),
-        ("docTR en CPU (O-02 y R-03):", "¿puede leer una foto de factura en menos de 60 segundos con 1 CPU y 2 "
-                                        "GB, con el modelo cargado en memoria?"),
+        ("docTR en CPU (O-02, R-03 e I-09):", "¿puede leer una foto de factura en menos de 60 segundos con 1 CPU y 2 "
+                                        "GB, con el modelo cargado en memoria? ¿Y entra en la instancia gratuita de desarrollo (I-09)?"),
         ("Tokens por comprobante (O-05):", "¿2.000 tokens por factura es razonable para el texto de una factura "
                                            "con 10 a 20 renglones y la respuesta en JSON?"),
         ("JDBC o JPA (T-03):", "¿el equipo prefiere escribir el SQL a mano o usar JPA/Hibernate? Influye en "
@@ -274,6 +309,9 @@ def construir(DocScandalo):
         ("Angular (T-01):", "¿el equipo maneja Angular, o sería más realista React?"),
         ("Ingreso por el backend (S-02):", "¿se justifica pasar el ingreso con correo por el backend para "
                                            "bloquear por cuenta, o alcanza con el límite por IP de Supabase?"),
+        ("Regiones (I-08 e I-10):", "¿conviene dejar la base en São Paulo, cerca de los usuarios, o en Estados "
+                                    "Unidos, cerca del backend? ¿O hay que agrupar consultas para que la "
+                                    "distancia no se note?"),
         ("DeepSeek (O-03 y O-04):", "¿es aceptable mandar a China el texto de las facturas, con la razón social "
                                     "y el CUIT de los proveedores, o conviene otro proveedor de IA?"),
     ]:
@@ -281,8 +319,9 @@ def construir(DocScandalo):
 
     # 10 ------------------------------------------------------------
     d.seccion("10. Conclusión")
-    d.parrafo("Todos los supuestos de este documento ya están escritos en las etapas y fueron confirmados al "
-              "documentarlas, pero varios son estimaciones que nadie del equipo midió. Con las respuestas, se "
+    d.parrafo("Casi todos los supuestos de este documento ya están escritos en las etapas y fueron confirmados al "
+              "documentarlas; I-09 e I-10 surgieron al preparar el desarrollo y todavía no figuran en ninguna etapa. "
+              "Varios son estimaciones que nadie del equipo midió. Con las respuestas, se "
               "corrigen las etapas afectadas, se regeneran los documentos y el documento integrador, y se registra "
               "cada cambio en los archivos de decisiones. Si todos quedan en «OK», el proyecto puede presentarse "
               "con la seguridad de que el equipo respalda cada decisión técnica.")
