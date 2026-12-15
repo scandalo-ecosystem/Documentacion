@@ -55,7 +55,7 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, un límite de memor
 
 1. Una **iteración** por módulo, en el orden de `docs/METODOLOGIA.md`. Cada iteración tiene su rama, su plan en `docs/ESTADO.md` y su PR.
 2. Dentro de la iteración, **un caso de uso a la vez, de punta a punta**: migración → prueba que falla → dominio y servicio → API → pantalla → pruebas verdes.
-3. Cada commit y cada prueba nombran el requisito: `feat(PC): calcula el precio sugerido (PC-3, CP-08.2)`.
+3. Los commits y PR van sin línea de coautoría ni atribución a Claude (nada de `Co-Authored-By`). Cada commit y cada prueba nombran el requisito: `feat(PC): calcula el precio sugerido (PC-3, CP-08.2)`.
 4. Nada está terminado hasta que las pruebas pasan, la app corre y lo viste funcionar en el navegador.
 5. Al terminar la sesión: `docs/ESTADO.md` al día, commits subidos y el usuario avisado.
 
