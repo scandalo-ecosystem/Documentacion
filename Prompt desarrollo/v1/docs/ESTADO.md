@@ -6,7 +6,7 @@ Lo mantiene la IA de desarrollo. Se lee al **empezar** cada sesión y se actuali
 
 - **Iteración en curso:** 0. Fundaciones (todavía no empezó).
 - **Último paso hecho:** —
-- **Próximo paso:** leer `CLAUDE.md`, `docs/METODOLOGIA.md` y `docs/SERVICIOS.md`; proponer al usuario el plan de la iteración 0 y los nombres de los repositorios.
+- **Próximo paso:** leer `CLAUDE.md`, `docs/METODOLOGIA.md`, `docs/OPENSPEC.md` y `docs/SERVICIOS.md`; proponer al usuario el plan de la iteración 0 y los nombres de los repositorios.
 - **Bloqueos:** —
 
 ## Consultas al usuario
@@ -25,7 +25,11 @@ El equipo aprobó los 54 sin cambios (2026-12-15). Anotar acá los que no se cum
 
 ## Plan de la iteración en curso
 
-(Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`: casos de uso en orden, criterios de aceptación y pruebas.)
+Se completa en el paso «Planificar» de `docs/METODOLOGIA.md`. El detalle de cada cambio (requisitos, escenarios y tareas) está en `openspec/changes/`; acá no se repite.
+
+| Orden | Cambio de OpenSpec | CU / RF | CP | Estado |
+|---|---|---|---|---|
+| | | | | |
 
 ## Historial de iteraciones
 

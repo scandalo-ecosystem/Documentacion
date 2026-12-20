@@ -1,0 +1,46 @@
+# Configuración de OpenSpec para Scandalo. Guía de uso: docs/OPENSPEC.md
+# Estas líneas entran en cada propuesta: mantenerlas cortas. El detalle está en docs/especificacion/.
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Escribir todos los artefactos en español rioplatense. Quedan en inglés solo las palabras del
+  formato: ADDED/MODIFIED/REMOVED/RENAMED Requirements, Requirement, Scenario, WHEN, THEN, AND, SHALL.
+  Scandalo: aplicación web de costos para negocios gastronómicos. La fuente de verdad es
+  docs/especificacion/ (no se edita). No inventar funcionalidad: cada requisito sale de un RF o un RNF.
+  Código en tres carpetas con git propio: scandalo-backend (Java, Spring Boot, JDBC sin JPA),
+  scandalo-ocr (Python, docTR, pdfminer.six) y scandalo-web (Angular). Base PostgreSQL de Supabase.
+  Dinero: BigDecimal y numeric(14,2); cantidades numeric(12,3). Nunca double ni float.
+  Multicliente por negocio_id. El backend verifica rol, plan y negocio en cada solicitud.
+  A DeepSeek solo va texto: nunca imágenes ni datos de cuentas.
+
+rules:
+  proposal:
+    - Nombrar los códigos que cubre (RF, RNF, CU y CP) y la iteración.
+    - Un caso de uso o un grupo chico por cambio, nunca una iteración entera.
+    - Decir qué queda afuera. Máximo una página.
+    - Si contradice o amplía docs/especificacion/, no seguir y preguntar al usuario.
+  specs:
+    - "Nombrar cada requisito con su código, por ejemplo: Requirement: SG-3 Inicio de sesión."
+    - "Redactar el requisito como «El sistema DEBERÁ (SHALL) …», para que pase la validación estricta."
+    - Copiar textuales los mensajes y valores del RF.
+    - Pasar a escenarios los CP del cambio, con sus números y el código del CP en el nombre.
+    - Incluir los casos rechazados por rol, plan y negocio ajeno cuando correspondan.
+    - "Ubicar cada capacidad bajo su módulo: seguridad, ingesta, proveedores, ingredientes, platos, alertas o reportes."
+  design:
+    - Enlazar a docs/especificacion/ en lugar de copiar tablas, clases o diagramas.
+    - Escribir solo lo que la especificación no define.
+  tasks:
+    - "Seguir el orden: migración, prueba que falla, dominio y servicio, API, pantalla, verificación en el navegador."
+    - Indicar en cada tarea la carpeta que toca (backend, ocr o web).
+    - Cerrar con las pruebas en verde y ESTADO.md al día.
+
+operations:
+  apply:
+    guidance:
+      - Cumplir la definición de terminado de docs/METODOLOGIA.md antes de tildar la última tarea, salvo archivar y desplegar, que van después.
+      - Nombrar los códigos en cada commit, sin coautoría ni atribución a Claude.
+  archive:
+    guidance:
+      - Archivar solo con todas las tareas tildadas, las pruebas en verde y la validación estricta sin errores.
+      - Actualizar la matriz de trazabilidad de docs/ESTADO.md.

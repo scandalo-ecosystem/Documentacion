@@ -4,6 +4,10 @@
     "commit": "",
     "pr": ""
   },
+  "env": {
+    "OPENSPEC_TELEMETRY": "0",
+    "OPENSPEC_NO_UPDATE_CHECK": "1"
+  },
   "permissions": {
     "defaultMode": "acceptEdits",
     "allow": [
@@ -15,7 +19,7 @@
       "Bash(./mvnw *)", "Bash(mvn *)", "Bash(java *)",
       "Bash(npm *)", "Bash(npx *)", "Bash(ng *)", "Bash(node *)",
       "Bash(python *)", "Bash(pip *)", "Bash(pytest*)", "Bash(uv *)",
-      "Bash(docker *)",
+      "Bash(docker *)", "Bash(openspec *)",
       "WebSearch", "WebFetch",
       "mcp__claude-in-chrome__*"
     ],

@@ -14,8 +14,11 @@ v1/
 │   ├── settings.json         # permisos: qué hace sola, qué pregunta y qué tiene prohibido
 │   └── rules/                # reglas que se cargan solo al tocar cada parte del código
 │       ├── backend.md, ocr.md, web.md, base-de-datos.md
+├── openspec/
+│   └── config.yaml           # reglas con las que la IA escribe cada propuesta (OpenSpec)
 └── docs/
     ├── METODOLOGIA.md        # forma de trabajo: iteraciones, ciclo, definición de terminado
+    ├── OPENSPEC.md           # cómo se propone, revisa, construye y archiva cada cambio
     ├── SERVICIOS.md          # GitHub, Supabase, Render, Vercel, Google, DeepSeek y Brevo: quién hace cada paso
     ├── ESTADO.md             # tablero de avance y matriz de los 42 requisitos (lo mantiene la IA)
     ├── DECISIONES-DESARROLLO.md
@@ -30,7 +33,7 @@ Lo evaluamos así:
 - **Misma carpeta:** la IA solo va a tener acceso a la carpeta `[x]`. Si la documentación quedara afuera, no podría leerla, o habría que darle acceso a todo el proyecto, con los PDF, el material de la cátedra y el resto.
 - **Markdown y no PDF o Word:** la IA lee Markdown directo, puede buscar en él (por ejemplo, «CP-08») y gasta mucho menos espacio de memoria que un PDF. Las figuras (casos de uso, secuencia, clases, DER, pantallas) van aparte como imágenes, que la IA también puede ver.
 - **Separada del CLAUDE.md:** Claude Code carga el CLAUDE.md completo en cada sesión y recomienda que tenga menos de 200 líneas. Por eso el CLAUDE.md solo tiene lo que no se negocia y una tabla de dónde está cada cosa; la IA abre cada documento cuando lo necesita. Las reglas de cada servicio (backend, OCR, web, base) están en `.claude/rules/` y se cargan solo al tocar esos archivos.
-- **Generada, no copiada a mano:** `especificacion/` sale de los mismos `.docx` del Proyecto Final con `python generar.py prompt`. Si cambia una etapa, se regenera y la IA ve lo mismo que la cátedra. El esquema de las 20 tablas sale del código de Diseño, porque en el documento las columnas solo están en las figuras.
+- **Generada, no copiada a mano:** `especificacion/` sale de los mismos `.docx` del Proyecto Final con `python generar.py prompt`. Si cambia una etapa, se regenera y la IA ve lo mismo que la cátedra. El esquema de las 20 tablas sale del código de Diseño, porque en el documento las columnas solo están en las figuras. La excepción es `10-supuestos-tecnicos.md`, que se mantiene a mano.
 - **Qué etapas van:** las que sirven para programar: Conceptualizaciones (cronograma), Tecnología, Costos (límites de los planes), Responsabilidad legal (qué datos pueden salir a la IA), Riesgos, las 4 de la Parte 2 y los Supuestos técnicos. Mercado, Localización, Inversión, Financiamiento, Rentabilidad e Impacto ambiental no cambian el código y no se incluyen.
 
 ## 3. Puesta en marcha
@@ -44,7 +47,7 @@ Lo evaluamos así:
 ### 3.2 Cuenta y programas
 
 - Claude Code con una cuenta de claude.ai (plan Pro, Max, Team o Enterprise), con `/login`. Con una clave de API no funcionan Chrome ni los avisos al celular.
-- La IA revisa en la iteración 0 si están Git, GitHub CLI, Docker Desktop, Java, Node.js, Angular CLI y Python, y pide permiso antes de instalar.
+- La IA revisa en la iteración 0 si están Git, GitHub CLI, Docker Desktop, Java, Node.js (22.20 o superior), Angular CLI, OpenSpec y Python, y pide permiso antes de instalar.
 
 ### 3.3 Chrome (para que configure los servicios)
 
@@ -71,6 +74,16 @@ Cuando la IA lo pida, vas a crear un archivo `.env` en cada servicio, copiando `
 ### 3.6 Arranque
 
 Pegar el texto de `PROMPT-INICIAL.md`. La IA lee todo, revisa los programas, prueba Chrome y el aviso al celular, y te propone el plan de la iteración 0. No crea nada hasta que lo apruebes.
+
+### 3.7 Revisar las propuestas (OpenSpec)
+
+Antes de programar, la IA escribe cada cambio en `openspec/changes/<cambio>/`. Al empezar cada iteración te pide el OK. Conviene leer en este orden:
+
+1. `proposal.md`: ¿es lo que hay que hacer ahora y del tamaño correcto?
+2. `specs/`: ¿darías por terminada la función si cumple esos escenarios? Es lo más importante.
+3. `tasks.md`: ¿las tareas cubren los requisitos y nada más?
+
+Para corregir, decíselo a la IA en el chat o editá el archivo.
 
 ## 4. Qué hace sola y qué te pide
 
@@ -100,6 +113,8 @@ El equipo aprobó los 54 supuestos técnicos (2026-12-15). Estos puntos se compr
 - Para actualizar la especificación después de cambiar una etapa: regenerar la etapa y ejecutar `python generar.py prompt` en `Documentacion/_generador`. Exporta a la versión que indica `PROMPT_VERSION` en `generar.py`.
 - Si la IA ya está trabajando, copiar de nuevo `docs/especificacion/` a la carpeta `[x]` y avisarle qué cambió.
 
+- **2026-12-20:** se sumó OpenSpec a `v1`. No se creó `v2` porque la IA todavía no empezó a trabajar.
+
 ## 7. Fuentes consultadas (2026-12-14)
 
 - Claude Code, Remote Control y avisos al celular: https://code.claude.com/docs/en/remote-control
@@ -109,3 +124,4 @@ El equipo aprobó los 54 supuestos técnicos (2026-12-15). Estos puntos se compr
 - Hooks y notificaciones: https://code.claude.com/docs/en/hooks
 - Render, plan gratuito: https://render.com/docs/free y https://render.com/docs/compute-plans
 - Render, regiones: https://render.com/docs/regions
+- OpenSpec (consultado el 2026-12-20): https://github.com/Fission-AI/OpenSpec, https://openspec.dev/docs/setup y https://openspec.dev/docs/project-config

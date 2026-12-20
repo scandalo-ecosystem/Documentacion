@@ -1,8 +1,9 @@
 # Metodología de desarrollo — Scandalo
 
-Es la forma de trabajo para construir Scandalo con una IA de programación (Claude Code) supervisada por el equipo. Combina cuatro prácticas conocidas, adaptadas al proyecto:
+Es la forma de trabajo para construir Scandalo con una IA de programación (Claude Code) supervisada por el equipo. Combina cinco prácticas conocidas, adaptadas al proyecto:
 
 - **Desarrollo guiado por la especificación.** Los requisitos, las tablas y las pruebas ya están escritos en `docs/especificacion/`. No se inventa funcionalidad: cada línea de código responde a un RF, un RNF o un caso de prueba (CP).
+- **Un plan escrito por cambio, con OpenSpec.** Cada caso de uso se propone, se revisa, se construye y se archiva (ver `OPENSPEC.md`).
 - **Iteraciones cortas por módulo** con entregables visibles: cada iteración termina con algo que el usuario puede abrir en el navegador.
 - **Primero la prueba (TDD) en la lógica de negocio.** Los ejemplos numéricos de los CP (milanesa napolitana, conversión de g a kg, umbral del 5%) se escriben como pruebas antes que el código.
 - **Explorar, planificar, programar y verificar.** Es el ciclo que recomienda Anthropic para Claude Code: leer antes de tocar, planificar antes de escribir, comprobar antes de dar por terminado.
@@ -11,8 +12,9 @@ Es la forma de trabajo para construir Scandalo con una IA de programación (Clau
 
 1. Leer `docs/ESTADO.md`: iteración en curso, último paso hecho, consultas pendientes.
 2. Mirar `git status` y `git log -5` en los repositorios que se van a tocar.
-3. Si hay respuestas nuevas del usuario (en el chat o anotadas en `ESTADO.md`), aplicarlas primero.
-4. Seguir con el **próximo paso** anotado. No empezar otra cosa.
+3. Si hay un cambio de OpenSpec abierto (`openspec list`), leer su carpeta: las tareas sin tildar son lo que falta.
+4. Si hay respuestas nuevas del usuario (en el chat o anotadas en `ESTADO.md`), aplicarlas primero.
+5. Seguir con el **próximo paso** anotado. No empezar otra cosa.
 
 ## 2. Plan de iteraciones
 
@@ -20,7 +22,7 @@ El orden sigue las dependencias del modelo de datos y ataca primero el riesgo ma
 
 | Iter. | Mes | Contenido | Requisitos | Pruebas |
 |---|---|---|---|---|
-| 0 | 1 | **Fundaciones:** repositorios, CI, proyecto de Supabase de desarrollo, migraciones de las 20 tablas con RLS, esqueletos de los 3 servicios desplegados en desarrollo con chequeo de salud. **Prueba técnica de OCR:** docTR en CPU con 3 o 4 comprobantes de muestra; medir memoria y tiempo (supuestos O-02, R-03, I-09). | RNF de seguridad, despliegue | Pipeline de CI verde |
+| 0 | 1 | **Fundaciones:** repositorios, instalación de OpenSpec, CI, proyecto de Supabase de desarrollo, migraciones de las 20 tablas con RLS, esqueletos de los 3 servicios desplegados en desarrollo con chequeo de salud. **Prueba técnica de OCR:** docTR en CPU con 3 o 4 comprobantes de muestra; medir memoria y tiempo (supuestos O-02, R-03, I-09). | RNF de seguridad, despliegue | Pipeline de CI verde |
 | 1 | 1–2 | **Seguridad y cuentas:** registro, verificación, ingreso con correo (bloqueo) y con Google, alta del negocio, selección de negocio, roles, plan, perfil, cierre de sesión. Menú lateral y estructura de la web. | SG-1…SG-9 | CP-01, CP-02, CP-12 |
 | 2 | 2 | **Ingredientes y proveedores:** ABM de ingredientes con unidades y conversión, costo vigente, historial de precios, ABM de proveedores e ingredientes por proveedor. | IN-1, IN-2, IN-3, IN-7, PP-1, PP-2 | Unitarias de conversión |
 | 3 | 2–3 | **Ingesta de documentos:** carga, cola, servicio OCR (Estrategia pdfminer.six / docTR), adaptador de DeepSeek, revisión y confirmación en una transacción, carga manual, anulación y listado. | ID-1…ID-5 | CP-03, CP-04, CP-05, CP-06 |
@@ -33,16 +35,16 @@ El orden sigue las dependencias del modelo de datos y ataca primero el riesgo ma
 ## 3. Ciclo de una iteración
 
 1. **Explorar.** Leer en la especificación los RF, los CU detallados, los diagramas de secuencia, las tablas que se tocan, las pantallas de Figma y los CP del módulo. Revisar `DECISIONES-DESARROLLO.md`.
-2. **Planificar.** Escribir en `ESTADO.md` el plan de la iteración: lista de CU en orden, con los criterios de aceptación de cada uno (los mensajes y valores textuales del RF) y los CP que los prueban. Si la iteración trae decisiones nuevas, usar el modo plan y **pedir el OK** al usuario antes de programar.
-3. **Rama.** Una rama por iteración en cada repositorio que se toque: `iter-3-ingesta`. Si es muy grande, una rama por CU: `iter-3/cu-10-confirmar`.
-4. **Construir por caso de uso, de punta a punta:**
+2. **Planificar.** Anotar en `ESTADO.md` la lista de cambios de la iteración, en orden, con los CU, RF y CP de cada uno. Crear la propuesta del primero con `/openspec-propose`: los criterios de aceptación (mensajes y valores textuales del RF) y los CP van como escenarios. Validarla y **pedir el OK** al usuario. Las propuestas siguientes se escriben al llegar a cada cambio; piden OK solo si traen decisiones nuevas.
+3. **Rama.** Una rama por iteración en cada repositorio que se toque, incluido `scandalo-workspace`, donde está `openspec/`: `iter-3-ingesta`. Si es muy grande, una rama por CU: `iter-3/cu-10-confirmar`.
+4. **Construir por caso de uso, de punta a punta**, con `/openspec-apply-change`:
    1. Migración SQL, si hace falta. Las migraciones nunca se editan después de aplicadas: se agrega una nueva.
    2. Prueba de dominio o de servicio que falla, con los números del CP.
    3. Modelo de dominio, servicio y repositorio JDBC hasta que pase.
    4. Controlador con DTO y su prueba de API: rol, plan, negocio ajeno y validaciones.
    5. Pantalla en Angular según la pantalla de Figma y el Manual, con los textos exactos del RF.
    6. Prueba de la pantalla (Vitest) y, si el CU tiene un CP, la prueba punta a punta (Playwright).
-5. **Verificar.** Pruebas, lint y build en local; levantar los tres servicios y recorrer el caso en el navegador como lo haría el usuario. Corregir antes de seguir.
+5. **Verificar.** Pruebas, lint y build en local; levantar los tres servicios y recorrer el caso en el navegador como lo haría el usuario. Corregir antes de seguir. Con todo en verde, archivar el cambio con `/openspec-archive-change` y pasar al siguiente.
 6. **Commit** chico por paso, con el formato `tipo(MÓDULO): qué hace (IDs)`. Tipos: `feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`.
 7. **PR** al cerrar la iteración: qué CU y RF cubre, qué CP pasan, capturas de las pantallas, decisiones nuevas y cómo probarlo. Esperar el CI verde.
 8. **Avisar** al usuario con PushNotification que el PR está listo. El merge lo aprueba él.
@@ -57,6 +59,7 @@ El orden sigue las dependencias del modelo de datos y ataca primero el riesgo ma
 - [ ] La pantalla coincide con Figma en estructura, textos y flujo.
 - [ ] Sin secretos en el código ni en el historial; `.env.example` al día.
 - [ ] Probado en el navegador en local; desplegado en desarrollo después del merge.
+- [ ] Cambio de OpenSpec con todas las tareas tildadas, `openspec validate --all --strict` sin errores y archivado.
 - [ ] `ESTADO.md` y la matriz de trazabilidad actualizados.
 
 ## 5. Pruebas
@@ -87,7 +90,7 @@ Las decisiones chicas que **no** cambian lo documentado las tomás vos: una bibl
 
 ## 8. Matriz de trazabilidad
 
-`ESTADO.md` mantiene una tabla con los 42 RF: módulo, CU, iteración, estado (pendiente, en curso, hecho), pruebas que lo cubren y PR. Al final del proyecto, cada RF está en «hecho» con al menos una prueba. Es la evidencia para la cátedra de que el sistema cumple la especificación.
+`ESTADO.md` mantiene una tabla con los 42 RF: módulo, CU, iteración, estado (pendiente, en curso, hecho), pruebas que lo cubren y PR. `openspec/specs/` la complementa: muestra cada requisito construido con sus escenarios. Al final del proyecto, cada RF está en «hecho» con al menos una prueba. Es la evidencia para la cátedra de que el sistema cumple la especificación.
 
 ## 9. Cierre de cada sesión
 

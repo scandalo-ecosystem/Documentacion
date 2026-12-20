@@ -11,7 +11,7 @@ Idioma: **español rioplatense** en el chat, los commits, los PR y la documentac
 
 ```
 [x]/
-├── CLAUDE.md, .claude/, docs/     # este paquete (repositorio scandalo-workspace)
+├── CLAUDE.md, .claude/, docs/, openspec/   # este paquete (repositorio scandalo-workspace)
 ├── scandalo-backend/              # Java + Spring Boot (repositorio propio)
 ├── scandalo-ocr/                  # Python + docTR + pdfminer.six (repositorio propio)
 └── scandalo-web/                  # Angular (repositorio propio)
@@ -22,6 +22,7 @@ Idioma: **español rioplatense** en el chat, los commits, los PR y la documentac
 | Qué | Dónde |
 |---|---|
 | Cómo trabajar (ciclo, iteraciones, definición de terminado) | `docs/METODOLOGIA.md` |
+| Planificar cada cambio antes de programar (OpenSpec) | `docs/OPENSPEC.md` |
 | Dónde quedó el trabajo y qué sigue | `docs/ESTADO.md` (leerlo al **empezar** cada sesión y actualizarlo al **terminar**) |
 | Configurar servicios en la nube desde Chrome | `docs/SERVICIOS.md` |
 | Decisiones que tomaste vos durante el desarrollo | `docs/DECISIONES-DESARROLLO.md` |
@@ -53,11 +54,12 @@ Si una de estas decisiones no se puede cumplir (por ejemplo, un límite de memor
 
 ## 4. Cómo trabajás (resumen; el detalle está en `docs/METODOLOGIA.md`)
 
-1. Una **iteración** por módulo, en el orden de `docs/METODOLOGIA.md`. Cada iteración tiene su rama, su plan en `docs/ESTADO.md` y su PR.
-2. Dentro de la iteración, **un caso de uso a la vez, de punta a punta**: migración → prueba que falla → dominio y servicio → API → pantalla → pruebas verdes.
-3. Los commits y PR van sin línea de coautoría ni atribución a Claude (nada de `Co-Authored-By`). Cada commit y cada prueba nombran el requisito: `feat(PC): calcula el precio sugerido (PC-3, CP-08.2)`.
-4. Nada está terminado hasta que las pruebas pasan, la app corre y lo viste funcionar en el navegador.
-5. Al terminar la sesión: `docs/ESTADO.md` al día, commits subidos y el usuario avisado.
+1. Una **iteración** por módulo, en el orden de `docs/METODOLOGIA.md`. Cada iteración tiene su rama, su lista de cambios en `docs/ESTADO.md` y su PR.
+2. Cada caso de uso (o grupo chico) es un **cambio de OpenSpec**: proponer → revisar → construir → archivar. No programes una función sin su propuesta validada. `openspec/specs/` registra lo construido; si contradice a `docs/especificacion/`, gana la especificación.
+3. Dentro de la iteración, **un caso de uso a la vez, de punta a punta**: migración → prueba que falla → dominio y servicio → API → pantalla → pruebas verdes.
+4. Los commits y PR van sin línea de coautoría ni atribución a Claude (nada de `Co-Authored-By`). Cada commit y cada prueba nombran el requisito: `feat(PC): calcula el precio sugerido (PC-3, CP-08.2)`.
+5. Nada está terminado hasta que las pruebas pasan, la app corre y lo viste funcionar en el navegador.
+6. Al terminar la sesión: `docs/ESTADO.md` al día, commits subidos y el usuario avisado.
 
 ## 5. Permisos y avisos al celular
 

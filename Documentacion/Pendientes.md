@@ -2,7 +2,7 @@
 
 Lista consolidada de lo que falta definir, confirmar o hacer en la documentación del Proyecto Final. Se arma a partir de las secciones "Pendientes" y de las decisiones "Propuesta, a confirmar" de cada `Decisiones - <Etapa>.md`. Se actualiza al cerrar cada etapa.
 
-Última actualización: **2026-12-15**.
+Última actualización: **2026-12-20**.
 
 ---
 
@@ -52,6 +52,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-20: **OpenSpec incluido en el paquete de desarrollo** (usuario): la IA propone cada cambio por escrito antes de programarlo. Configuración en `Prompt desarrollo/v1/openspec/config.yaml` y guía en `docs/OPENSPEC.md`. No cambia ningún entregable.
 - 2026-12-15: **Supuestos técnicos revisados por el equipo:** los 54 aprobados sin cambios. Se descartó cambiar pdfminer.six por MuPDF (licencia AGPL o comercial; Scandalo es software propietario). Se quitó la carpeta `Revisión del equipo` y se creó `Modificaciones/Modificaciones.md` para anotar cambios.
 - 2026-12-14: **Paquete para la IA de desarrollo v1** en `Prompt desarrollo/v1/` (CLAUDE.md, metodología, servicios, estado, permisos, reglas y especificación en Markdown). **Supuestos técnicos revisados:** se sumaron 9 que faltaban (54 en total) y una pregunta prioritaria sobre las regiones (8).
 - 2026-12-14: **Todo el proyecto es hipotético** (usuario): no se registra el dominio, no se consulta a un abogado, no se hace el trámite de la AAIP ni se redacta un contrato de la sociedad. Esas acciones quedan como parte del plan descripto en los documentos, que no cambian. Solo queda responder al Ing. Gobbe (borrador en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`).
