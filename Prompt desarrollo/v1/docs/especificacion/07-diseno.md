@@ -134,12 +134,15 @@ Las enumeraciones se guardan en la base como texto, con una restricción que adm
 | Plan | BASICO, AVANZADO |
 | EstadoInvitacion | PENDIENTE, ACEPTADA, VENCIDA, CANCELADA |
 | UnidadMedida | KG, G, L, ML, UNIDAD |
+| CategoriaIngrediente | CARNES, PESCADOS, LACTEOS, VERDURAS, HUEVOS, ACEITES, DESPENSA, BEBIDAS, OTROS |
+| CategoriaPlato | ENTRADAS, PRINCIPALES, GUARNICIONES, POSTRES, BEBIDAS, OTROS |
 | TipoComprobante | FACTURA, REMITO |
 | EstadoComprobante | EN_PROCESO, POR_REVISAR, CONFIRMADO, CON_ERROR, ANULADO |
 | EstadoTarea | PENDIENTE, EN_PROCESO, TERMINADA, ERROR |
 | OrigenPrecio | FACTURA, AJUSTE_MANUAL |
 | EstadoPedido | BORRADOR, ENVIADO, COMPLETADO |
 | CanalEnvio | WHATSAPP, EMAIL |
+| FormaPago | EFECTIVO, TRANSFERENCIA, CUENTA_CORRIENTE, OTRA |
 | TipoMovimiento | ENTRADA_COMPRA, SALIDA_VENTA, AJUSTE_MERMA, AJUSTE_RECUENTO, REVERSION_COMPRA |
 | TipoAlerta | AUMENTO_PRECIO, MARGEN_EN_RIESGO, STOCK_BAJO, OCR_PENDIENTE |
 | Severidad | INFO, WARNING, CRITICAL |
@@ -174,7 +177,7 @@ La tabla FACTURAS pasa a llamarse COMPROBANTES porque también guarda remitos (I
 
 ### 4.4 Costeo, inventario y pedidos
 
-PLATOS suma precio_carta y PLATO_ITEMS la unidad del renglón, para convertir entre gramos y kilogramos (IN-7). HISTORIAL_COSTOS_PLATO guarda una fila por recálculo y alimenta el reporte de evolución (RD-2). VENTAS registra lo vendido en el día, que genera las salidas de stock.
+INGREDIENTES y PLATOS suman la categoría con la que se filtran en pantalla, con una lista cerrada de valores, igual para todos los negocios. PLATOS guarda además si está activo y la ruta de su foto, que se almacena en un bucket privado como los comprobantes. PEDIDOS_PROVEEDOR incorpora la fecha de entrega, la forma de pago y las observaciones que viajan en el mensaje. También suman PLATOS el precio_carta y PLATO_ITEMS la unidad del renglón, para convertir entre gramos y kilogramos (IN-7). HISTORIAL_COSTOS_PLATO guarda una fila por recálculo y alimenta el reporte de evolución (RD-2). VENTAS registra lo vendido en el día, que genera las salidas de stock.
 
 ![Figura 8](figuras/07-diseno/figura-08.png)
 
@@ -193,14 +196,19 @@ La tabla siguiente justifica cada cambio con el requisito que lo pide.
 | INTENTOS_INGRESO (nueva) | El bloqueo por intentos fallidos no puede hacerse con Supabase Auth en el plan Pro; el ingreso con correo pasa por el backend, que cuenta los intentos (ver Arquitectura). | SG-3.1 |
 | VENTAS (nueva) | Las salidas de stock por venta necesitan un registro de qué se vendió y cuándo. | IN-5, RNF-12 |
 | HISTORIAL_COSTOS_PLATO (nueva) | Sin una foto de cada recálculo no puede mostrarse la evolución del costo y del margen de los platos. | RD-2 |
+| INGREDIENTES.categoria, PLATOS.categoria | Las pantallas de Insumos y Menú filtran por categoría, y Facturas resume el gasto del mes por categoría. | IN-1, PC-1 |
+| PLATOS.activo, ruta_foto | Un plato puede salir de la carta sin perder su receta ni su historial, y se reconoce por su foto. | PC-1 |
 | PLATOS.precio_carta | Margen real y alerta de margen en riesgo se calculan contra el precio de carta. | PC-1, PC-3, PC-5, AN-1 |
 | NEGOCIOS.plan, umbral_aumento_pct, resumen_diario | Habilitar funciones por plan y configurar las alertas del negocio. | SG-8, AN-4 |
+| NEGOCIOS.alerta_precio, alerta_margen, alerta_stock | El Dueño activa o desactiva cada tipo de aviso. | AN-4 |
 | USUARIOS.foto_url, consentimiento_at, recibe_resumen | Datos de Google, prueba del consentimiento y baja individual del resumen por correo. | SG-1, RNF-06, AN-3 |
 | PROVEEDORES.cuit, activo | El proveedor se identifica por CUIT y se desactiva en lugar de borrarse. | PP-1 |
+| PROVEEDORES.rubro, observaciones | Qué vende cada proveedor y datos útiles para comprarle, como los días de reparto. | PP-1 |
 | HISTORIAL_PRECIOS.origen, usuario_id, anulado | Distinguir ajustes manuales y poder volver al costo anterior al anular. | IN-2, ID-5 |
 | PLATO_ITEMS.unidad | La receta puede expresarse en otra unidad que el ingrediente (g y kg, ml y L). | IN-7 |
 | MOVIMIENTOS_STOCK.venta_id, motivo, usuario_id y dos tipos nuevos | Rastrear cada movimiento hasta su origen; recuentos físicos y reversión por anulación. | IN-6, ID-5, RNF-12 |
 | PEDIDOS_PROVEEDOR.fecha_envio, fecha_recepcion, creado_por | Registrar cuándo y cómo avanzó el pedido. | PP-4, PP-5 |
+| PEDIDOS_PROVEEDOR.fecha_entrega, forma_pago, observaciones | Son datos del pedido que viajan en el mensaje al proveedor. | PP-3, PP-4 |
 | Nombres corregidos | PLATO_ITEMS.receta_id pasa a plato_id, provedor_id a proveedor_id y active a activo; entidad_tipo usa INGREDIENTE, PLATO y COMPROBANTE. | Coherencia con Dominio |
 
 ### 4.6 Diccionario de datos
@@ -209,25 +217,25 @@ El diccionario resume el contenido de cada tabla y sus restricciones principales
 
 | Tabla | Contenido | Claves y restricciones |
 |---|---|---|
-| NEGOCIOS | Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio y si envía el resumen diario. | plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto). SG-2, SG-8, AN-4. |
+| NEGOCIOS | Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio, qué avisos están activos y si envía el resumen diario. | plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto); alerta_precio, alerta_margen y alerta_stock verdaderas por defecto. SG-2, SG-8, AN-4. |
 | USUARIOS | Personas que usan Scandalo. El id es el mismo que asigna Supabase Auth; la contraseña nunca se guarda aquí. | email único. consentimiento_at: aceptación de los Términos y la Política de Privacidad. SG-1, SG-7, AN-3. |
 | USUARIO_NEGOCIOS | Membresía de un usuario en un negocio, con su rol. | Único (usuario_id, negocio_id); rol: DUENO, ENCARGADO, COCINERO; al menos un Dueño por negocio. SG-5, SG-6. |
 | INVITACIONES | Invitaciones del Dueño a nuevos usuarios por correo (plan avanzado). | estado: PENDIENTE, ACEPTADA, VENCIDA, CANCELADA; vence a los 7 días; hasta 5 usuarios por local. SG-6. |
 | INTENTOS_INGRESO | Intentos fallidos de ingreso con correo y contraseña, por correo (tabla técnica, sin clase de dominio). | email único; al quinto intento fallido seguido, bloqueado_hasta = ahora + 15 minutos; un ingreso correcto reinicia el contador. SG-3.1. |
 | ALERTAS | Avisos generados por el sistema, con enlace a la entidad que los originó. | tipo: AUMENTO_PRECIO, MARGEN_EN_RIESGO, STOCK_BAJO, OCR_PENDIENTE; severidad: INFO, WARNING, CRITICAL; entidad_tipo: INGREDIENTE, PLATO, COMPROBANTE; usuario_id nulo = para todos los roles habilitados. AN-1 a AN-5. |
 | TAREAS_OCR | Cola de lectura: una fila por archivo subido, que consume el servicio OCR. | tipo: COMPROBANTE, MENU; estado: PENDIENTE, EN_PROCESO, TERMINADA, ERROR; hasta 3 intentos; índice por (estado, created_at). ID-2, PC-6. |
-| PROVEEDORES | Proveedores de cada negocio. | Un proveedor con comprobantes no se borra: se desactiva. PP-1, PP-4. |
+| PROVEEDORES | Proveedores de cada negocio. | Un proveedor con comprobantes no se borra: se desactiva; rubro (texto libre) y observaciones opcionales. PP-1, PP-4. |
 | PROVEEDORES_INGREDIENTES | Qué ingredientes vende cada proveedor (relación muchos a muchos). | Único (proveedor_id, ingrediente_id); se completa sola al confirmar comprobantes. PP-2. |
 | COMPROBANTES | Facturas y remitos (antes FACTURAS), cargados con foto o a mano. | tipo: FACTURA, REMITO; estado: EN_PROCESO, POR_REVISAR, CONFIRMADO, CON_ERROR, ANULADO; origen: OCR, MANUAL; único (negocio, proveedor, tipo, número) entre los confirmados. ID-1 a ID-5, PP-5. |
 | COMPROBANTE_ITEMS | Renglones leídos de cada comprobante, vinculados a un ingrediente al revisarlo. | ingrediente_id nulo hasta la revisión; dudoso marca los campos a controlar. Se borran con su comprobante. ID-3. |
 | HISTORIAL_PRECIOS | Cada precio que tuvo un ingrediente, con su origen. | origen: FACTURA, AJUSTE_MANUAL; anulado = true cuando se anula el comprobante (el costo vuelve al anterior). IN-2, IN-3, ID-5, RNF-12. |
-| INGREDIENTES | Insumos del negocio con su costo vigente y su stock. | Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; no se borra si está en una receta. IN-1, IN-4. |
-| PLATOS | Platos de la carta con el resultado del escandallo. | Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta opcional. PC-1, PC-3, PC-5. |
+| INGREDIENTES | Insumos del negocio con su costo vigente y su stock. | Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; categoria: CARNES, PESCADOS, LACTEOS, VERDURAS, HUEVOS, ACEITES, DESPENSA, BEBIDAS, OTROS (por defecto); no se borra si está en una receta. IN-1, IN-4. |
+| PLATOS | Platos de la carta con el resultado del escandallo. | Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta y ruta_foto opcionales; activo verdadero por defecto; categoria: ENTRADAS, PRINCIPALES, GUARNICIONES, POSTRES, BEBIDAS, OTROS (por defecto). PC-1, PC-3, PC-5. |
 | PLATO_ITEMS | Renglones de la receta (escandallo) de cada plato. | cantidad_bruta > 0; merma entre 0 y 99; unidad convertible a la del ingrediente. Se borran con su plato. PC-2, IN-7. |
 | HISTORIAL_COSTOS_PLATO | Foto del costo y del margen de un plato cada vez que se recalcula. | Solo se agregan filas. Alimenta la evolución de costos y márgenes. RD-2. |
 | VENTAS | Unidades vendidas de cada plato en el día (plan avanzado). | cantidad > 0; cada venta genera las salidas de stock de su receta. IN-5. |
 | MOVIMIENTOS_STOCK | Entradas, salidas y ajustes de stock, con el stock que dejó cada uno. | tipo: ENTRADA_COMPRA, SALIDA_VENTA, AJUSTE_MERMA, AJUSTE_RECUENTO, REVERSION_COMPRA; un origen (comprobante, venta o motivo). IN-4, IN-6, RNF-12. |
-| PEDIDOS_PROVEEDOR | Pedidos de reposición a proveedores (plan avanzado). | estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador. PP-3 a PP-5. |
+| PEDIDOS_PROVEEDOR | Pedidos de reposición a proveedores (plan avanzado). | estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador; forma_pago: EFECTIVO, TRANSFERENCIA, CUENTA_CORRIENTE, OTRA; fecha_entrega, forma_pago y observaciones opcionales. PP-3 a PP-5. |
 | PEDIDO_ITEMS | Renglones de cada pedido, con lo pedido y lo recibido. | cantidad_solicitada > 0; cantidad_recibida nula hasta la recepción. Se borran con su pedido. PP-3, PP-5. |
 
 ### 4.7 Integridad y rendimiento

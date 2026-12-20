@@ -259,7 +259,8 @@ def construir(DocScandalo):
               "subieron, bajaron o siguen igual en los últimos 30 días, y cuáles aumentaron más.")
     d.subseccion("7.1 Agregar o editar un insumo")
     pasos(["Tocar **+ Nuevo insumo** (arriba) o **Nuevo insumo** en «Carga manual» (abajo).",
-           "Completar el nombre, la categoría, la unidad (kg, g, L, ml o unidad) y el precio.",
+           "Completar el nombre, la categoría (carnes, pescados, lácteos, verduras, huevos, aceites, despensa, bebidas "
+           "u otros), la unidad (kg, g, L, ml o unidad) y el precio.",
            "En el plan avanzado, indicar también el stock mínimo y el stock deseado, que se usan para sugerir "
            "pedidos.",
            "Guardar."])
@@ -288,13 +289,16 @@ def construir(DocScandalo):
               "filtran por categoría y la columna derecha destaca los platos con menor y mayor margen.")
     d.subseccion("8.1 Crear un plato")
     pasos(["Tocar **+ Nuevo plato** o «Nuevo plato» al pie de la lista.",
-           "Escribir el nombre, elegir la categoría e indicar cuántas porciones rinde la receta.",
+           "Escribir el nombre, elegir la categoría e indicar cuántas porciones rinde la receta. La foto es opcional "
+           "(JPG o PNG de hasta 10 MB).",
            "Indicar el margen objetivo, entre 0% y 95% (el Dueño).",
            "Agregar los insumos con **+ Agregar insumo**: para cada uno, la cantidad bruta (la que se compra, "
            "antes de limpiar o cocinar) y, si se quiere, el porcentaje de merma.",
            "Tocar **Guardar cambios**."])
     d.parrafo("Las cantidades pueden cargarse en otra unidad que la del insumo (por ejemplo, gramos de un insumo "
               "que se compra por kilo): Scandalo hace la conversión.")
+    d.parrafo("Un plato que sale de la carta se puede marcar como inactivo: conserva su receta y su historial, "
+              "pero deja de generar alertas y no aparece en las ventas del día.")
     d.subseccion("8.2 Leer el escandallo")
     fig("plato-escandallo-screen", "Escandallo de un plato.")
     d.parrafo("Arriba se ven cuatro datos: el **costo por porción**, con su variación de los últimos 30 días; el "
@@ -327,7 +331,7 @@ def construir(DocScandalo):
     d.seccion("9. Proveedores y pedidos")
     d.subseccion("9.1 Proveedores")
     d.parrafo("En **Proveedores** se cargan la razón social, el CUIT, el teléfono de WhatsApp y el correo de cada "
-              "proveedor. No hace falta cargarlos de antemano: al confirmar una factura de un proveedor nuevo, se "
+              "proveedor. También se pueden anotar su rubro y observaciones, como los días de reparto. No hace falta cargarlos de antemano: al confirmar una factura de un proveedor nuevo, se "
               "crea con los datos leídos. Scandalo también registra qué insumos compra el negocio a cada uno. Un "
               "proveedor con comprobantes no se elimina, se desactiva.")
     fig("proveedores-screen", "Proveedores.")
@@ -373,7 +377,8 @@ def construir(DocScandalo):
               "resuelta; «Marcar todas leídas» limpia la bandeja de una vez. El recuadro «Resumen» cuenta las "
               "alertas de cada severidad.")
     d.subseccion("10.2 Configurar las alertas (Dueño)")
-    d.parrafo("En «Configurar alertas» se activa o desactiva cada tipo de aviso, se cambia el porcentaje de "
+    d.parrafo("En «Configurar alertas» se activa o desactiva cada tipo de aviso (los de comprobantes están siempre "
+              "activos), se cambia el porcentaje de "
               "aumento que dispara la alerta y se activa el **resumen diario por correo**, que llega todos los "
               "días con las alertas más importantes. Cada usuario puede dejar de recibir ese correo desde su "
               "perfil.")

@@ -126,7 +126,7 @@ RF = {
     "PP": [
         ("PP-1", "Proveedores",
          "El sistema deberá permitir dar de alta, modificar y desactivar proveedores con razón social, CUIT, "
-         "teléfono de WhatsApp y correo para pedidos. También se crean desde la revisión de un comprobante. Un "
+         "teléfono de WhatsApp, correo para pedidos, rubro y observaciones (los dos últimos, opcionales). También se crean desde la revisión de un comprobante. Un "
          "proveedor con comprobantes no se elimina: se desactiva."),
         ("PP-2", "Ingredientes por proveedor",
          "El sistema deberá registrar qué ingredientes provee cada proveedor; la relación se completa sola al "
@@ -134,10 +134,13 @@ RF = {
         ("PP-3", "Armado de pedido (plan avanzado)",
          "El sistema deberá sugerir, para el proveedor elegido, los ingredientes con stock por debajo del mínimo y "
          "una cantidad igual al stock deseado menos el actual, con el último precio pagado como precio estimado. El "
-         "usuario puede agregar, quitar o modificar ítems. El pedido queda en estado Borrador."),
+         "usuario puede agregar, quitar o modificar ítems, e indicar la fecha de entrega, la forma de pago (efectivo, "
+         "transferencia, cuenta corriente u otra) y observaciones, que son opcionales. El pedido queda en estado "
+         "Borrador."),
         ("PP-4", "Envío de pedido (plan avanzado)",
          "El sistema deberá enviar el pedido por WhatsApp (abre un enlace wa.me con el mensaje armado, que el "
-         "usuario envía desde su propia cuenta) o por correo al proveedor. El pedido pasa a Enviado con la fecha y "
+         "usuario envía desde su propia cuenta) o por correo al proveedor. El mensaje incluye los ítems y, si se "
+         "cargaron, la entrega, la forma de pago y las observaciones. El pedido pasa a Enviado con la fecha y "
          "el canal.\n"
          "PP-4.1 Proveedor sin teléfono o sin correo: se pide completar el dato antes de enviar.\n"
          "PP-4.2 Falla el envío del correo: mensaje “No pudimos enviar el correo. Probá de nuevo o usá WhatsApp.” "
@@ -148,9 +151,11 @@ RF = {
     ],
     "IN": [
         ("IN-1", "Ingredientes",
-         "El sistema deberá permitir dar de alta, modificar y eliminar ingredientes con nombre, unidad de medida "
-         "(kg, g, L, ml o unidad), costo unitario, stock mínimo y stock deseado. Un ingrediente usado en algún plato "
-         "no se elimina: se avisa en qué platos está."),
+         "El sistema deberá permitir dar de alta, modificar y eliminar ingredientes con nombre, categoría (carnes, "
+         "pescados, lácteos, verduras, huevos, aceites, despensa, bebidas u otros), unidad de medida (kg, g, L, ml "
+         "o unidad), costo unitario, stock mínimo y stock deseado. Un ingrediente usado en algún plato "
+         "no se elimina: se avisa en qué platos está. El listado se filtra por categoría; si no se elige una, queda "
+         "en otros."),
         ("IN-2", "Costo unitario vigente",
          "El costo unitario deberá actualizarse con el último precio de cada factura confirmada. Si el usuario lo "
          "modifica a mano, el cambio queda en el historial como ajuste manual."),
@@ -172,8 +177,11 @@ RF = {
     ],
     "PC": [
         ("PC-1", "Platos",
-         "El sistema deberá permitir dar de alta, modificar y eliminar platos con nombre, rendimiento en porciones, "
-         "margen objetivo (entre 0% y 95%) y precio de carta (opcional)."),
+         "El sistema deberá permitir dar de alta, modificar y eliminar platos con nombre, categoría (entradas, platos "
+         "principales, guarniciones, postres, bebidas u otros), rendimiento en porciones, margen objetivo (entre 0% "
+         "y 95%), precio de carta (opcional) y foto (opcional, JPG o PNG de hasta 10 MB). Un plato puede marcarse "
+         "como inactivo cuando sale de la carta: conserva su receta y su historial, pero no genera alertas ni se "
+         "ofrece en las ventas del día. El listado se filtra por categoría."),
         ("PC-2", "Escandallo",
          "El sistema deberá permitir armar la receta agregando ingredientes con su cantidad bruta (mayor que cero) y "
          "el porcentaje de merma (entre 0% y 99%), y mostrar el costo de cada ítem mientras se carga."),
@@ -215,8 +223,9 @@ RF = {
          "El sistema deberá enviar una vez por día, al Dueño y a los Encargados, un correo con las alertas críticas "
          "nuevas. Cada usuario puede desactivarlo."),
         ("AN-4", "Configuración",
-         "El Dueño podrá modificar el umbral de aumento de precio y activar o desactivar el resumen por correo del "
-         "negocio."),
+         "El Dueño podrá modificar el umbral de aumento de precio, activar o desactivar los avisos de aumento de "
+         "precio, de margen en riesgo y de stock bajo (activos por defecto) y activar o desactivar el resumen por "
+         "correo del negocio. Los avisos de comprobantes están siempre activos."),
         ("AN-5", "Alertas por rol",
          "El Cocinero no recibe alertas de precios ni de márgenes; el Encargado recibe todas, salvo las de margen."),
     ],
@@ -431,7 +440,8 @@ ESPECIFICACIONES = [
         ("Precondiciones", "Proveedor con ingredientes asociados."),
         ("Flujo principal", "1. El usuario toca “Nuevo pedido” y elige el proveedor.\n2. El sistema propone los "
                             "ingredientes con stock bajo y la cantidad sugerida, con el último precio.\n3. El usuario "
-                            "ajusta cantidades o agrega ítems.\n4. Toca “Guardar” y el pedido queda en Borrador "
+                            "ajusta cantidades o agrega ítems, y completa la entrega, el pago y las "
+                            "observaciones si hace falta.\n4. Toca “Guardar” y el pedido queda en Borrador "
                             "con el total estimado."),
         ("Subflujos", "S-1 Sin ingredientes con stock bajo: el pedido empieza vacío."),
         ("Excepciones", "E-1 Cantidad cero o negativa: no se acepta."),
@@ -444,7 +454,8 @@ ESPECIFICACIONES = [
         ("Resumen", "El usuario elige WhatsApp o correo; el sistema arma el mensaje y lo envía o abre WhatsApp."),
         ("Precondiciones", "Pedido en Borrador."),
         ("Flujo principal", "1. El usuario toca “Enviar” y elige el canal (S-1 o S-2).\n2. El sistema arma el "
-                            "mensaje con los ítems, las cantidades y los datos del negocio.\n3. Envía el pedido y lo "
+                            "mensaje con los ítems, las cantidades, la entrega, el pago, las "
+                            "observaciones y los datos del negocio.\n3. Envía el pedido y lo "
                             "pasa a Enviado con la fecha y el canal."),
         ("Subflujos", "S-1 WhatsApp: se abre WhatsApp con el mensaje escrito y el usuario lo envía desde su "
                       "cuenta.\nS-2 Correo: el sistema lo envía al correo del proveedor."),
@@ -459,7 +470,7 @@ ESPECIFICACIONES = [
                     "el costo por porción y el precio sugerido."),
         ("Precondiciones", "Ingredientes cargados con costo vigente."),
         ("Flujo principal", "1. El usuario toca “Nuevo plato” (o abre uno existente).\n2. Completa nombre, "
-                            "porciones y margen objetivo.\n3. Agrega cada ingrediente con cantidad bruta y merma; el "
+                            "categoría, porciones y margen objetivo, y suma una foto si quiere.\n3. Agrega cada ingrediente con cantidad bruta y merma; el "
                             "sistema muestra el costo de cada ítem.\n4. Toca “Guardar”.\n5. El sistema calcula y "
                             "guarda el costo, el costo por porción y el precio sugerido (PC-3)."),
         ("Subflujos", "S-1 Ingrediente inexistente: se crea en el momento (CU-17).\nS-2 Precio de carta: el Dueño "

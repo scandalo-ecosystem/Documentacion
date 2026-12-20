@@ -30,6 +30,8 @@ El documento tiene 45 páginas. El 2026-12-14, por la decisión de Arquitectura,
 | Nuevo atributo **`precio_carta`** del plato, que no está en el DER de la propuesta técnica | Calcular el margen solo con el precio sugerido | Sin él no hay margen real ni alerta de margen en riesgo. Se incorpora en Diseño | Usuario (2026-12-14) |
 | El cobro de la suscripción queda **fuera de la aplicación** | Pasarela de pago integrada | Simplifica el alcance; queda como requisito futuro | Usuario (2026-12-14) |
 | Exportación de reportes a **Excel** (plan avanzado) | PDF; CSV | Es la herramienta que hoy usan los locales | Usuario (2026-12-14) |
+| PP-1, PP-3, PP-4, IN-1, PC-1 y AN-4 (y CU-14, CU-15, CU-21) suman categoría, foto, plato inactivo, rubro y observaciones del proveedor, entrega, pago y observaciones del pedido, y avisos por tipo | Sacarlos de las pantallas | Coherencia con Figma y el Manual; ver Diseño | Usuario (2026-12-20) |
+| Un plato inactivo conserva receta e historial, no genera alertas ni se ofrece en las ventas del día | — | La pantalla muestra «Activo» y faltaba definir qué implica | Propuesta, a confirmar |
 
 ## 3. Datos y supuestos clave
 

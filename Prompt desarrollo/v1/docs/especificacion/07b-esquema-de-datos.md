@@ -6,7 +6,7 @@ Exportado de `etapas/diseno.py`, la misma fuente que dibuja el diagrama de datos
 
 ### NEGOCIOS
 
-Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio y si envía el resumen diario.
+Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio, qué avisos están activos y si envía el resumen diario.
 
 | Clave | Columna | Tipo | Nueva |
 |---|---|---|---|
@@ -18,9 +18,12 @@ Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de au
 |  | `plan` | `varchar(10)` | sí |
 |  | `umbral_aumento_pct` | `numeric(5,2)` | sí |
 |  | `resumen_diario` | `boolean` | sí |
+|  | `alerta_precio` | `boolean` | sí |
+|  | `alerta_margen` | `boolean` | sí |
+|  | `alerta_stock` | `boolean` | sí |
 |  | `created_at` | `timestamptz` | sí |
 
-**Restricciones:** plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto). SG-2, SG-8, AN-4.
+**Restricciones:** plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto); alerta_precio, alerta_margen y alerta_stock verdaderas por defecto. SG-2, SG-8, AN-4.
 
 ### USUARIOS
 
@@ -144,9 +147,11 @@ Proveedores de cada negocio.
 |  | `cuit` | `varchar(13)` | sí |
 |  | `telefono_whatsapp` | `varchar(20)` |  |
 |  | `email_pedidos` | `varchar(254)` |  |
+|  | `rubro` | `varchar(60)` | sí |
+|  | `observaciones` | `varchar(300)` | sí |
 |  | `activo` | `boolean` | sí |
 
-**Restricciones:** Un proveedor con comprobantes no se borra: se desactiva. PP-1, PP-4.
+**Restricciones:** Un proveedor con comprobantes no se borra: se desactiva; rubro (texto libre) y observaciones opcionales. PP-1, PP-4.
 
 ### PROVEEDORES_INGREDIENTES
 
@@ -231,13 +236,14 @@ Insumos del negocio con su costo vigente y su stock.
 | PK | `id` | `uuid` |  |
 | FK | `negocio_id` | `uuid` |  |
 |  | `nombre` | `varchar(120)` |  |
+|  | `categoria` | `varchar(20)` | sí |
 |  | `unidad_medida` | `varchar(6)` |  |
 |  | `costo_unitario_actual` | `numeric(14,2)` |  |
 |  | `stock_actual` | `numeric(12,3)` |  |
 |  | `stock_minimo` | `numeric(12,3)` |  |
 |  | `stock_deseado_optimo` | `numeric(12,3)` |  |
 
-**Restricciones:** Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; no se borra si está en una receta. IN-1, IN-4.
+**Restricciones:** Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; categoria: CARNES, PESCADOS, LACTEOS, VERDURAS, HUEVOS, ACEITES, DESPENSA, BEBIDAS, OTROS (por defecto); no se borra si está en una receta. IN-1, IN-4.
 
 ### PLATOS
 
@@ -248,13 +254,16 @@ Platos de la carta con el resultado del escandallo.
 | PK | `id` | `uuid` |  |
 | FK | `negocio_id` | `uuid` |  |
 |  | `nombre` | `varchar(120)` |  |
+|  | `categoria` | `varchar(20)` | sí |
+|  | `activo` | `boolean` | sí |
+|  | `ruta_foto` | `text` | sí |
 |  | `rendimiento_porciones` | `integer` |  |
 |  | `costo_base_calculado` | `numeric(14,2)` |  |
 |  | `margen_objetivo_pct` | `numeric(5,2)` |  |
 |  | `precio_venta_sugerido` | `numeric(14,2)` |  |
 |  | `precio_carta` | `numeric(14,2)` | sí |
 
-**Restricciones:** Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta opcional. PC-1, PC-3, PC-5.
+**Restricciones:** Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta y ruta_foto opcionales; activo verdadero por defecto; categoria: ENTRADAS, PRINCIPALES, GUARNICIONES, POSTRES, BEBIDAS, OTROS (por defecto). PC-1, PC-3, PC-5.
 
 ### PLATO_ITEMS
 
@@ -337,12 +346,15 @@ Pedidos de reposición a proveedores (plan avanzado).
 |  | `estado` | `varchar(10)` |  |
 |  | `canal_envio` | `varchar(8)` |  |
 |  | `total_estimado` | `numeric(14,2)` |  |
+|  | `fecha_entrega` | `date` | sí |
+|  | `forma_pago` | `varchar(20)` | sí |
+|  | `observaciones` | `varchar(300)` | sí |
 |  | `fecha_envio` | `timestamptz` | sí |
 |  | `fecha_recepcion` | `timestamptz` | sí |
 | FK | `creado_por` | `uuid` | sí |
 |  | `created_at` | `timestamptz` | sí |
 
-**Restricciones:** estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador. PP-3 a PP-5.
+**Restricciones:** estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador; forma_pago: EFECTIVO, TRANSFERENCIA, CUENTA_CORRIENTE, OTRA; fecha_entrega, forma_pago y observaciones opcionales. PP-3 a PP-5.
 
 ### PEDIDO_ITEMS
 
@@ -367,12 +379,15 @@ Renglones de cada pedido, con lo pedido y lo recibido.
 | Plan | BASICO, AVANZADO |
 | EstadoInvitacion | PENDIENTE, ACEPTADA, VENCIDA, CANCELADA |
 | UnidadMedida | KG, G, L, ML, UNIDAD |
+| CategoriaIngrediente | CARNES, PESCADOS, LACTEOS, VERDURAS, HUEVOS, ACEITES, DESPENSA, BEBIDAS, OTROS |
+| CategoriaPlato | ENTRADAS, PRINCIPALES, GUARNICIONES, POSTRES, BEBIDAS, OTROS |
 | TipoComprobante | FACTURA, REMITO |
 | EstadoComprobante | EN_PROCESO, POR_REVISAR, CONFIRMADO, CON_ERROR, ANULADO |
 | EstadoTarea | PENDIENTE, EN_PROCESO, TERMINADA, ERROR |
 | OrigenPrecio | FACTURA, AJUSTE_MANUAL |
 | EstadoPedido | BORRADOR, ENVIADO, COMPLETADO |
 | CanalEnvio | WHATSAPP, EMAIL |
+| FormaPago | EFECTIVO, TRANSFERENCIA, CUENTA_CORRIENTE, OTRA |
 | TipoMovimiento | ENTRADA_COMPRA, SALIDA_VENTA, AJUSTE_MERMA, AJUSTE_RECUENTO, REVERSION_COMPRA |
 | TipoAlerta | AUMENTO_PRECIO, MARGEN_EN_RIESGO, STOCK_BAJO, OCR_PENDIENTE |
 | Severidad | INFO, WARNING, CRITICAL |

@@ -40,9 +40,11 @@ TABLAS = {
         ID, ("", "nombre", "varchar(120)", False), ("", "tipo_rubro", "varchar(20)", False),
         ("", "cuit_rut", "varchar(13)", False), ("", "moneda_defecto", "char(3)", False),
         ("", "plan", "varchar(10)", True), ("", "umbral_aumento_pct", P, True), ("", "resumen_diario", "boolean", True),
-        ("", "created_at", TS, True)],
-        "Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio y si envía el "
-        "resumen diario.", "plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto). SG-2, SG-8, AN-4."),
+        ("", "alerta_precio", "boolean", True), ("", "alerta_margen", "boolean", True),
+        ("", "alerta_stock", "boolean", True), ("", "created_at", TS, True)],
+        "Cada local gastronómico (inquilino). Guarda el plan contratado, el umbral de aumento de precio, qué avisos "
+        "están activos y si envía el resumen diario.", "plan: BASICO, AVANZADO; umbral entre 0 y 100 (5 por defecto); alerta_precio, "
+        "alerta_margen y alerta_stock verdaderas por defecto. SG-2, SG-8, AN-4."),
     "USUARIOS": ("Identidad y acceso", False, [
         ("PK", "id", "uuid", False), ("UQ", "email", "varchar(254)", False), ("", "nombre", "varchar(120)", False),
         ("", "foto_url", "text", True), ("", "consentimiento_at", TS, True), ("", "recibe_resumen", "boolean", True),
@@ -78,8 +80,10 @@ TABLAS = {
     "PROVEEDORES": ("Compras y proveedores", False, [
         ID, NEG, ("", "razon_social", "varchar(150)", False), ("", "cuit", "varchar(13)", True),
         ("", "telefono_whatsapp", "varchar(20)", False), ("", "email_pedidos", "varchar(254)", False),
+        ("", "rubro", "varchar(60)", True), ("", "observaciones", "varchar(300)", True),
         ("", "activo", "boolean", True)],
-        "Proveedores de cada negocio.", "Un proveedor con comprobantes no se borra: se desactiva. PP-1, PP-4."),
+        "Proveedores de cada negocio.", "Un proveedor con comprobantes no se borra: se desactiva; rubro (texto libre) y "
+        "observaciones opcionales. PP-1, PP-4."),
     "PROVEEDORES_INGREDIENTES": ("Compras y proveedores", False, [
         ID, ("FK", "proveedor_id", "uuid", True), ("FK", "ingrediente_id", "uuid", False),
         ("", "activo", "boolean", True)],
@@ -119,17 +123,22 @@ TABLAS = {
         "anterior). IN-2, IN-3, ID-5, RNF-12."),
     # ---------------- Costeo
     "INGREDIENTES": ("Costeo", False, [
-        ID, NEG, ("", "nombre", "varchar(120)", False), ("", "unidad_medida", "varchar(6)", False),
+        ID, NEG, ("", "nombre", "varchar(120)", False), ("", "categoria", "varchar(20)", True),
+        ("", "unidad_medida", "varchar(6)", False),
         ("", "costo_unitario_actual", M, False), ("", "stock_actual", Q, False), ("", "stock_minimo", Q, False),
         ("", "stock_deseado_optimo", Q, False)],
         "Insumos del negocio con su costo vigente y su stock.",
-        "Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; no se borra si está en una receta. IN-1, IN-4."),
+        "Único (negocio_id, nombre); unidad: KG, G, L, ML, UNIDAD; categoria: CARNES, PESCADOS, LACTEOS, VERDURAS, H"
+        "UEVOS, ACEITES, DESPENSA, BEBIDAS, OTROS (por defecto); no se borra si está en una receta. IN-1, IN-4."),
     "PLATOS": ("Costeo", False, [
-        ID, NEG, ("", "nombre", "varchar(120)", False), ("", "rendimiento_porciones", "integer", False),
+        ID, NEG, ("", "nombre", "varchar(120)", False), ("", "categoria", "varchar(20)", True),
+        ("", "activo", "boolean", True), ("", "ruta_foto", "text", True), ("", "rendimiento_porciones", "integer", False),
         ("", "costo_base_calculado", M, False), ("", "margen_objetivo_pct", P, False),
         ("", "precio_venta_sugerido", M, False), ("", "precio_carta", M, True)],
         "Platos de la carta con el resultado del escandallo.",
-        "Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta opcional. PC-1, PC-3, PC-5."),
+        "Único (negocio_id, nombre); rendimiento > 0; margen entre 0 y 95; precio_carta y ruta_foto "
+        "opcionales; activo verdadero por defecto; categoria: ENTRADAS, PRINCIPALES, GUARNICIONES, POSTRES, BEBIDAS, OTROS "
+        "(por defecto). PC-1, PC-3, PC-5."),
     "PLATO_ITEMS": ("Costeo", False, [
         ID, ("FK", "plato_id", "uuid", True), ("FK", "ingrediente_id", "uuid", False),
         ("", "cantidad_bruta", Q, False), ("", "unidad", "varchar(6)", True), ("", "porcentaje_merma", P, False),
@@ -158,10 +167,13 @@ TABLAS = {
         "(comprobante, venta o motivo). IN-4, IN-6, RNF-12."),
     "PEDIDOS_PROVEEDOR": ("Inventario y reabastecimiento", False, [
         ID, NEG, ("FK", "proveedor_id", "uuid", False), ("", "estado", "varchar(10)", False),
-        ("", "canal_envio", "varchar(8)", False), ("", "total_estimado", M, False), ("", "fecha_envio", TS, True),
+        ("", "canal_envio", "varchar(8)", False), ("", "total_estimado", M, False), ("", "fecha_entrega", "date", True),
+        ("", "forma_pago", "varchar(20)", True), ("", "observaciones", "varchar(300)", True), ("", "fecha_envio", TS, True),
         ("", "fecha_recepcion", TS, True), ("FK", "creado_por", "uuid", True), ("", "created_at", TS, True)],
         "Pedidos de reposición a proveedores (plan avanzado).",
-        "estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador. PP-3 a PP-5."),
+        "estado: BORRADOR, ENVIADO, COMPLETADO; canal: WHATSAPP, EMAIL, nulo mientras es borrador; "
+        "forma_pago: EFECTIVO, TRANSFERENCIA, CUENTA_CORRIENTE, OTRA; fecha_entrega, forma_pago y observaciones "
+        "opcionales. PP-3 a PP-5."),
     "PEDIDO_ITEMS": ("Inventario y reabastecimiento", False, [
         ID, ("FK", "pedido_id", "uuid", False), ("FK", "ingrediente_id", "uuid", False),
         ("", "cantidad_solicitada", Q, False), ("", "cantidad_recibida", Q, False),
@@ -188,13 +200,21 @@ CAMBIOS = [
      "IN-5, RNF-12"),
     ("HISTORIAL_COSTOS_PLATO (nueva)", "Sin una foto de cada recálculo no puede mostrarse la evolución del costo y "
      "del margen de los platos.", "RD-2"),
+    ("INGREDIENTES.categoria, PLATOS.categoria", "Las pantallas de Insumos y Menú filtran por categoría, y Facturas "
+     "resume el gasto del mes por categoría.", "IN-1, PC-1"),
+    ("PLATOS.activo, ruta_foto", "Un plato puede salir de la carta sin perder su receta ni su historial, y se "
+     "reconoce por su foto.", "PC-1"),
     ("PLATOS.precio_carta", "Margen real y alerta de margen en riesgo se calculan contra el precio de carta.",
      "PC-1, PC-3, PC-5, AN-1"),
     ("NEGOCIOS.plan, umbral_aumento_pct, resumen_diario", "Habilitar funciones por plan y configurar las alertas del "
      "negocio.", "SG-8, AN-4"),
+    ("NEGOCIOS.alerta_precio, alerta_margen, alerta_stock", "El Dueño activa o desactiva cada tipo de aviso.",
+     "AN-4"),
     ("USUARIOS.foto_url, consentimiento_at, recibe_resumen", "Datos de Google, prueba del consentimiento y baja "
      "individual del resumen por correo.", "SG-1, RNF-06, AN-3"),
     ("PROVEEDORES.cuit, activo", "El proveedor se identifica por CUIT y se desactiva en lugar de borrarse.", "PP-1"),
+    ("PROVEEDORES.rubro, observaciones", "Qué vende cada proveedor y datos útiles para comprarle, como los días de "
+     "reparto.", "PP-1"),
     ("HISTORIAL_PRECIOS.origen, usuario_id, anulado", "Distinguir ajustes manuales y poder volver al costo anterior "
      "al anular.", "IN-2, ID-5"),
     ("PLATO_ITEMS.unidad", "La receta puede expresarse en otra unidad que el ingrediente (g y kg, ml y L).", "IN-7"),
@@ -202,6 +222,8 @@ CAMBIOS = [
      "recuentos físicos y reversión por anulación.", "IN-6, ID-5, RNF-12"),
     ("PEDIDOS_PROVEEDOR.fecha_envio, fecha_recepcion, creado_por", "Registrar cuándo y cómo avanzó el pedido.",
      "PP-4, PP-5"),
+    ("PEDIDOS_PROVEEDOR.fecha_entrega, forma_pago, observaciones", "Son datos del pedido que viajan en el mensaje al "
+     "proveedor.", "PP-3, PP-4"),
     ("Nombres corregidos", "PLATO_ITEMS.receta_id pasa a plato_id, provedor_id a proveedor_id y active a activo; "
      "entidad_tipo usa INGREDIENTE, PLATO y COMPROBANTE.", "Coherencia con Dominio"),
 ]
@@ -237,12 +259,16 @@ ENUMS = [
     ("Plan", ["BASICO", "AVANZADO"]),
     ("EstadoInvitacion", ["PENDIENTE", "ACEPTADA", "VENCIDA", "CANCELADA"]),
     ("UnidadMedida", ["KG", "G", "L", "ML", "UNIDAD"]),
+    ("CategoriaIngrediente", ["CARNES", "PESCADOS", "LACTEOS", "VERDURAS", "HUEVOS",
+                              "ACEITES", "DESPENSA", "BEBIDAS", "OTROS"]),
+    ("CategoriaPlato", ["ENTRADAS", "PRINCIPALES", "GUARNICIONES", "POSTRES", "BEBIDAS", "OTROS"]),
     ("TipoComprobante", ["FACTURA", "REMITO"]),
     ("EstadoComprobante", ["EN_PROCESO", "POR_REVISAR", "CONFIRMADO", "CON_ERROR", "ANULADO"]),
     ("EstadoTarea", ["PENDIENTE", "EN_PROCESO", "TERMINADA", "ERROR"]),
     ("OrigenPrecio", ["FACTURA", "AJUSTE_MANUAL"]),
     ("EstadoPedido", ["BORRADOR", "ENVIADO", "COMPLETADO"]),
     ("CanalEnvio", ["WHATSAPP", "EMAIL"]),
+    ("FormaPago", ["EFECTIVO", "TRANSFERENCIA", "CUENTA_CORRIENTE", "OTRA"]),
     ("TipoMovimiento", ["ENTRADA_COMPRA", "SALIDA_VENTA", "AJUSTE_MERMA", "AJUSTE_RECUENTO", "REVERSION_COMPRA"]),
     ("TipoAlerta", ["AUMENTO_PRECIO", "MARGEN_EN_RIESGO", "STOCK_BAJO", "OCR_PENDIENTE"]),
     ("Severidad", ["INFO", "WARNING", "CRITICAL"]),
@@ -391,7 +417,9 @@ def _figuras(carpeta):
         "mem": dict(titulo="Membresia", attrs=["- id: UUID", "- rol: Rol"], metodos=["+ puede(permiso): boolean"]),
         "neg": dict(titulo="Negocio", attrs=["- id: UUID", "- nombre: String", "- tipoRubro: String",
                                              "- cuit: String", "- monedaDefecto: String", "*- plan: Plan",
-                                             "*- umbralAumentoPct: BigDecimal", "*- resumenDiario: boolean"],
+                                             "*- umbralAumentoPct: BigDecimal", "*- resumenDiario: boolean",
+                                             "*- alertaPrecio: boolean", "*- alertaMargen: boolean",
+                                             "*- alertaStock: boolean"],
                     metodos=["+ habilita(funcion): boolean", "+ cantidadUsuarios(): int"]),
         "inv": dict(titulo="Invitacion", nuevo=True,
                     attrs=["- id: UUID", "- email: String", "- rol: Rol", "- token: String",
@@ -413,6 +441,7 @@ def _figuras(carpeta):
     c = {
         "prov": dict(titulo="Proveedor", attrs=["- id: UUID", "- razonSocial: String", "*- cuit: String",
                                                 "- telefonoWhatsapp: String", "- emailPedidos: String",
+                                                "*- rubro: String", "*- observaciones: String",
                                                 "*- activo: boolean"],
                      metodos=["+ desactivar()", "+ ingredientes(): List"]),
         "ocr": dict(titulo="TareaOcr", attrs=["*- id: UUID", "*- tipoDocumento: String", "*- rutaArchivo: String",
@@ -428,7 +457,8 @@ def _figuras(carpeta):
                      attrs=["- descripcion: String", "- cantidad: BigDecimal", "- unidad: UnidadMedida",
                             "- precioUnitario: BigDecimal", "- dudoso: boolean"],
                      metodos=["+ subtotal(): BigDecimal", "+ vincular(i: Ingrediente)"]),
-        "ing": dict(titulo="Ingrediente", attrs=["- id: UUID", "- nombre: String", "- unidadMedida: UnidadMedida",
+        "ing": dict(titulo="Ingrediente", attrs=["- id: UUID", "- nombre: String", "*- categoria: CategoriaIngrediente",
+                                                 "- unidadMedida: UnidadMedida",
                                                  "- costoUnitarioActual: BigDecimal", "- stockActual: BigDecimal",
                                                  "- stockMinimo: BigDecimal", "- stockDeseadoOptimo: BigDecimal"],
                     metodos=["+ actualizarCosto(precio, origen)", "+ variacion(): BigDecimal",
@@ -436,7 +466,8 @@ def _figuras(carpeta):
         "hp": dict(titulo="PrecioHistorico", attrs=["- precioUnitario: BigDecimal", "- fechaRegistro: Instant",
                                                     "*- origen: OrigenPrecio", "*- anulado: boolean"],
                    metodos=[], sin_vacios=True),
-        "plato": dict(titulo="Plato", attrs=["- id: UUID", "- nombre: String", "- rendimientoPorciones: int",
+        "plato": dict(titulo="Plato", attrs=["- id: UUID", "- nombre: String", "*- categoria: CategoriaPlato",
+                                             "*- activo: boolean", "*- rutaFoto: String", "- rendimientoPorciones: int",
                                              "- costoBaseCalculado: BigDecimal", "- margenObjetivoPct: BigDecimal",
                                              "- precioVentaSugerido: BigDecimal", "*- precioCarta: BigDecimal"],
                       metodos=["+ recalcular()", "+ costoPorPorcion(): BigDecimal", "+ precioSugerido(): BigDecimal",
@@ -464,7 +495,8 @@ def _figuras(carpeta):
     # ---------------------------------------------------------- clases: inventario, pedidos y alertas
     c = {
         "ped": dict(titulo="Pedido", attrs=["- id: UUID", "- estado: EstadoPedido", "- canalEnvio: CanalEnvio",
-                                            "- totalEstimado: BigDecimal", "*- fechaEnvio: Instant",
+                                            "- totalEstimado: BigDecimal", "*- fechaEntrega: LocalDate",
+                                            "*- formaPago: FormaPago", "*- observaciones: String", "*- fechaEnvio: Instant",
                                             "*- fechaRecepcion: Instant"],
                     metodos=["+ sugerirItems()", "+ enviar(canal): String", "+ registrarRecepcion(c)",
                              "+ diferencias(): List<ItemPedido>"]),
@@ -755,7 +787,11 @@ def construir(DocScandalo):
               "en la propuesta no tenía columnas, queda definida como la cola de la sección 2.3.")
     d.figura(F["t_compras"], "Diagrama de datos: compras, proveedores y lectura de comprobantes.")
     d.subseccion("4.4 Costeo, inventario y pedidos")
-    d.parrafo("PLATOS suma precio_carta y PLATO_ITEMS la unidad del renglón, para convertir entre gramos y "
+    d.parrafo("INGREDIENTES y PLATOS suman la categoría con la que se filtran en pantalla, con una lista cerrada "
+              "de valores, igual para todos los negocios. PLATOS guarda además si está activo y la ruta de su foto, "
+              "que se almacena en un bucket privado como los comprobantes. PEDIDOS_PROVEEDOR incorpora la fecha de "
+              "entrega, la forma de pago y las observaciones que viajan en el mensaje. También suman PLATOS el "
+              "precio_carta y PLATO_ITEMS la unidad del renglón, para convertir entre gramos y "
               "kilogramos (IN-7). HISTORIAL_COSTOS_PLATO guarda una fila por recálculo y alimenta el reporte de "
               "evolución (RD-2). VENTAS registra lo vendido en el día, que genera las salidas de stock.")
     d.figura(F["t_costeo"], "Diagrama de datos: costeo, inventario y pedidos.")

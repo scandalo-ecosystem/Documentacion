@@ -179,7 +179,7 @@ La pantalla lista los insumos del negocio con su categoría, unidad, precio actu
 ### 7.1 Agregar o editar un insumo
 
 - **1.** Tocar **+ Nuevo insumo** (arriba) o **Nuevo insumo** en «Carga manual» (abajo).
-- **2.** Completar el nombre, la categoría, la unidad (kg, g, L, ml o unidad) y el precio.
+- **2.** Completar el nombre, la categoría (carnes, pescados, lácteos, verduras, huevos, aceites, despensa, bebidas u otros), la unidad (kg, g, L, ml o unidad) y el precio.
 - **3.** En el plan avanzado, indicar también el stock mínimo y el stock deseado, que se usan para sugerir pedidos.
 - **4.** Guardar.
 
@@ -208,12 +208,14 @@ El Menú muestra los platos como tarjetas con su categoría, estado, costo, prec
 ### 8.1 Crear un plato
 
 - **1.** Tocar **+ Nuevo plato** o «Nuevo plato» al pie de la lista.
-- **2.** Escribir el nombre, elegir la categoría e indicar cuántas porciones rinde la receta.
+- **2.** Escribir el nombre, elegir la categoría e indicar cuántas porciones rinde la receta. La foto es opcional (JPG o PNG de hasta 10 MB).
 - **3.** Indicar el margen objetivo, entre 0% y 95% (el Dueño).
 - **4.** Agregar los insumos con **+ Agregar insumo**: para cada uno, la cantidad bruta (la que se compra, antes de limpiar o cocinar) y, si se quiere, el porcentaje de merma.
 - **5.** Tocar **Guardar cambios**.
 
 Las cantidades pueden cargarse en otra unidad que la del insumo (por ejemplo, gramos de un insumo que se compra por kilo): Scandalo hace la conversión.
+
+Un plato que sale de la carta se puede marcar como inactivo: conserva su receta y su historial, pero deja de generar alertas y no aparece en las ventas del día.
 
 ### 8.2 Leer el escandallo
 
@@ -250,7 +252,7 @@ Los usuarios con rol Cocinero ven las recetas con sus insumos y cantidades, sin 
 
 ### 9.1 Proveedores
 
-En **Proveedores** se cargan la razón social, el CUIT, el teléfono de WhatsApp y el correo de cada proveedor. No hace falta cargarlos de antemano: al confirmar una factura de un proveedor nuevo, se crea con los datos leídos. Scandalo también registra qué insumos compra el negocio a cada uno. Un proveedor con comprobantes no se elimina, se desactiva.
+En **Proveedores** se cargan la razón social, el CUIT, el teléfono de WhatsApp y el correo de cada proveedor. También se pueden anotar su rubro y observaciones, como los días de reparto. No hace falta cargarlos de antemano: al confirmar una factura de un proveedor nuevo, se crea con los datos leídos. Scandalo también registra qué insumos compra el negocio a cada uno. Un proveedor con comprobantes no se elimina, se desactiva.
 
 ![Figura 11](figuras/09-manual-de-usuario/figura-11.png)
 
@@ -300,7 +302,7 @@ Las pestañas filtran por estado y severidad. Una alerta se puede marcar como le
 
 ### 10.2 Configurar las alertas (Dueño)
 
-En «Configurar alertas» se activa o desactiva cada tipo de aviso, se cambia el porcentaje de aumento que dispara la alerta y se activa el **resumen diario por correo**, que llega todos los días con las alertas más importantes. Cada usuario puede dejar de recibir ese correo desde su perfil.
+En «Configurar alertas» se activa o desactiva cada tipo de aviso (los de comprobantes están siempre activos), se cambia el porcentaje de aumento que dispara la alerta y se activa el **resumen diario por correo**, que llega todos los días con las alertas más importantes. Cada usuario puede dejar de recibir ese correo desde su perfil.
 
 ### 10.3 Reportes (plan avanzado)
 

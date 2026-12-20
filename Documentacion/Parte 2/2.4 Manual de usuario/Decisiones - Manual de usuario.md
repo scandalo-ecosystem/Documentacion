@@ -18,7 +18,7 @@ Capítulo 15, la última etapa de la Parte 2 (2026-12-14). Es un manual paso a p
 12. Mensajes y solución de problemas.
 13. Conclusión.
 
-El documento tiene 18 páginas y 15 figuras: las pantallas de Figma de `Documentacion/Pantallas de Figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
+El documento tiene 19 páginas y 15 figuras: las pantallas de Figma de `Documentacion/Pantallas de Figma/`, las mismas de Dominio y requerimientos. No cita fuentes externas, así que no lleva Referencias.
 
 ## 2. Decisiones tomadas
 
@@ -28,6 +28,7 @@ El documento tiene 18 páginas y 15 figuras: las pantallas de Figma de `Document
 | Funciones sin pantalla en Figma descriptas primero solo con texto; el 2026-12-14 se diseñaron registro, alta del negocio, proveedores, perfil y usuarios, y se sumaron como figuras (recuperación de contraseña y plan siguen solo con texto, dentro de otras pantallas) | Dibujar bocetos nuevos | Las pantallas se diseñaron en Figma, como las demás. | Usuario (2026-12-14) |
 | Mensajes de error textuales, tomados de los RF (SG-1.3, SG-1.4, SG-3.1, ID-1.1, ID-2.1, ID-3.1, PP-4.2) | Redactar mensajes nuevos | Coherencia con Dominio y con las pruebas de Arquitectura. Los mensajes sin texto definido (bloqueo, error de lectura, plan avanzado) se describen sin comillas. | Usuario (2026-12-14) |
 | Severidad de las alertas con los rótulos de la pantalla (Alta, Media, Baja) | Crítica, advertencia e informativa (Dominio) | Es lo que ve el usuario. Los umbrales se explican con las reglas de AN-1. | Usuario (2026-12-14) |
+| Se suman las categorías, la foto y el plato inactivo, el rubro y las observaciones del proveedor, y que los avisos de comprobantes no se apagan | — | Columnas nuevas de Diseño | Usuario (2026-12-20) |
 
 ## 3. Datos y supuestos clave
 

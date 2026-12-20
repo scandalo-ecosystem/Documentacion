@@ -25,6 +25,8 @@ El modelo pasa de las **15 tablas** del DER de la propuesta técnica a **19**, y
 | Anular un comprobante marca `anulado` en HISTORIAL_PRECIOS y registra un movimiento REVERSION_COMPRA | Borrar filas | Trazabilidad (RNF-12); el costo vuelve al anterior (ID-5) | Usuario (2026-12-14) |
 | ALERTAS.usuario_id nulo = alerta para todos los roles que pueden verla (AN-5); leída y resuelta son por alerta, no por usuario | Una fila por destinatario | Más simple; alcanza para locales chicos | Usuario (2026-12-14) |
 | Nombres corregidos: `receta_id` pasa a `plato_id`, `provedor_id` a `proveedor_id`, `active` a `activo`; entidad_tipo pasa a INGREDIENTE / PLATO / COMPROBANTE | Mantenerlos | Coherencia con Dominio | Usuario (2026-12-14) |
+| **12 columnas nuevas** para datos que mostraban las pantallas y el Manual sin lugar en las tablas: INGREDIENTES.categoria; PLATOS.categoria, activo, ruta_foto; PROVEEDORES.rubro, observaciones; PEDIDOS_PROVEEDOR.fecha_entrega, forma_pago, observaciones; NEGOCIOS.alerta_precio, alerta_margen, alerta_stock | Sacar esos datos de las pantallas | Lo detectó la IA de desarrollo; así coinciden pantallas, Manual, requisitos y tablas | Usuario (2026-12-20) |
+| Categorías de insumos y platos como lista cerrada (varchar con CHECK), igual para todos | Categorías por negocio, con una tabla más | Más simple; mantiene ordenado el gasto por categoría | Usuario (2026-12-20) |
 
 ## 3. Datos y supuestos clave
 
@@ -47,7 +49,7 @@ El modelo pasa de las **15 tablas** del DER de la propuesta técnica a **19**, y
   - Proveedor, Comprobante, ItemComprobante, TareaOcr;
   - Ingrediente, PrecioHistorico, Plato, ItemReceta, CostoPlatoHistorico;
   - Pedido, ItemPedido, MovimientoStock, Venta, Alerta.
-  - Hay 13 enumeraciones (Rol, Plan, EstadoComprobante, TipoMovimiento, etc.).
+  - Hay 16 enumeraciones (Rol, Plan, EstadoComprobante, TipoMovimiento, etc.); las 3 últimas son CategoriaIngrediente, CategoriaPlato y FormaPago (2026-12-20).
 - **Clases de patrones:**
   - ExtractorTexto (ExtractorPdf, ExtractorImagen) y ProcesadorComprobantes;
   - AsistenteIA y DeepSeekAdapter;

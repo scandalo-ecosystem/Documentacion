@@ -27,6 +27,7 @@ La IA configura los servicios con **Claude in Chrome** (Claude Code iniciado con
 |---|---|
 | Crear el proyecto `scandalo-dev` en el plan gratuito, región **South America (São Paulo)**. La contraseña de la base la genera y la guarda el usuario. | IA prepara, usuario confirma |
 | Storage: bucket privado `comprobantes`, con límite de 10 MB por archivo y tipos JPG, PNG y PDF. | IA |
+| Storage: bucket privado `platos` para las fotos de los platos, con límite de 10 MB y tipos JPG y PNG. | IA |
 | Auth: correo con confirmación obligatoria; URL del sitio y de redirección a la URL de Vercel de desarrollo y a `http://localhost:4200`. | IA |
 | Auth: proveedor Google con el ID de cliente (público) y el secreto (lo pega el usuario). | IA y usuario |
 | Auth: SMTP propio con Brevo (servidor y usuario: IA; clave: usuario). | IA y usuario |

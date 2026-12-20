@@ -13,6 +13,9 @@ Datos que bloquean o cambian cifras de otras etapas.
 | # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
 |---|---|---|---|
 | 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias al final de cada etapa y todas juntas al final del integrador). Borrador listo en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`; lo envía el equipo cuando decida | Primera revisión | — |
+| 2 | **Corregir ejemplos de Figma que contradicen los requisitos:** Nuevo pedido (dice «mínimo más el consumo de una semana»; PP-3 es deseado menos actual), Insumos (perejil por «atado»; IN-1 solo admite kg, g, L, ml o unidad), Escandallo («Sal y condimentos» con costo fijo; PC-2 pide cantidad) y Alertas («5 precios actualizados esta semana» no es un tipo de AN-1) | Dominio | Reexportar pantallas; regenerar Dominio, Manual, integrador y paquete |
+| 3 | **Dashboard:** la pantalla muestra recomendaciones y promedios que RD-1 no menciona. Decidir si se suman al requisito o se sacan de la pantalla, antes de la iteración 7 | Dominio | RD-1 o la pantalla |
+| 4 | **Plato inactivo:** confirmar que no genera alertas ni se ofrece en las ventas del día | Dominio | PC-1 |
 
 Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 
@@ -51,6 +54,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-20: **12 columnas nuevas** en 5 tablas (usuario), para datos que mostraban las pantallas y el Manual y no estaban en las tablas. Regenerados Dominio, Diseño, Manual, integrador (182 páginas) y paquete.
 - 2026-12-20: **Carpeta de trabajo de la IA de desarrollo** (usuario): `C:\Users\anche\scandalo`, copia del paquete `v1` con la ruta completada.
 - 2026-12-20: **OpenSpec incluido en el paquete de desarrollo** (usuario): la IA propone cada cambio por escrito antes de programarlo. Configuración en `Prompt desarrollo/v1/openspec/config.yaml` y guía en `docs/OPENSPEC.md`. No cambia ningún entregable.
 - 2026-12-15: **Supuestos técnicos revisados por el equipo:** los 54 aprobados sin cambios. Se descartó cambiar pdfminer.six por MuPDF (licencia AGPL o comercial; Scandalo es software propietario). Se quitó la carpeta `Revisión del equipo` y se creó `Modificaciones/Modificaciones.md` para anotar cambios.
