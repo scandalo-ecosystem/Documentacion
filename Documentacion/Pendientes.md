@@ -2,7 +2,7 @@
 
 Lista consolidada de lo que falta definir, confirmar o hacer en la documentación del Proyecto Final. Se arma a partir de las secciones "Pendientes" y de las decisiones "Propuesta, a confirmar" de cada `Decisiones - <Etapa>.md`. Se actualiza al cerrar cada etapa.
 
-Última actualización: **2026-12-20**.
+Última actualización: **2026-12-21**.
 
 ---
 
@@ -53,6 +53,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-21: **Estudio de mercado sin pendientes** (usuario): el relevamiento figura como realizado, se quitó «Próximos pasos» y las menciones a resultados preliminares (también en Conceptualizaciones). Los incisos con raya pasaron a comas o paréntesis. Las propiedades de los .docx y .pdf llevan ahora los autores y el título, no los valores de python-docx. Respuesta a Gobbe reescrita más corta, con el compromiso de rendir en febrero o en mesa especial de marzo; se adjunta solo el integrador.
 - 2026-12-20: **Plato inactivo** confirmado (usuario): conserva receta e historial, no genera alertas ni se ofrece en las ventas del día (PC-1).
 - 2026-12-20: **12 columnas nuevas** en 5 tablas (usuario), para datos que mostraban las pantallas y el Manual y no estaban en las tablas. Regenerados Dominio, Diseño, Manual, integrador (182 páginas) y paquete.
 - 2026-12-20: **Carpeta de trabajo de la IA de desarrollo** (usuario): `C:\Users\anche\scandalo`, copia del paquete `v1` con la ruta completada.
