@@ -421,7 +421,5 @@ def construir(DocScandalo):
               "cuenta, cargar los comprobantes con una foto, controlar los costos de cada plato y decidir el "
               "precio de carta con datos actualizados. Los pasos siguen los casos de uso de Dominio y "
               "requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del "
-              "diseño en Figma.")
-    d.parrafo("Es la última etapa de la Parte 2. El manual se actualiza junto con la aplicación: cuando una "
-              "función o una pantalla cambie, se reemplazan los pasos y sus figuras.")
+              "diseño en Figma. Con este capítulo se completa la Parte 2 del proyecto.")
     return d

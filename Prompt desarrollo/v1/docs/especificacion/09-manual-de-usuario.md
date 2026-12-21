@@ -358,6 +358,4 @@ Para que la lectura de los comprobantes salga bien, la foto tiene que mostrar el
 
 ## 13. Conclusión
 
-Con este manual, cualquier persona del local puede usar Scandalo sin capacitación previa: crear la cuenta, cargar los comprobantes con una foto, controlar los costos de cada plato y decidir el precio de carta con datos actualizados. Los pasos siguen los casos de uso de Dominio y requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del diseño en Figma.
-
-Es la última etapa de la Parte 2. El manual se actualiza junto con la aplicación: cuando una función o una pantalla cambie, se reemplazan los pasos y sus figuras.
+Con este manual, cualquier persona del local puede usar Scandalo sin capacitación previa: crear la cuenta, cargar los comprobantes con una foto, controlar los costos de cada plato y decidir el precio de carta con datos actualizados. Los pasos siguen los casos de uso de Dominio y requerimientos, los mensajes son los definidos en sus requisitos y las pantallas son las del diseño en Figma. Con este capítulo se completa la Parte 2 del proyecto.
