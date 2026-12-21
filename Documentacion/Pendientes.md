@@ -13,8 +13,6 @@ Datos que bloquean o cambian cifras de otras etapas.
 | # | Pendiente | Etapa de origen | Qué impacta si se resuelve |
 |---|---|---|---|
 | 1 | **Responder al Ing. Gobbe** con la decisión de citas (APA 7, Referencias al final de cada etapa y todas juntas al final del integrador). Borrador listo en `Revisiones/Respuesta 1 - Ing. Gobbe.txt`; lo envía el equipo cuando decida | Primera revisión | — |
-| 2 | **Corregir ejemplos de Figma que contradicen los requisitos:** Nuevo pedido (dice «mínimo más el consumo de una semana»; PP-3 es deseado menos actual), Insumos (perejil por «atado»; IN-1 solo admite kg, g, L, ml o unidad), Escandallo («Sal y condimentos» con costo fijo; PC-2 pide cantidad) y Alertas («5 precios actualizados esta semana» no es un tipo de AN-1), Ingresar (casilla «Recordarme»; SG-3 mantiene siempre la sesión) y Revisar comprobante («dejalo sin vincular»; CP-05.4 no deja confirmar hasta vincularlo o dejarlo afuera) | Dominio | Reexportar pantallas; regenerar Dominio, Manual, integrador y paquete |
-| 3 | **Dashboard:** la pantalla muestra recomendaciones y promedios que RD-1 no menciona. Decidir si se suman al requisito o se sacan de la pantalla, antes de la iteración 7 | Dominio | RD-1 o la pantalla |
 
 Supuestos cerrados el 2026-12-14 (usuario): reuniones presenciales una vez por semana, notebooks de 150 W (tope conservador) y responsables de módulo sin nombres (se asignan en las reuniones).
 
@@ -53,6 +51,7 @@ Siguen el orden de FaltaUno (CLAUDE.md §6).
 
 ## 6. Resueltos recientemente
 
+- 2026-12-21: **Pantallas de Figma alineadas con los requisitos** (usuario): Ingresar sin «Recordarme» (SG-3; también se quitó el paso del Manual 3.3), Nuevo pedido con «deseado menos actual» (PP-3), perejil por unidad (IN-1), sal y condimentos con cantidad (0,010 kg; PC-2), la alerta «5 precios actualizados» pasó a «Factura lista para revisar» (AN-1) y Revisar comprobante dice «dejalo afuera» (CP-05.4). Reexportadas 7 pantallas. **Dashboard:** RD-1 se reescribió según la pantalla del equipo (indicadores promedio con variación, evolución de costos, platos con mejor margen, últimas alertas y recomendaciones; stock bajo en el plan avanzado), con el diagrama de secuencia de CU-29.
 - 2026-12-21: **Estudio de mercado sin pendientes** (usuario): el relevamiento figura como realizado, se quitó «Próximos pasos» y las menciones a resultados preliminares (también en Conceptualizaciones). Los incisos con raya pasaron a comas o paréntesis. Las propiedades de los .docx y .pdf llevan ahora los autores y el título, no los valores de python-docx. Respuesta a Gobbe reescrita más corta, con el compromiso de rendir en febrero o en mesa especial de marzo; se adjunta solo el integrador.
 - 2026-12-20: **Plato inactivo** confirmado (usuario): conserva receta e historial, no genera alertas ni se ofrece en las ventas del día (PC-1).
 - 2026-12-20: **12 columnas nuevas** en 5 tablas (usuario), para datos que mostraban las pantallas y el Manual y no estaban en las tablas. Regenerados Dominio, Diseño, Manual, integrador (182 páginas) y paquete.

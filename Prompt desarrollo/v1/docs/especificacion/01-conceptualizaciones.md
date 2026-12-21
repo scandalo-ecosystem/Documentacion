@@ -44,7 +44,7 @@ Hoy los negocios resuelven el problema de tres maneras, todas con limitaciones:
 - **Plataformas de costeo extranjeras:** plataformas como Haddock (Haddock, s.f.) leen facturas y calculan escandallos, pero no trabajan con pesos argentinos ni con la facturación local.
 - **Planillas de cálculo:** no tienen costo, pero todo se carga a mano, se actualizan tarde y son propensas a errores.
 
-La encuesta del Estudio de mercado, todavía con resultados preliminares, confirma las necesidades: automatizar el costo de cada plato, dejar de cargar precios a mano desde las facturas, actualizar costos con una foto o un PDF y pasar de revisar precios cuando el aumento ya se notó a hacerlo de forma automática.
+La encuesta del Estudio de mercado confirma las necesidades: automatizar el costo de cada plato, dejar de cargar precios a mano desde las facturas, actualizar costos con una foto o un PDF y pasar de revisar precios cuando el aumento ya se notó a hacerlo de forma automática.
 
 De ese diagnóstico surge Scandalo, con un alcance acotado a lo que el equipo puede construir en cinco meses: la lectura de facturas, la carga manual como alternativa, los escandallos, el motor de cálculo, la fijación de precios y el registro histórico. La principal limitación técnica es la lectura automática de comprobantes, que depende de la calidad de las fotos y del formato de cada proveedor (riesgo R1 del Análisis de riesgos); por eso la carga manual forma parte del alcance desde el inicio.
 

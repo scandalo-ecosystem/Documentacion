@@ -63,8 +63,7 @@ La primera vez que se ingresa, Scandalo pide los datos del negocio (Figura 2):
 *Figura 3. Pantalla de ingreso.*
 
 - **1.** Tocar «Continuar con Google», o escribir el correo electrónico y la contraseña. «Mostrar» deja ver la contraseña escrita.
-- **2.** Marcar «Recordarme» para que la sesión siga abierta en ese dispositivo.
-- **3.** Tocar «Ingresar».
+- **2.** Tocar «Ingresar». La sesión queda abierta en ese dispositivo hasta que se cierre desde el perfil.
 
 Si el correo o la contraseña no son correctos, aparece «Correo o contraseña incorrectos.». **Después de 5 intentos fallidos seguidos, el ingreso se bloquea por 15 minutos**, como protección de la cuenta. Si se olvidó la contraseña, conviene recuperarla antes de seguir probando.
 

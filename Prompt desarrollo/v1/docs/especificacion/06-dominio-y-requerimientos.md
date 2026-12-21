@@ -257,7 +257,7 @@ Se presentan los requisitos funcionales de cada módulo. Los subrequisitos (por 
 
 | ID | Requisito | Descripción |
 |---|---|---|
-| RD-1 | Dashboard | El sistema deberá mostrar al ingresar: platos con margen en riesgo, variación del costo de los ingredientes en el mes, comprobantes por revisar, alertas sin leer, los cinco ingredientes con mayor aumento y, en el plan avanzado, los ingredientes con stock bajo. |
+| RD-1 | Dashboard | El sistema deberá mostrar al ingresar: el costo promedio por plato, el food cost promedio, el precio promedio de venta y la cantidad de platos analizados, cada uno con su variación respecto del mes anterior; la evolución del costo de los ingredientes; los platos con mejor margen; las últimas alertas, y recomendaciones para los platos con margen real por debajo del objetivo (el precio que lo alcanza, según PC-3) o afectados por un aumento de precio. En el plan avanzado suma los ingredientes con stock bajo. |
 | RD-2 | Evolución de costos y márgenes (plan avanzado) | El sistema deberá mostrar, para un período elegido, la evolución del costo y del margen de cada plato y del precio de cada ingrediente, en gráfico y en tabla. |
 | RD-3 | Compras por proveedor (plan avanzado) | El sistema deberá resumir lo comprado a cada proveedor en un período: montos, cantidades y variación de precios. |
 | RD-4 | Exportación (plan avanzado) | El sistema deberá permitir descargar los reportes en Excel. |

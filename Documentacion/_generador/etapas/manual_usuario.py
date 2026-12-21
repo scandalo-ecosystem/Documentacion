@@ -148,8 +148,7 @@ def construir(DocScandalo):
     fig("ingresar-screen", "Pantalla de ingreso.")
     pasos(["Tocar «Continuar con Google», o escribir el correo electrónico y la contraseña. «Mostrar» deja ver la "
            "contraseña escrita.",
-           "Marcar «Recordarme» para que la sesión siga abierta en ese dispositivo.",
-           "Tocar «Ingresar»."])
+           "Tocar «Ingresar». La sesión queda abierta en ese dispositivo hasta que se cierre desde el perfil."])
     d.parrafo("Si el correo o la contraseña no son correctos, aparece «Correo o contraseña incorrectos.». "
               "**Después de 5 intentos fallidos seguidos, el ingreso se bloquea por 15 minutos**, como protección "
               "de la cuenta. Si se olvidó la contraseña, conviene recuperarla antes de seguir probando.")
