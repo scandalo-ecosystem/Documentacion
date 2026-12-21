@@ -509,6 +509,20 @@ class DocScandalo:
         else:
             settings.append(fpr)
 
+    def _propiedades(self):
+        """Propiedades del archivo: sin los valores por defecto de python-docx."""
+        import datetime
+        ahora = datetime.datetime.now()
+        cp = self.doc.core_properties
+        cp.author = cp.last_modified_by = ("Ancherama, Della Vecchia, Gonzalez, Sanchez, "
+                                           "Trotta, Vazquez")
+        cp.title = f"Scandalo - {self.etapa}"
+        cp.subject = "Proyecto Final - Ingeniería en Sistemas de Información - UTN FRD"
+        cp.comments = cp.keywords = cp.category = ""
+        cp.created = cp.modified = ahora
+        cp.revision = 1
+
     def guardar(self, ruta):
         self._parte_notas()
+        self._propiedades()
         self.doc.save(ruta)
