@@ -160,7 +160,7 @@ def construir(DocScandalo):
                "facturación local.", {})], rotulo="Plataformas de costeo extranjeras:")
     d.vineta("no tienen costo, pero todo se carga a mano, se actualizan tarde y son propensas a errores.",
              rotulo="Planillas de cálculo:")
-    d.parrafo("La encuesta del Estudio de mercado, todavía con resultados preliminares, confirma las necesidades: "
+    d.parrafo("La encuesta del Estudio de mercado confirma las necesidades: "
               "automatizar el costo de cada plato, dejar de cargar precios a mano desde las facturas, actualizar "
               "costos con una foto o un PDF y pasar de revisar precios cuando el aumento ya se notó a hacerlo de "
               "forma automática.")

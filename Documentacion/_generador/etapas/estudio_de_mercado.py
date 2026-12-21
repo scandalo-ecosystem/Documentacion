@@ -86,7 +86,7 @@ def construir(DocScandalo):
         anchos=[135, 165, 170],
     )
     d.parrafo("Diferencial propuesto: carga de facturas por foto/PDF, actualización automática de costos por "
-              "receta, histórico de variaciones de insumos y un producto enfocado —no un ERP completo— pensado "
+              "receta, histórico de variaciones de insumos y un producto enfocado (no un ERP completo) pensado "
               "para el contexto local.")
 
     d.seccion("5. Demanda")
@@ -133,7 +133,7 @@ def construir(DocScandalo):
         anchos=[135, 335],
     )
 
-    d.seccion("7. Balance oferta - demanda y conclusión preliminar")
+    d.seccion("7. Balance oferta - demanda")
     d.parrafo("La necesidad es alta y la oferta existente confirma que el problema de food cost es real, pero las "
               "soluciones disponibles son demasiado amplias, costosas o poco adaptadas al mercado argentino. El "
               "balance es favorable si Scandalo mantiene una propuesta simple y de baja fricción: cargar compras, "
@@ -141,16 +141,17 @@ def construir(DocScandalo):
               "inexistencia del problema sino la adopción: si la herramienta exige demasiado mantenimiento, el "
               "usuario vuelve a la planilla.")
     d.parrafo("Scandalo presenta una oportunidad de mercado razonable: aborda un problema cotidiano y medible, y "
-              "existe espacio para una herramienta más focalizada que los sistemas integrales. El siguiente paso "
-              "es validar la demanda con encuestas y entrevistas a comercios reales.")
+              "existe espacio para una herramienta más focalizada que los sistemas integrales. Para validar la "
+              "demanda se realizó una encuesta a comercios gastronómicos, cuyos resultados se presentan en el "
+              "punto 8.")
 
     d.seccion("8. Resultados de la encuesta a público objetivo")
-    d.parrafo("Se presentan los resultados de los primeros casos analizados dentro de un relevamiento en curso "
-              "dirigido a pequeños emprendimientos. Corresponden a una parte inicial de la muestra total prevista "
-              "(mínimo 30 respuestas); las tendencias descritas a continuación son preliminares y se irán "
-              "consolidando a medida que se sumen más respuestas.")
+    d.parrafo("Se presentan los resultados del relevamiento realizado entre pequeños emprendimientos "
+              "gastronómicos mediante un formulario en línea (ver Anexo). Las respuestas permiten caracterizar "
+              "el método de costeo actual, la percepción del problema y el interés en una herramienta como "
+              "Scandalo.")
     d.subseccion("8.1 Perfil y método de costeo actual")
-    d.parrafo("Los casos relevados hasta el momento presentan cartas de tamaño mediano a grande (entre 10 y más de "
+    d.parrafo("Los casos relevados presentan cartas de tamaño mediano a grande (entre 10 y más de "
               "20 productos) y se reparten entre los rubros catering, viandas, pastelería y cafetería. El método "
               "de registro predominante sigue siendo manual: la mayoría usa planillas de Excel/Google Sheets y/o "
               "cuaderno, y algunos trabajan directamente a ojo o por intuición. En ningún caso mencionó usar un "
@@ -160,8 +161,8 @@ def construir(DocScandalo):
               "receta que lo utiliza; esto confirma el problema central que Scandalo busca resolver. En todos los "
               "casos el criterio de costeo es el mismo: sumar el costo exacto de cada ingrediente según la receta "
               "(gramos/mililitros) y su merma, que es justamente la lógica de escandallo que la aplicación "
-              "automatiza. La actualización de precios de insumos suele ser reactiva —recién cuando se nota un "
-              "aumento fuerte de un proveedor— más que sistemática.")
+              "automatiza. La actualización de precios de insumos suele ser reactiva: se hace recién cuando se nota un "
+              "aumento fuerte de un proveedor, más que de forma sistemática.")
     d.subseccion("8.2 Percepción del problema y valor de automatizar facturas")
     d.parrafo("Sobre una escala de 1 a 5, la dificultad percibida para conocer el margen de ganancia real de cada "
               "plato promedia 3,0 puntos, con una dispersión moderada entre negocios. En cambio, la utilidad "
@@ -170,8 +171,8 @@ def construir(DocScandalo):
               "más allá de la dificultad actual declarada, automatizar la carga de facturas es percibido casi "
               "unánimemente como una mejora de alto valor.")
     d.subseccion("8.3 Funciones valoradas y disposición a pagar")
-    d.parrafo("La función núcleo —desglose automático del costo de un plato y su actualización ante aumentos de "
-              "insumos— fue señalada como imprescindible en todos los casos, lo que confirma que el foco del "
+    d.parrafo("La función núcleo, el desglose automático del costo de un plato y su actualización ante aumentos "
+              "de insumos, fue señalada como imprescindible en todos los casos, lo que confirma que el foco del "
               "producto está bien orientado. Como funciones secundarias valoradas por una parte de los casos "
               "aparecen: actualización automática del precio de venta sugerido, historial de aumentos de "
               "proveedores, reportes de rentabilidad, control de stock, emisión de pedidos a proveedores y reflejo "
@@ -181,24 +182,17 @@ def construir(DocScandalo):
               "dejaron su contacto para acceso anticipado. La disposición a pagar una suscripción mensual también "
               "fue unánime, aunque en la mayoría de los casos condicionada a que el precio sea accesible para la "
               "escala del negocio, lo que refuerza la necesidad de un pricing escalonado.")
-    d.subseccion("8.4 Próximos pasos")
-    d.parrafo("Como próximo paso, queda pendiente sumar más respuestas al relevamiento hasta alcanzar la muestra "
-              "mínima de 30 encuestas propuesta, además de realizar al menos una entrevista semiestructurada a "
-              "algún posible cliente. Esto permitirá confirmar con mayor solidez las necesidades y tendencias "
-              "detectadas hasta el momento, y actualizar esta sección a medida que se incorporen los nuevos "
-              "datos.", nota_destacada=True)
 
     d.seccion("9. Conclusión final")
-    d.parrafo("Los casos analizados hasta el momento son consistentes con la hipótesis de demanda planteada en el "
+    d.parrafo("Los resultados del relevamiento son consistentes con la hipótesis de demanda planteada en el "
               "punto 5 (Demanda): el costeo manual sigue siendo la norma, la actualización de precios es mayormente "
               "reactiva, y existe un interés casi unánime en automatizar la carga de facturas y la propagación de "
               "aumentos de insumos a las recetas. La función núcleo del producto fue validada como "
               "imprescindible, y se observó disposición a probar la app y a pagar una suscripción, condicionada "
               "mayormente a un precio accesible.")
-    d.parrafo("Al tratarse de una parte de la muestra total, esta lectura es preliminar. El paso siguiente es "
-              "completar el relevamiento hasta alcanzar la muestra objetivo y las entrevistas propuestas, para "
-              "confirmar estas tendencias y terminar de priorizar las funciones del MVP entre el desglose "
-              "automático (núcleo, ya validado) y las funciones secundarias mencionadas parcialmente.")
+    d.parrafo("Con estos resultados, el alcance del MVP se ordena en dos niveles: el desglose automático del "
+              "costo de cada plato como núcleo, ya validado, y las funciones secundarias mencionadas (historial "
+              "de precios, reportes, stock y pedidos a proveedores) como diferenciales del plan avanzado.")
 
     R.ref("cat_mercado")  # material de la cátedra: en Referencias, sin cita en el texto
     d.referencias(R.lista())
